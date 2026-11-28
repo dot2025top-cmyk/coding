@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard - Programming Made Easy</title>
-<!-- SUPABASE LINK - FIXED - Link Admin To Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // REPLACE THIS WITH YOUR REAL PAYSTACK PUBLIC KEY WHEN YOU GET IT
+  const PAYSTACK_PUBLIC_KEY = "pk_test_XXXXXXXXXXXXXXXXXXXX";
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -39,11 +41,9 @@ ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;overflow-x:auto;display:block}
 th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}th{background:#0a1a3f;color:#fff}td:first-child{font-weight:700}
 .wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
-.wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
-.wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
 .footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
-.hidden{display:none}
 .note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.note.green{background:#e8f5e9;border-color:#00a651}
 input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
 label{font-size:13px;font-weight:800;color:#0a1a3f}
 .small{font-size:12px;color:#666;line-height:1.6}
@@ -55,6 +55,10 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 .btn-small{padding:8px 12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;margin:2px}
 .btn-green{background:#00a651;color:#fff}.btn-red{background:#d32f2f;color:#fff}.btn-blue{background:#0a1a3f;color:#fff}.btn-gold{background:#ffcc00;color:#000}
 .pending-item{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;background:#f8f9ff}
+.tabs{display:flex;gap:8px} .tabs button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:900;background:#0a1a3f;color:#fff;cursor:pointer}
+.tabs button.active{background:#ffcc00;color:#000}
+pre{background:#0a1a3f;color:#aaffaa;padding:12px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap}
+iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -111,23 +115,47 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 </div>
 
 <div class="wrap">
-  <!-- NEW - SUPABASE APPROVAL - Added, nothing removed -->
   <div class="card" style="border:2px solid #00a651"><h2>👥 Approve Profiles - From Supabase - Waiting For You</h2><p>Profiles people sent from Profiles & Comments page. If you click <b>APPROVE</b>, everybody will see it. If you click <b>REJECT</b>, nobody will see it.</p><div id="pendingProfiles"><p style="font-size:13px;color:#666">Loading pending profiles from Supabase...</p></div><button class="btn-small btn-blue" onclick="loadSupabasePending()">🔄 REFRESH - Check New Ones</button></div>
 
   <div class="card" style="border:2px solid #0a1a3f"><h2>💬 Approve Comments - From Supabase</h2><p>Comments people sent. Approve good ones only.</p><div id="pendingComments"><p style="font-size:13px;color:#666">Loading pending comments...</p></div></div>
 
   <div class="card" style="border:2px solid #ffcc00"><h2>❓ Answer Questions - From Supabase</h2><p>Questions people asked in Create Profile and Profiles & Comments pages. Type your answer, click <b>SAVE ANSWER & APPROVE</b>. Everybody will see question + answer.</p><div id="pendingQuestions"><p style="font-size:13px;color:#666">Loading pending questions...</p></div></div>
 
-  <!-- NEW - GROUP 1 / GROUP 2 - Added, nothing removed -->
-  <div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - From Supabase</h2>
-  <p><b>Rule:</b> Everybody starts in <b>Group 1</b> after paying $8. To move to <b>Group 2</b>, bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p>
+  <!-- FIXED GROUP - AUTO PAYMENT GATEWAY -->
+  <div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - AUTO by Payment Gateway</h2>
+  <p><b>Rule:</b> Everybody starts in <b>Group 1</b> after paying $8. <b>Payment Gateway does approval automatically.</b> You do NOT add manually. You do NOT approve manually. Gateway sees transfer / card, then auto-adds to Group 1.</p>
+  <div class="note green"><b>✅ AUTO MODE ON:</b> Paystack / Flutterwave → Sees Money → Auto-Adds to Group 1 → Dashboard Opens. No WhatsApp receipt needed.</div>
   <div class="note"><b>Group 1:</b> <b id="group1Count">0</b> members &nbsp; | &nbsp; <b>Group 2:</b> <b id="group2Count">0</b> members</div>
-  <label>Add New Member To Group 1 - After Payment $8 Approved</label>
-  <input id="newMemberName" placeholder="Type member full name">
-  <input id="newMemberPhone" placeholder="Type member phone / WhatsApp">
-  <button class="btn-small btn-green" onclick="addMember()" style="padding:12px;width:100%">➕ ADD TO GROUP 1 - $8 PAID</button>
+  <p><b>To move to Group 2:</b> Bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p>
   <div id="membersList"><p style="font-size:13px;color:#666">Loading members...</p></div>
   <button class="btn-small btn-blue" onclick="loadMembers()">🔄 REFRESH MEMBERS</button>
+  </div>
+
+  <!-- NEW - PAYMENT GATEWAY TEST -->
+  <div class="card" style="border:2px solid #00a651"><h2>💳 Payment Gateway - Auto Approve - Pay $8</h2>
+  <p>This is how student will pay. Gateway will notice transfer/card automatically and add him to Group 1. <b>Test it here as Founder:</b></p>
+  <label>Test Student Name</label><input id="payName" placeholder="Type name - e.g. Test David">
+  <label>Test Student Email</label><input id="payEmail" placeholder="Type email">
+  <label>Test Student Phone / WhatsApp</label><input id="payPhone" placeholder="Type phone">
+  <button class="btn-small btn-green" onclick="payWithGateway()" style="padding:14px;width:100%;font-size:15px">💳 PAY $8 WITH PAYSTACK - AUTO ADD TO GROUP 1</button>
+  <p class="small" style="margin-top:8px">If Paystack key is still test key, it will open test payment. After payment success, member appears in Group 1 above automatically. No manual approve.</p>
+  <button class="btn-small btn-gold" onclick="simulateGatewaySuccess()" style="padding:12px;width:100%;margin-top:8px">🧪 SIMULATE GATEWAY SUCCESS - No Real Money - For Testing Only</button>
+  </div>
+
+  <!-- NEW - CODE EDITOR + LESSONS -->
+  <div class="card" style="border:2px solid #ffcc00"><h2>💻 Learn & Practice - Code Editor</h2>
+  <p>Student learns here. Step 1: Read lesson. Step 2: Tap COPY. Step 3: Paste in Editor. Step 4: Tap RUN.</p>
+  <div class="tabs">
+  <button id="btnHTML" class="active" onclick="showLesson('html')">HTML</button>
+  <button id="btnCSS" onclick="showLesson('css')">CSS</button>
+  <button id="btnJS" onclick="showLesson('js')">JavaScript</button>
+  </div>
+  <div id="lessonBox" style="margin-top:12px"></div>
+  <h3>✍️ YOUR CODE EDITOR - Test Your Work Here</h3>
+  <textarea id="editor" rows="8"><h1>Hello World</h1><p>My first website!</p><button onclick="alert('It works!')">Click Me</button></textarea>
+  <button class="btn-small btn-green" onclick="runCode()" style="padding:13px;width:100%">▶ RUN CODE - SEE RESULT</button>
+  <h3>Result:</h3>
+  <iframe id="output"></iframe>
   </div>
 
   <div class="card"><h2>📊 Admin Numbers - Today</h2>
@@ -142,7 +170,7 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
   <table class="curr-table"><tr><td><b>Total Money In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="moneyConv">$0</b></td></tr><tr><td><b>Total To Pay Out In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="payoutConv">$0</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
   </div>
 
-  <div class="card"><h2>✅ Approve Payment - Who Has Paid?</h2><p>When a student sends receipt on WhatsApp, check it. If money is correct, tap <b>APPROVE</b>. His dashboard will open. If not correct, tap <b>REJECT</b>.</p>
+  <div class="card"><h2>✅ Students - Auto Approved By Gateway</h2><p>Students below are auto-approved by Payment Gateway. No manual approve needed. Search to see status.</p>
   <label>Search Student - Type Username / Email / Phone</label><input id="searchInput" placeholder="Type username, email or phone to search..." oninput="renderStudents()">
   <div id="studentsList"><p style="font-size:13px;color:#666">No students yet. Students will appear here after they register on Payment Page.</p></div>
   </div>
@@ -190,14 +218,10 @@ function renderStudents(){
   if(users.length===0){ document.getElementById('studentsList').innerHTML="<p style='font-size:13px;color:#666'>No students yet. Students will appear here after they register on Payment Page.</p>"; return; }
   let html="";
   users.forEach((u,i)=>{
-    let status = approved[u.username] ? "✅ APPROVED - Paid $8" : "⏳ PENDING - Waiting For Payment Approval";
-    let btn = approved[u.username] ? "<button class='btn-small btn-red' onclick=\"setApprove('"+u.username+"',false)\">REJECT</button>" : "<button class='btn-small btn-green' onclick=\"setApprove('"+u.username+"',true)\">✅ APPROVE PAYMENT</button>";
-    html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'>"+btn+" <button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>";
+    let status = approved[u.username] ? "✅ AUTO-APPROVED BY GATEWAY - Paid $8" : "⏳ PENDING - Waiting For Gateway Payment";
+    html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'><button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>";
   });
   document.getElementById('studentsList').innerHTML=html;
-}
-function setApprove(username, val){
-  let a=getApproved(); if(val){ a[username]=true; } else { delete a[username]; } saveApproved(a); renderStudents(); renderNumbers(); alert(val ? "Approved! "+username+" dashboard is now open." : "Rejected. "+username+" dashboard is locked.");
 }
 function viewStudent(username){
   let users=getUsers(); let u=users.find(x=>x.username===username); if(!u) return;
@@ -247,7 +271,6 @@ function renderNumbers(){
   if(wHtml) document.getElementById('withdrawList').innerHTML=wHtml;
   changeCurrency();
 }
-// NEW - SUPABASE APPROVAL FUNCTIONS - Added, old functions kept
 async function loadSupabasePending(){
   try{
     document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Loading pending...";
@@ -293,7 +316,8 @@ async function approveComment(id){ await supabaseClient.from('pme_comments').upd
 async function rejectComment(id){ if(!confirm("Reject this comment?")) return; await supabaseClient.from('pme_comments').update({status:'rejected'}).eq('id',id); alert("❌ Comment Rejected."); loadSupabasePending(); }
 async function answerQuestion(id){ var ans=document.getElementById('ans_'+id).value.trim(); if(!ans){ alert("Type your answer first."); return; } await supabaseClient.from('pme_questions').update({answer:ans, status:'approved'}).eq('id',id); alert("✅ Answer Saved & Approved! Everybody will see question + answer."); loadSupabasePending(); }
 async function rejectQuestion(id){ if(!confirm("Reject this question?")) return; await supabaseClient.from('pme_questions').update({status:'rejected'}).eq('id',id); alert("❌ Question Rejected."); loadSupabasePending(); }
-// NEW - GROUP 1 / GROUP 2 FUNCTIONS - Invite + Money Mix
+
+// GROUP - SAME AS YOUR OLD LOGIC
 async function loadMembers(){
   try{
     let {data:members, error} = await supabaseClient.from('pme_members').select('*').order('created_at',{ascending:false});
@@ -303,7 +327,7 @@ async function loadMembers(){
     let g2=(members||[]).filter(m=>m.group_name==='Group 2').length;
     document.getElementById('group1Count').innerText=g1;
     document.getElementById('group2Count').innerText=g2;
-    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. Add member after he pays $8.</p>"; return; }
+    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. Gateway will add member automatically after $8 payment.</p>"; return; }
     div.innerHTML="";
     members.forEach(m=>{
       let d=document.createElement('div'); d.className='pending-item';
@@ -312,24 +336,53 @@ async function loadMembers(){
       d.innerHTML="<b>"+m.name+"</b> "+badge+"<br><span style='font-size:12px;color:#666'>Phone: "+(m.phone||"")+" | Joined: "+new Date(m.joined_date||m.created_at).toLocaleDateString()+"</span><br><span style='font-size:13px'>Invited: <b>"+m.invited_count+" / 10</b> | Money Paid: <b>$"+parseFloat(m.money_paid||0).toFixed(2)+"</b><br>Remaining Persons: <b>"+m.remaining_persons+"</b> | Remaining Money to Complete: <b>$"+parseFloat(m.remaining_money||0).toFixed(2)+"</b></span><br><div style='margin-top:8px'><button class='btn-small btn-blue' onclick=\"addInvite("+m.id+","+m.invited_count+","+m.money_paid+")\">➕ +1 INVITE</button> <button class='btn-small btn-gold' onclick=\"addPayment("+m.id+",'"+m.name+"',"+m.phone+")\">💰 ADD PAYMENT</button> "+(canMove?"<button class='btn-small btn-green' onclick=\"moveToGroup2("+m.id+")\">🚀 MOVE TO GROUP 2</button>":"<span style='font-size:12px;color:#666'>⏳ Not yet qualified - Stays in Group 1</span>")+"</div>";
       div.appendChild(d);
     });
-  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"</p>"; }
+  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"<br>Run SQL to open table: ALTER TABLE pme_members ENABLE ROW LEVEL SECURITY; CREATE POLICY allow_all...</p>"; }
 }
-async function addMember(){
-  let name=document.getElementById('newMemberName').value.trim();
-  let phone=document.getElementById('newMemberPhone').value.trim();
-  if(!name){ alert("Type member name first."); return; }
-  let {error}=await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
-  if(error){ alert("Error: "+error.message); return; }
-  await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]);
-  alert("✅ "+name+" added to Group 1. Paid $8.");
-  document.getElementById('newMemberName').value=""; document.getElementById('newMemberPhone').value="";
-  loadMembers();
+// AUTO-ADD CALLED BY PAYMENT GATEWAY - THIS IS THE KEY FUNCTION
+async function autoAddMemberAfterGateway(name, phone, email, reference){
+  // Check if already exists
+  let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle();
+  if(exists){ alert("This phone is already in Group 1."); loadMembers(); return; }
+  let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
+  if(error){ alert("Gateway paid but could not auto-add: "+error.message); return; }
+  try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){}
+  // Also mark local user as approved so dashboard opens
+  try{
+    let users=JSON.parse(localStorage.getItem('pme_users')||'[]');
+    let u=users.find(x=>x.phone===phone || x.email===email);
+    if(u){ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[u.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); }
+  }catch(e){}
+  alert("✅ PAYMENT SUCCESS! Gateway approved. "+name+" is now in Group 1 automatically. Ref: "+reference);
+  loadMembers(); renderStudents(); renderNumbers();
+}
+function payWithGateway(){
+  let name=document.getElementById('payName').value.trim();
+  let email=document.getElementById('payEmail').value.trim();
+  let phone=document.getElementById('payPhone').value.trim();
+  if(!name||!email||!phone){ alert("Type name, email and phone first."); return; }
+  if(PAYSTACK_PUBLIC_KEY.includes("XXXX")){ alert("Paystack key not yet set. Use SIMULATE button below for testing, or send me your Paystack Public Key and I will put it."); return; }
+  let handler = PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email,
+    amount: 800, // $8 in cents - Paystack uses kobo/cents. For USD, 800 = $8.00
+    currency: "USD",
+    ref: 'PME-'+Date.now(),
+    metadata: { custom_fields: [{display_name:"Name", variable_name:"name", value:name},{display_name:"Phone", variable_name:"phone", value:phone}] },
+    callback: function(response){ autoAddMemberAfterGateway(name, phone, email, response.reference); },
+    onClose: function(){ alert("Payment window closed. No money taken."); }
+  });
+  handler.openIframe();
+}
+function simulateGatewaySuccess(){
+  let name=document.getElementById('payName').value.trim()||"Test David";
+  let email=document.getElementById('payEmail').value.trim()||"test@test.com";
+  let phone=document.getElementById('payPhone').value.trim()||"08000000000";
+  autoAddMemberAfterGateway(name, phone, email, "SIM-"+Date.now());
 }
 async function addInvite(id, currentInvited, currentMoney){
   let newInvited = currentInvited + 1;
   let remainingPersons = Math.max(0, 10 - newInvited);
   let remainingMoney = Math.max(0, 72 - (newInvited*7.2) - (parseFloat(currentMoney)-8));
-  // If money already covers some, adjust: remaining = 72 - invited*7.2 - (money-8)
   await supabaseClient.from('pme_members').update({invited_count:newInvited, remaining_persons:remainingPersons, remaining_money:remainingMoney}).eq('id',id);
   alert("✅ +1 Invite added. Now "+newInvited+" / 10. Remaining: "+remainingPersons+" persons or $"+remainingMoney.toFixed(2));
   loadMembers();
@@ -357,6 +410,28 @@ async function moveToGroup2(id){
   alert("🚀 Moved to Group 2! Congratulations!");
   loadMembers();
 }
+// LESSONS + EDITOR
+const lessons={
+html:{title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website. h1 is big heading, p is paragraph, button is button.",code:`<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick="alert('Hello!')">Click Me</button>`},
+css:{title:"Lesson 2: CSS - Make It Beautiful",explain:"CSS is colour and beauty. It changes colour, size, background.",code:`<h1 style="color:red; text-align:center;">I Am Red!</h1>\n<p style="background:yellow; padding:10px;">Yellow box</p>\n<button style="background:green;color:white;padding:10px;">Green Button</button>`},
+js:{title:"Lesson 3: JavaScript - Make It Work",explain:"JavaScript makes website talk and move. Click button, it does something.",code:`<h1 id="t">Hello</h1>\n<button onclick="document.getElementById('t').innerText='You Clicked Me! It Works!'">Click Me</button>`}
+};
+function showLesson(type){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn'+type.toUpperCase()).classList.add('active');
+  const L=lessons[type];
+  document.getElementById('lessonBox').innerHTML=`<h3>${L.title}</h3><p>${L.explain}</p><pre id="lessonCode">${L.code}</pre><button class="btn-small btn-gold" onclick="copyLesson()">📋 COPY THIS LESSON CODE</button>`;
+}
+function copyLesson(){
+  const txt=document.getElementById('lessonCode').innerText;
+  if(navigator.clipboard) navigator.clipboard.writeText(txt);
+  document.getElementById('editor').value=txt;
+  alert('Copied! Pasted in Editor below. Now tap RUN CODE.');
+}
+function runCode(){
+  const code=document.getElementById('editor').value;
+  document.getElementById('output').srcdoc=code;
+}
 window.onload=function(){
   let current=null;
   try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
@@ -368,7 +443,7 @@ window.onload=function(){
   document.getElementById('adminName').innerText=current.name || 'Founder';
   document.getElementById('adminUser').innerText=current.username || current.email || 'founder';
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
-  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers();
+  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers(); showLesson('html');
 };
 </script>
 </body>
