@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Programming Made Easy - Target Ventures Interbiz</title>
+<!-- SUPABASE LINK - FIXED - Link Homepage To Supabase - Do Not Remove -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f4f6fb;color:#111}
@@ -91,6 +98,7 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   <h1>PROGRAMMING MADE EASY<br><span>By TARGET VENTURES INTERBIZ</span></h1>
   <p>Learn HTML, CSS and JavaScript in 3 Months. Become a web developer step by step. Learn with your phone. No laptop needed.</p>
   <p><b>DO NOT PAY FIRST. SEE YOUR PROFILE FIRST.</b></p>
+  <p id="homeSupaStatus" style="font-size:12px;color:#ffcc00">✅ Connected to Supabase - Loading approved profiles...</p>
   <a class="hero-btn" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW</a>
   <a class="hero-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & THEIR COMMENTS</a>
   <a class="hero-btn3 wa-link" data-msg="Hello, I want to create my FREE profile for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20create%20my%20FREE%20profile%20for%20Programming%20Made%20Easy" target="_blank">💬 Chat On WhatsApp</a>
@@ -108,7 +116,7 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   <p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
   <p class="small" style="margin-top:6px">Rates are approximate for guidance only. Final amount will be confirmed on WhatsApp at time of payment.</p></div>
 
-  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>We do not want you to pay for what you have not seen. First, create your own profile website <b>for free</b>.</p><ul class="check"><li><b>Click CREATE MY FREE PROFILE NOW</b> above. It will take you to Creation Page.</li><li><b>In Creation Page,</b> put your picture, your name, your WhatsApp. Copy your code.</li><li><b>Paste code in GitHub,</b> launch on Vercel. You will get your Vercel link.</li><li><b>After that,</b> go to <b>See People's Profiles & Comments</b> page to send your profile. Admin must approve it before it will show.</li></ul><p style="margin-top:10px"><b>After you see your profile online, you will know we are real. Then you pay $8 to start learning.</b></p><a class="wa-btn" style="background:#00a651" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW →</a><a class="wa-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & COMMENTS →</a></div>
+  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>We do not want you to pay for what you have not seen. First, create your own profile website <b>for free</b>.</p><ul class="check"><li><b>Click CREATE MY FREE PROFILE NOW</b> above. It will take you to Creation Page.</li><li><b>In Creation Page,</b> put your picture, your name, your WhatsApp. Copy your code.</li><li><b>Paste code in GitHub,</b> launch on Vercel. You will get your Vercel link.</li><li><b>After that,</b> go to <b>See People's Profiles & Comments</b> page to send your profile. Admin must approve it before it will show.</li></ul><p style="margin-top:10px"><b>After you see your profile online, you will know we are real. Then you pay $8 to start learning.</b></p><a class="wa-btn" style="background:#00a651" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW →</a><a class="wa-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & COMMENTS →</a><p id="homeApprovedCount" style="text-align:center;margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:800"></p></div>
 
   <div class="card"><h2>What You Will Learn - 3 Months</h2>
     <div class="dash-grid">
@@ -156,12 +164,24 @@ function applyReferrer(){
 function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
 document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd && dd.classList.contains('show') && !dd.contains(e.target) && !btn.contains(e.target)){ dd.classList.remove('show'); } });
 function goPage(page){ var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
+// FIXED - Check Supabase connection and show approved profiles count on homepage - Does not remove anything
+async function checkSupabaseOnHome(){
+  try{
+    let {data, error} = await supabaseClient.from('pme_profiles').select('id').eq('status','approved');
+    if(error) throw error;
+    document.getElementById('homeSupaStatus').innerText="✅ Connected to Supabase - "+(data?data.length:0)+" Approved Profiles";
+    if(data && data.length>0) document.getElementById('homeApprovedCount').innerText="👥 "+data.length+" People Have Already Created Their Profiles - See Them Here →";
+  }catch(e){
+    document.getElementById('homeSupaStatus').innerText="⚠️ Supabase: Create tables pme_profiles, pme_comments, pme_questions in SQL Editor to activate live profiles.";
+  }
+}
 window.onload=function(){
   referrerNumber=getReferrerFromURL();
   if(referrerNumber) applyReferrer();
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
   changeCurrency();
   if(referrerNumber) applyReferrer();
+  checkSupabaseOnHome();
 };
 </script>
 </body>
