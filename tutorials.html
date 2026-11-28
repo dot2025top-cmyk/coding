@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Tutorials - Programming Made Easy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#111}
+.top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
+.menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:28px 16px;text-align:center}
+.hero h1{font-size:26px}.hero h1 span{color:#ffcc00}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card p{font-size:14px;line-height:1.7;color:#333}
+.tut-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tut-btn{padding:16px;border:none;border-radius:14px;font-weight:900;cursor:pointer;font-size:14px;text-align:left;background:#f0f7ff;color:#0a1a3f}
+.tut-btn.active{background:#0a1a3f;color:#fff}
+.tut-btn span{display:block;font-size:11px;font-weight:700;color:#666;margin-top:4px}.tut-btn.active span{color:#ffcc00}
+pre{background:#0a1a3f;color:#aaffaa;padding:12px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.btn{padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:8px}
+.btn-green{background:#00a651;color:#fff}.btn-gold{background:#ffcc00;color:#000}.btn-blue{background:#0a1a3f;color:#fff}
+textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px}
+iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy</span></div><button class="menu-btn" onclick="window.location.href='admin.html'">← BACK TO ADMIN</button></div>
+<div class="hero"><h1>📚 TOP TUTORIALS<br><span>Learn Step By Step</span></h1><p>Tap any tutorial below. Read lesson, tap COPY, paste in Editor, tap RUN.</p></div>
+<div class="wrap">
+<div class="card"><h2>Top Tutorials - Choose One</h2><div class="tut-grid" id="tutGrid"></div></div>
+<div class="card"><h2 id="lessonTitle">Lesson 1: HTML Tutorial</h2><p id="lessonExplain">HTML is the bones of a website.</p><pre id="lessonCode"></pre><button class="btn btn-gold" onclick="copyLesson()">📋 COPY THIS CODE</button><div class="note" id="lessonTip"></div><h3>✍️ YOUR CODE EDITOR</h3><textarea id="editor" rows="8"></textarea><button class="btn btn-green" onclick="runCode()">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe><p style="font-size:12px;color:#666;margin-top:8px">Note: Python, SQL, PHP, Java, C++ and Machine Learning examples show logic - For full run, use your phone's Python app / online compiler. HTML/CSS/JS/Bootstrap/jQuery run here directly.</p></div>
+<div class="card"><h2>What Next?</h2><p>Finish HTML → CSS → JavaScript → Then pick Python or PHP for backend. Finish all 14, you can build full websites + apps.</p><button class="btn btn-blue" onclick="window.location.href='admin.html'">← BACK TO ADMIN DASHBOARD</button></div>
+</div>
+<div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.</div>
+<script>
+const TUTS={
+html:{name:"HTML Tutorial",sub:"Start Here - Bones",title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website. h1 = big heading, p = paragraph, button = button. Every website starts with HTML.",code:`<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick="alert('Hello! It works!')">Click Me</button>`,tip:"TIP: Change David to your name, tap RUN."},
+css:{name:"CSS Tutorial",sub:"Make It Beautiful",title:"Lesson 2: CSS - Colour & Beauty",explain:"CSS is colour and beauty. It changes colour, size, background, padding.",code:`<h1 style="color:red; text-align:center;">I Am Red!</h1>\n<p style="background:yellow; padding:12px; border-radius:10px;">Yellow box - CSS makes it beautiful</p>\n<button style="background:green;color:white;padding:12px;border:none;border-radius:10px;">Green Button</button>`,tip:"TIP: Change red to blue, yellow to pink, see result."},
+js:{name:"JavaScript Tutorial",sub:"Make It Work",title:"Lesson 3: JavaScript - Make It Talk",explain:"JavaScript makes website talk and move. Click button, it does something.",code:`<h1 id="t">Hello</h1>\n<p id="p2">Tap button below</p>\n<button onclick="document.getElementById('t').innerText='You Clicked Me! It Works!'; document.getElementById('p2').innerText='JavaScript changed this text!'">Click Me</button>`,tip:"TIP: JavaScript = brain of website."},
+howto:{name:"How To Tutorial",sub:"Real Projects",title:"How To - Make Login Form",explain:"How To: Build things people use every day - Login form, search bar, menu.",code:`<h2>Login Form</h2>\n<input placeholder="Username" style="padding:10px;width:100%;margin:5px 0"><br>\n<input type="password" placeholder="Password" style="padding:10px;width:100%;margin:5px 0"><br>\n<button onclick="alert('Welcome! Login Successful')" style="background:#0a1a3f;color:#fff;padding:12px;width:100%;border:none;border-radius:10px;">LOGIN</button>`,tip:"TIP: This is How To - Copy this pattern for any form."},
+sql:{name:"SQL Tutorial",sub:"Database",title:"SQL - Save Data",explain:"SQL is how we save users, payments, members in database like Supabase. SELECT = see, INSERT = add, UPDATE = change.",code:`-- See all members\nSELECT * FROM pme_members;\n\n-- Add new member\nINSERT INTO pme_members (name, phone, group_name)\nVALUES ('David', '08030000000', 'Group 1');\n\n-- Move to Group 2\nUPDATE pme_members SET group_name='Group 2'\nWHERE phone='08030000000';`,tip:"TIP: Your admin page uses these SQL ideas in Supabase."},
+python:{name:"Python Tutorial",sub:"Easy Language",title:"Python - Easiest To Learn",explain:"Python is easiest language. Used for apps, AI, websites. print() shows text, input() asks question.",code:`# Python - Try in Pydroid / Online Python\nprint("Hello, My Name Is David")\nname = input("What is your name? ")\nprint("Welcome " + name)\n\n# Calculate $8 payment\nrate = 1520\nprice_dollar = 8\nprint(price_dollar * rate)  # = 12160`,tip:"TIP: Install Pydroid 3 on phone to run Python."},
+w3css:{name:"W3.CSS Tutorial",sub:"Simple CSS Framework",title:"W3.CSS - Beautiful With 1 Line",explain:"W3.CSS is simple CSS library. Add class w3-button, w3-card, w3-green - instant beauty, no long CSS.",code:`<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">\n<div class="w3-card w3-padding w3-green">\n<h2>Hello - W3.CSS Card</h2>\n<p>Beautiful without writing CSS!</p>\n<button class="w3-button w3-yellow w3-round">Click Me</button>\n</div>`,tip:"TIP: W3.CSS = shortcut to beautiful design."},
+bootstrap:{name:"Bootstrap Tutorial",sub:"Professional Design",title:"Bootstrap - Professional Websites",explain:"Bootstrap is used by big companies. Add class btn, card, container - website looks professional fast.",code:`<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">\n<div class="container mt-4">\n<div class="card p-4 shadow">\n<h2>Bootstrap Card</h2>\n<p>Professional look in 5 minutes.</p>\n<button class="btn btn-success w-100">Pay $8 Now</button>\n</div>\n</div>`,tip:"TIP: Bootstrap = fast professional design for clients."},
+php:{name:"PHP Tutorial",sub:"Backend Websites",title:"PHP - Server Language",explain:"PHP runs on server. Used for login, payment, saving data. Facebook started with PHP.",code:`<?php\n// PHP - Runs on server, not in browser\n$name = "David";\n$price_dollar = 8;\n$rate = 1520;\n$price_naira = $price_dollar * $rate;\necho "Hello " . $name;\necho " You pay ₦" . $price_naira;\n// If paid, add to Group 1\nif ($price_naira > 0) {\n  echo " - Welcome to Group 1!";\n}\n?>`,tip:"TIP: PHP + Supabase = full website with login."},
+java:{name:"Java Tutorial",sub:"Android Apps",title:"Java - Build Android Apps",explain:"Java builds Android apps + big company systems. System.out.println = print.",code:`// Java - Run in Android Studio\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, My Name Is David");\n    int priceDollar = 8;\n    int rate = 1520;\n    int priceNaira = priceDollar * rate;\n    System.out.println("You Pay ₦" + priceNaira);\n  }\n}`,tip:"TIP: Learn Java after JavaScript if you want Android apps."},
+cpp:{name:"C++ Tutorial",sub:"Fast & Powerful",title:"C++ - Fast Games & Systems",explain:"C++ is fast. Used for games, banks, robots. cout = print.",code:`// C++ - Fast language\n#include <iostream>\nusing namespace std;\nint main() {\n  cout << "Hello, My Name Is David" << endl;\n  int priceDollar = 8;\n  int rate = 1520;\n  cout << "You Pay ₦" << priceDollar * rate << endl;\n  return 0;\n}`,tip:"TIP: C++ teaches you how computers really work."},
+jquery:{name:"jQuery Tutorial",sub:"Easy JavaScript",title:"jQuery - Easy JavaScript",explain:"jQuery makes JavaScript shorter. $ = find, .click = when clicked, .hide() = hide.",code:`<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>\n<h1 id="myTitle">Hello</h1>\n<button id="myBtn">Click Me - jQuery</button>\n<script>\n$("#myBtn").click(function(){\n  $("#myTitle").text("jQuery Changed This! It Works!");\n  $("#myTitle").css("color","green");\n});\n<\/script>`,tip:"TIP: jQuery = JavaScript with less typing."},
+ml:{name:"Machine Learning Tutorial",sub:"AI - Future",title:"Machine Learning - Teach Computer",explain:"Machine Learning = teach computer with examples. Example: Show 1000 payments, computer learns which is real / fake. Python + ML = AI.",code:`# Machine Learning - Python\n# Step 1: Collect data - 1000 payments\n# Step 2: Teach model\n# Step 3: Predict\n\n# Example: Predict price if rate changes\nrates = [1500, 1520, 1550, 1600]\nfor rate in rates:\n    print("Rate", rate, "-> Pay ₦", 8 * rate)\n\n# Real ML uses: from sklearn import ...\n# You will learn this in Level 3`,tip:"TIP: ML is future - Learn Python first, then ML."}
+};
+function buildGrid(){
+  let g=document.getElementById('tutGrid'); g.innerHTML="";
+  Object.keys(TUTS).forEach(k=>{
+    let b=document.createElement('button'); b.className='tut-btn'+(k==='html'?' active':''); b.id='btn-'+k;
+    b.innerHTML=TUTS[k].name+"<span>"+TUTS[k].sub+"</span>";
+    b.onclick=()=>showTut(k); g.appendChild(b);
+  });
+}
+function showTut(k){
+  document.querySelectorAll('.tut-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+k).classList.add('active');
+  let t=TUTS[k];
+  document.getElementById('lessonTitle').textContent=t.title;
+  document.getElementById('lessonExplain').textContent=t.explain;
+  document.getElementById('lessonCode').textContent=t.code;
+  document.getElementById('lessonTip').textContent=t.tip;
+  document.getElementById('editor').value=t.code;
+  runCode();
+}
+function copyLesson(){
+  let txt=document.getElementById('lessonCode').innerText;
+  if(navigator.clipboard) navigator.clipboard.writeText(txt);
+  document.getElementById('editor').value=txt;
+  alert('Copied! Pasted in Editor. Now tap RUN CODE.');
+}
+function runCode(){ document.getElementById('output').srcdoc=document.getElementById('editor').value; }
+window.onload=()=>{ buildGrid(); showTut('html'); };
+</script>
+</body>
+</html>
