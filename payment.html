@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Programming Made Easy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#111}
+a{text-decoration:none}
+.top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
+.menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:sticky;top:62px;z-index:99}
+.dropdown.show{display:block}
+.dropdown button{width:100%;text-align:left;padding:14px;border:none;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.dropdown button b{font-size:16px}.dropdown button small{color:#666;display:block}
+.dropdown button.active{background:#0a1a3f;color:#fff;border-radius:10px}.dropdown button.active small{color:#ffcc00}
+.currency-bar{background:#ffcc00;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:62px;z-index:98}
+.currency-bar b{font-size:13px}.currency-bar select{padding:10px;border:none;border-radius:10px;font-size:14px;font-weight:800;min-width:220px}
+.currency-bar span{font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:28px 16px;text-align:center}
+.hero h1{font-size:26px;line-height:1.1}.hero h1 span{color:#ffcc00}
+.hero p{margin:12px 0;font-size:15px;line-height:1.6;opacity:.95}
+.hero-btn{display:inline-block;background:#ffcc00;color:#000;padding:14px 22px;border-radius:99px;font-weight:900;margin:6px}
+.hero-btn2{display:inline-block;background:#fff;color:#0a1a3f;padding:14px 22px;border-radius:99px;font-weight:900;margin:6px}
+.hero-btn3{display:inline-block;background:#25D366;color:#fff;padding:14px 22px;border-radius:99px;font-weight:900;margin:6px}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:6px 12px;border-radius:99px;font-size:12px;margin:4px}
+.ref-banner{display:none;background:#0a1a3f;color:#fff;padding:12px 14px;text-align:center;font-size:14px;border-bottom:3px solid #ffcc00}
+.ref-banner b{color:#ffcc00}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 8px;color:#0a1a3f}
+.card p{font-size:14px;line-height:1.7;color:#333}
+.tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.tag.blue{background:#e3f2fd;color:#0a1a3f}.tag.gold{background:#fff3cd;color:#7a5a00}
+ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
+.wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
+.wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
+.wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
+.hidden{display:none}
+.note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+label{font-size:13px;font-weight:800;color:#0a1a3f}
+.small{font-size:12px;color:#666;line-height:1.6}
+.curr-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px} .curr-table td{padding:10px;border-bottom:1px solid #eee}
+.tab-btn{flex:1;padding:13px;border:none;border-radius:10px;font-weight:900;cursor:pointer;background:#eee}
+.tab-btn.active{background:#0a1a3f;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy • Learn • Build • Earn</span></div>
+  <button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button>
+</div>
+
+<div class="ref-banner" id="refBanner">✅ You were invited by WhatsApp Number: <b id="refBannerNumber"></b> - We already know who invited you.</div>
+
+<div class="currency-bar">
+  <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
+  <select id="currencySelect" onchange="changeCurrency()">
+    <option value="USD">🇺🇸 USD - US Dollar $ - Default</option>
+    <option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option>
+    <option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option>
+    <option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option>
+    <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
+    <option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option>
+    <option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option>
+    <option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option>
+    <option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option>
+    <option value="GBP">🇬🇧 GBP - British Pound £</option>
+    <option value="EUR">🇪🇺 EUR - Euro €</option>
+    <option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option>
+    <option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option>
+    <option value="AED">🇦🇪 AED - UAE Dirham د.إ</option>
+    <option value="INR">🇮🇳 INR - Indian Rupee ₹</option>
+    <option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option>
+    <option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option>
+    <option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option>
+    <option value="AUD">🇦🇺 AUD - Australian Dollar A$</option>
+    <option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option>
+    <option value="BRL">🇧🇷 BRL - Brazilian Real R$</option>
+  </select>
+  <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
+</div>
+
+<div class="dropdown" id="dropdown">
+  <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>See everything at a glance</small></div><span>→</span></button>
+  <button onclick="goPage('profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Do NOT pay first. Join WhatsApp Group.</small></div><span>→</span></button>
+  <button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads - Choose Your Road</b><small>Road 1: $8 + Invite 10 / Road 2: $80</small></div><span>→</span></button>
+  <button onclick="goPage('payment.html')" class="active"><div><b>💳 Payment - Pay $8</b><small>After you create profile, pay here</small></div><span>→</span></button>
+  <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
+  <button onclick="goPage('admin.html')"><div><b>🛠️ Admin Dashboard</b><small>For Admin Only</small></div><span>→</span></button>
+</div>
+
+<div class="hero">
+  <div><span class="badge">✦ STEP 2 - PAYMENT - AFTER YOU CREATE PROFILE</span></div>
+  <h1>PAYMENT<br><span>Pay $8 To Start</span></h1>
+  <p>You have already created your FREE profile. You have chosen your road. Now pay to start learning.</p>
+  <p><b>NO REGISTRATION BEFORE PAYMENT. PAY FIRST, REGISTER SECOND.</b></p>
+</div>
+
+<div class="wrap">
+  <div class="card"><h2>💱 What You Will Pay</h2><table class="curr-table"><tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr><tr><td><b>Pay Now To Start</b></td><td><b class="conv-price" data-usd="8">$8</b></td></tr><tr><td><b>Remaining - Road 2 Only - Pay In Month 2</b></td><td><b class="conv-price" data-usd="72">$72</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
+
+  <!-- PAYMENT METHODS -->
+  <div class="card"><h2>💳 How To Pay - Choose One</h2>
+  <h3>Option 1: OPay / PalmPay / Bank Transfer</h3><p>Send <b><span class="price-tag" data-usd="8">$8</span></b> to:</p><p style="margin-top:8px"><b>Account Name:</b> Target Ventures Interbiz<br><b>Account Number:</b> 8166560012<br><b>Bank:</b> OPay / PalmPay - You will confirm on WhatsApp</p><p style="margin-top:8px">After you send money, send your receipt on WhatsApp. We will confirm and approve your payment.</p><a class="wa-btn wa-link" data-msg="Hello, I have paid $8 for Programming Made Easy. Here is my receipt." href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Here%20is%20my%20receipt." target="_blank">📤 Send Receipt On WhatsApp After Payment</a>
+  <h3 style="margin-top:18px">Option 2: Pay With Card / Online Link</h3><p>Tap the button below to pay online with your card. You will be taken to a secure payment page.</p><a class="wa-btn2" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20online%20payment%20link%20for%20Programming%20Made%20Easy%20-%20%248" target="_blank">💳 Get Online Payment Link - WhatsApp</a>
+  <div class="note"><b>Important:</b> After you pay, come back to this page. Click <b>REGISTER</b> below to create your account and get your dashboard. If you have already registered before, click <b>LOG IN</b>.</div>
+  </div>
+
+  <!-- REGISTER / LOGIN TABS -->
+  <div class="card"><h2>🔐 After Payment - Register Or Log In</h2><p><b>Pay First, Register Second.</b> You cannot register before you pay. After you pay, register here to get your dashboard.</p>
+  <div style="display:flex;gap:8px;margin:12px 0">
+    <button class="tab-btn active" id="btnRegister" onclick="showTab('register')">REGISTER - I Just Paid</button>
+    <button class="tab-btn" id="btnLogin" onclick="showTab('login')">LOG IN - I Already Registered</button>
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div id="tabRegister">
+    <label>Full Name</label><input id="regName" placeholder="e.g. John David">
+    <label>Username - Choose a username - e.g. john123</label><input id="regUsername" placeholder="Choose username">
+    <label>Email - Optional - If you have email</label><input id="regEmail" placeholder="e.g. john@gmail.com">
+    <label>WhatsApp Number</label><input id="regPhone" placeholder="e.g. 0803..." inputmode="numeric">
+    <label>Which Road Did You Choose?</label><select id="regRoad"><option value="Road 1 - Pay Only $8">Road 1 - Pay Only $8 + Invite 10</option><option value="Road 2 - Pay $80 Total">Road 2 - Pay $80 Total</option></select>
+    <label>Create Password</label><input id="regPass" type="password" placeholder="Create password">
+    <label>Confirm Password</label><input id="regPass2" type="password" placeholder="Type password again">
+    <button class="wa-btn" onclick="doRegister()">✅ REGISTER - CREATE MY DASHBOARD</button>
+    <p id="regMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p>
+    <p class="small" style="margin-top:8px">By registering, you confirm you have already paid $8. Admin will approve your payment. If you have not paid, your dashboard will stay locked.</p>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="tabLogin" class="hidden">
+    <label>Username OR Email</label><input id="loginUser" placeholder="Enter your username or email">
+    <label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
+    <button class="wa-btn" onclick="doLogin()">🔓 LOG IN - GO TO MY DASHBOARD</button>
+    <p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false" style="color:#0a1a3f;font-weight:800">Forgot Password? Click Here</a></p>
+    <div id="forgotBox" class="hidden" style="background:#fff3cd;padding:14px;border-radius:12px;margin-top:10px">
+      <b>Forgot Password?</b><p style="font-size:13px;margin:6px 0">Enter your Username or Email or WhatsApp Number. We will send you a new password on WhatsApp.</p>
+      <input id="forgotInput" placeholder="Enter Username / Email / WhatsApp Number">
+      <button class="wa-btn" onclick="doForgot()">📤 SEND ME NEW PASSWORD ON WHATSAPP</button>
+      <p id="forgotMsg" style="font-size:13px;text-align:center;margin-top:8px;"></p>
+    </div>
+    <p id="loginMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p>
+    <div class="note"><b>For Admin:</b> If you enter Admin Username / Admin Email + Admin Password, the system will know you are Admin. It will take you to <b>Admin Dashboard</b> automatically. Students will go to <b>Student Dashboard</b>.</div>
+  </div>
+  </div>
+
+  <div class="card"><h2>What Happens After You Register?</h2><ul class="check"><li>Admin will check your payment and approve it.</li><li>Your dashboard will open.</li><li>You will see how many people registered under you.</li><li>You will see your referral link (Road 1 only).</li><li>You will see your earnings and wallet.</li><li>You will start Month 1 learning.</li></ul></div>
+</div>
+
+<div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.<br>Programming Made Easy<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
+<a class="wa wa-link" data-msg="Hello, I want to pay $8 for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20pay%20%248%20for%20Programming%20Made%20Easy" target="_blank">💬 WhatsApp Us</a>
+
+<script>
+var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"}};
+var currentCurrency="USD";
+function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
+function changeCurrency(){
+  currentCurrency=document.getElementById('currencySelect').value;
+  var info=RATES[currentCurrency] || RATES.USD;
+  document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+"). 1 USD = "+info.symbol+" "+info.rate.toLocaleString()+" approx.";
+  document.querySelectorAll('.price-tag').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent="$"+usd+" ("+formatMoney(usd*info.rate, info.symbol)+")"; } });
+  document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+"  ("+"$"+usd+")"; } });
+  var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Example: Start $8 = "+formatMoney(8*info.rate, info.symbol)+" | Normal $80 = "+formatMoney(80*info.rate, info.symbol)+" | Sponsorship $300 = "+formatMoney(300*info.rate, info.symbol)+" in "+info.name; } }
+  try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){}
+}
+var referrerNumber="";
+function getReferrerFromURL(){ var params=new URLSearchParams(window.location.search); var r=params.get('ref') || params.get('referrer'); if(r){ r=r.replace(/\D/g,''); if(r) return r; } try{ var saved=localStorage.getItem('tvi_referrer'); if(saved) return saved; }catch(e){} return ""; }
+function applyReferrer(){
+  if(!referrerNumber) return;
+  var withPlus="+"+referrerNumber;
+  var banner=document.getElementById('refBanner');
+  if(banner){ banner.style.display='block'; document.getElementById('refBannerNumber').textContent=withPlus; }
+  document.querySelectorAll('a.wa-link, a.wa').forEach(function(a){
+    var baseMsg=a.getAttribute('data-msg') || "Hello, I want Programming Made Easy";
+    a.href="https://wa.me/2348166560012?text="+encodeURIComponent(baseMsg+" | I was invited by WhatsApp Number: "+withPlus);
+  });
+  try{ localStorage.setItem('tvi_referrer', referrerNumber); }catch(e){}
+}
+function toggleMenu(){ document.getElementById('dropdown').classList.toggle('show'); }
+function goPage(page){ var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
+function showTab(tab){
+  document.getElementById('tabRegister').classList.add('hidden');
+  document.getElementById('tabLogin').classList.add('hidden');
+  document.getElementById('btnRegister').classList.remove('active');
+  document.getElementById('btnLogin').classList.remove('active');
+  if(tab==='register'){ document.getElementById('tabRegister').classList.remove('hidden'); document.getElementById('btnRegister').classList.add('active'); }
+  else { document.getElementById('tabLogin').classList.remove('hidden'); document.getElementById('btnLogin').classList.add('active'); }
+}
+function showForgot(){ document.getElementById('forgotBox').classList.remove('hidden'); }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('pme_users')||'[]'); }catch(e){ return []; } }
+function saveUsers(u){ try{ localStorage.setItem('pme_users', JSON.stringify(u)); }catch(e){} }
+function doRegister(){
+  let name=document.getElementById('regName').value.trim();
+  let username=document.getElementById('regUsername').value.trim().toLowerCase();
+  let email=document.getElementById('regEmail').value.trim().toLowerCase();
+  let phone=document.getElementById('regPhone').value.trim();
+  let road=document.getElementById('regRoad').value;
+  let p1=document.getElementById('regPass').value;
+  let p2=document.getElementById('regPass2').value;
+  if(!name || !username || !phone || !p1){ document.getElementById('regMsg').innerText="Please fill Name, Username, WhatsApp Number and Password."; return; }
+  if(p1!==p2){ document.getElementById('regMsg').innerText="Passwords do not match. Please type same password twice."; return; }
+  let users=getUsers();
+  if(users.find(u=>u.username===username)){ document.getElementById('regMsg').innerText="This username is already taken. Choose another username."; return; }
+  // ADMIN CHECK - If username is admin, mark as admin. In real Supabase, admin is checked in database.
+  let isAdmin = (username==='admin' || email==='admin@targetventures.com');
+  let newUser={name:name, username:username, email:email, phone:phone, road:road, password:p1, role: isAdmin ? 'admin' : 'student', referrer: referrerNumber || '', created: new Date().toLocaleString()};
+  users.push(newUser);
+  saveUsers(users);
+  try{ localStorage.setItem('pme_current', JSON.stringify(newUser)); }catch(e){}
+  document.getElementById('regMsg').innerText="Congratulations "+name+"! You have registered. Admin will approve your payment. Your dashboard is ready.";
+  setTimeout(()=>{ if(isAdmin){ window.location.href='admin.html'; } else { window.location.href='dashboard.html'; } }, 1200);
+}
+function doLogin(){
+  let userInput=document.getElementById('loginUser').value.trim().toLowerCase();
+  let pass=document.getElementById('loginPass').value;
+  if(!userInput || !pass){ document.getElementById('loginMsg').innerText="Please enter Username or Email and Password."; return; }
+  let users=getUsers();
+  // ADMIN LOGIN - System knows admin by username/email
+  // Default Admin for demo: username = admin / email = admin@targetventures.com / password = admin123
+  // In real Supabase, this will be checked in database, not in code.
+  if((userInput==='admin' || userInput==='admin@targetventures.com') && pass==='admin123'){
+    let adminUser={name:'Admin', username:'admin', email:'admin@targetventures.com', role:'admin'};
+    try{ localStorage.setItem('pme_current', JSON.stringify(adminUser)); }catch(e){}
+    document.getElementById('loginMsg').innerText="Welcome Admin! System knows you are Admin. Going to Admin Dashboard...";
+    setTimeout(()=>{ window.location.href='admin.html'; }, 1000);
+    return;
+  }
+  let found=users.find(u=> (u.username===userInput || u.email===userInput) && u.password===pass);
+  if(!found){ document.getElementById('loginMsg').innerText="Wrong username/email or password. If you forgot password, click Forgot Password."; return; }
+  try{ localStorage.setItem('pme_current', JSON.stringify(found)); }catch(e){}
+  if(found.role==='admin'){ document.getElementById('loginMsg').innerText="Welcome Admin! Going to Admin Dashboard..."; setTimeout(()=>{ window.location.href='admin.html'; }, 800); }
+  else { document.getElementById('loginMsg').innerText="Welcome "+found.name+"! Going to your Dashboard..."; setTimeout(()=>{ window.location.href='dashboard.html'; }, 800); }
+}
+function doForgot(){
+  let v=document.getElementById('forgotInput').value.trim();
+  if(!v){ document.getElementById('forgotMsg').innerText="Please enter your Username / Email / WhatsApp Number."; return; }
+  let msg="Hello Target Ventures Interbiz, I forgot my password for Programming Made Easy. My Username / Email / WhatsApp is: "+v+". Please send me a new password on WhatsApp.";
+  if(referrerNumber) msg += " | I was invited by WhatsApp Number: +"+referrerNumber;
+  window.open("https://wa.me/2348166560012?text="+encodeURIComponent(msg), "_blank");
+  document.getElementById('forgotMsg').innerText="We have opened WhatsApp for you. Send the message. We will send you a new password.";
+}
+window.onload=function(){
+  referrerNumber=getReferrerFromURL();
+  if(referrerNumber) applyReferrer();
+  try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
+  changeCurrency();
+  if(referrerNumber) applyReferrer();
+};
+</script>
+</body>
+  </html>
