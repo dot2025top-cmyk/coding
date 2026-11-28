@@ -74,14 +74,16 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
   <button onclick="goPage('roads.html')"><div><b>🛣️ My Road</b></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment</b></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b></div><span>→</span></button>
-  <button onclick="goPage('tutorials.html')"><div><b>📚 Top Tutorials</b><small>HTML, CSS, JS, Python, SQL, PHP, Java, C++, ML</small></div><span>→</span></button>
+  <button onclick="goPage('tutorials.html')"><div><b>📚 Top Tutorials</b><small>Locked until Admin approves payment</small></div><span>→</span></button>
   <button onclick="doLogout()"><div><b>🚪 Log Out</b></div><span>→</span></button>
 </div>
 <div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - $</option><option value="NGN">🇳🇬 NGN - ₦</option><option value="GHS">🇬🇭 GHS - GH₵</option><option value="KES">🇰🇪 KES - KSh</option><option value="GBP">🇬🇧 GBP - £</option><option value="EUR">🇪🇺 EUR - €</option><option value="XOF">🇸🇳 XOF - CFA</option></select><span id="currencyNote">Prices in USD.</span></div>
 <div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Checking...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
-  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b></p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now - Bank Transfer:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><p>Please wait. Admin will check your payment and approve you.</p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
+  <!-- PENDING - NO TUTORIALS HERE - FIXED -->
+  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b> No referral link. No group link. No tutorials. Nothing.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now - Bank Transfer:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span><br><span style="font-size:12px">1. Transfer exact amount &nbsp; 2. Send receipt on WhatsApp &nbsp; 3. Admin checks First Bank & approves you</span></div><div class="note" style="background:#fff;text-align:left;color:#111"><b>🔒 Tutorials Locked:</b><br>Tutorials will appear here ONLY after Admin approves your $8 payment. Pay first, learn after.</div><p>Please wait. Admin will check your payment and approve you. After approval, your link + tutorials will appear here automatically.</p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
 
+  <!-- APPROVED ONLY - TUTORIALS INSIDE HERE NOW -->
   <div id="approvedBox" class="hidden">
     <div class="card"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me - Total</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid Under Me</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300 Sponsorship</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><p id="supaProfileStatus" style="font-size:12px;color:#666;margin-top:8px"></p></div>
 
@@ -101,10 +103,11 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
     <div class="card"><h2>🏦 5. Pay Second Payment - Bank Transfer</h2><p>To move to Group 2, complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today's Rate:</b> <span id="liveRateBox">1 USD = ₦1,520</span><br><b>Today You Pay For 1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page - Pay Second Payment →</a></div>
 
     <div class="card"><h2>👥 6. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
-  </div>
 
-  <!-- TUTORIALS LAST + COLLAPSED -->
-  <div class="card" style="border:3px solid #0a1a3f"><h2>📚 7. Top Tutorials - All 14 - At Bottom, Hidden</h2><p>Tutorials are here at bottom so they never cover Dashboard. Tap to open.</p><button id="tutToggleBtn" onclick="toggleTutorials()" style="background:#0a1a3f;color:#fff;padding:16px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">📚 SHOW TUTORIALS - Tap To Open ▼</button><div id="tutSection" class="hidden"><p style="margin-top:12px"><b id="lessonProgressText">Lesson 1 of 14</b></p><div class="progress"><div id="lessonProgressBar"></div></div><div class="tut-grid" id="tutList"></div><h3 id="lessonTitle" style="margin-top:14px">Lesson 1: HTML Tutorial</h3><p id="lessonExplain"></p><pre id="lessonCode"></pre><button onclick="copyLesson()" style="background:#ffcc00;color:#000;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%">📋 COPY THIS LESSON CODE</button><div class="note" id="lessonTip"></div><h3>✍️ YOUR CODE EDITOR</h3><textarea id="editor" rows="8"></textarea><button onclick="runCode()" style="background:#00a651;color:#fff;padding:13px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe><div class="nav-row"><button style="background:#eee;color:#0a1a3f" onclick="prevLesson()">← PREVIOUS LESSON</button><button style="background:#00a651;color:#fff" id="completeBtn" onclick="completeAndNext()">✅ I FINISHED - NEXT LESSON →</button></div><p id="completeMsg" style="font-size:13px;text-align:center;margin-top:8px;color:#0a7a3a;font-weight:800"></p><button onclick="goPage('tutorials.html')" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:10px">📚 OPEN FULL TUTORIALS PAGE →</button></div></div>
+    <!-- TUTORIALS - INSIDE APPROVED BOX ONLY - WILL NOT SHOW IF PENDING -->
+    <div class="card" style="border:3px solid #0a1a3f"><h2>📚 7. Top Tutorials - All 14 - Unlocked ✅</h2><p>You are approved! Tutorials are now unlocked. Tap to open.</p><button id="tutToggleBtn" onclick="toggleTutorials()" style="background:#0a1a3f;color:#fff;padding:16px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">📚 SHOW TUTORIALS - Tap To Open ▼</button><div id="tutSection" class="hidden"><p style="margin-top:12px"><b id="lessonProgressText">Lesson 1 of 14</b></p><div class="progress"><div id="lessonProgressBar"></div></div><div class="tut-grid" id="tutList"></div><h3 id="lessonTitle" style="margin-top:14px">Lesson 1: HTML Tutorial</h3><p id="lessonExplain"></p><pre id="lessonCode"></pre><button onclick="copyLesson()" style="background:#ffcc00;color:#000;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%">📋 COPY THIS LESSON CODE</button><div class="note" id="lessonTip"></div><h3>✍️ YOUR CODE EDITOR</h3><textarea id="editor" rows="8"></textarea><button onclick="runCode()" style="background:#00a651;color:#fff;padding:13px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe><div class="nav-row"><button style="background:#eee;color:#0a1a3f" onclick="prevLesson()">← PREVIOUS LESSON</button><button style="background:#00a651;color:#fff" id="completeBtn" onclick="completeAndNext()">✅ I FINISHED - NEXT LESSON →</button></div><p id="completeMsg" style="font-size:13px;text-align:center;margin-top:8px;color:#0a7a3a;font-weight:800"></p><button onclick="goPage('tutorials.html')" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:10px">📚 OPEN FULL TUTORIALS PAGE →</button></div></div>
+
+  </div>
 
   <div class="card"><h2>🚪 Log Out</h2><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🚪 LOG OUT</button></div>
 </div>
@@ -134,7 +137,13 @@ function updateLiveRateUI(){
 function changeCurrency(){var c=document.getElementById('currencySelect').value;var info=RATES[c]||RATES.USD;document.getElementById('currencyNote').textContent="Showing prices in "+info.name+".";try{localStorage.setItem('tvi_currency',c);}catch(e){}}
 function toggleMenu(e){if(e)e.stopPropagation();document.getElementById('dropdown').classList.toggle('show');}
 document.addEventListener('click',function(e){var dd=document.getElementById('dropdown');var btn=document.querySelector('.menu-btn');if(dd&&dd.classList.contains('show')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('show');}});
-function goPage(p){window.location.href=p;}
+function goPage(p){
+  // BLOCK tutorials.html if not approved
+  if(p==='tutorials.html'){
+    try{ var cur=JSON.parse(localStorage.getItem('pme_current')||'null'); var appr=JSON.parse(localStorage.getItem('pme_approved')||'{}'); if(cur && cur.role!=='admin' && !appr[cur.username]){ alert("🔒 Tutorials Locked! Pay $8 first. Admin must approve you before you can see Tutorials."); return; } }catch(e){}
+  }
+  window.location.href=p;
+}
 function doLogout(){try{localStorage.removeItem('pme_current');}catch(e){}window.location.href='payment.html';}
 function copyMyLink(){let t=document.getElementById('myRefLink').innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Link copied!'));else alert(t);}
 var CURRENT_USER=null;
@@ -169,7 +178,11 @@ async function loadMyQuestions(){
     if(prof && prof.length>0){ document.getElementById('supaProfileStatus').innerText="📄 My Profile in Supabase: "+prof[0].status.toUpperCase()+" - Link: "+(prof[0].link||""); }
   }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live questions."; }
 }
-function toggleTutorials(){ var s=document.getElementById('tutSection'); var b=document.getElementById('tutToggleBtn'); if(s.classList.contains('hidden')){ s.classList.remove('hidden'); b.textContent="📚 HIDE TUTORIALS - Tap To Close ▲"; showLessonByIndex(currentLessonIndex); } else { s.classList.add('hidden'); b.textContent="📚 SHOW TUTORIALS - Tap To Open ▼"; } }
+function toggleTutorials(){
+  // Double-check approval before opening
+  try{ var appr=JSON.parse(localStorage.getItem('pme_approved')||'{}'); if(CURRENT_USER && !appr[CURRENT_USER.username]){ alert("🔒 Tutorials Locked! Pay $8 first."); return; } }catch(e){}
+  var s=document.getElementById('tutSection'); var b=document.getElementById('tutToggleBtn'); if(s.classList.contains('hidden')){ s.classList.remove('hidden'); b.textContent="📚 HIDE TUTORIALS - Tap To Close ▲"; showLessonByIndex(currentLessonIndex); } else { s.classList.add('hidden'); b.textContent="📚 SHOW TUTORIALS - Tap To Open ▼"; }
+}
 var ALL_LESSONS=[
 {key:"html",name:"HTML Tutorial",title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website.",code:"<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick=\"alert('Hello!')\">Click Me</button>",tip:"TIP: Change David to your name."},
 {key:"css",name:"CSS Tutorial",title:"Lesson 2: CSS - Make It Beautiful",explain:"CSS is colour and beauty.",code:"<h1 style=\"color:red;text-align:center;\">I Am Red!</h1>\n<p style=\"background:yellow;padding:12px;\">Yellow box</p>",tip:"TIP: Change red to blue."},
@@ -263,4 +276,4 @@ window.onload=function(){
 };
 </script>
 </body>
-                                                                                                                                                  </html>
+</html>
