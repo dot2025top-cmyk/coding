@@ -10,8 +10,8 @@
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  // PAYSTACK API - YOUR REAL PUBLIC KEY - TEST MODE
   const PAYSTACK_PUBLIC_KEY = "pk_test_bfb29c92a64bfc2ff13bf2d1da89d83e401ad116";
+  const NGN_RATE = 1520;
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -34,13 +34,6 @@ a{text-decoration:none}
 .card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 8px;color:#0a1a3f}
 .card p{font-size:14px;line-height:1.7;color:#333}
-.tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
-ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
-.wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
-.wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
-.wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
-.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
-.hidden{display:none}
 .note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
 .note.green{background:#e8f5e9;border-color:#00a651}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
@@ -51,218 +44,83 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 .tab-btn.active{background:#0a1a3f;color:#fff}
 .pay-big{display:block;text-align:center;background:#ffcc00;color:#000;padding:20px;border-radius:14px;font-weight:900;font-size:20px;margin-top:12px;border:none;width:100%;cursor:pointer}
 .pay-green{display:block;text-align:center;background:#00a651;color:#fff;padding:18px;border-radius:14px;font-weight:900;font-size:17px;margin-top:12px;border:none;width:100%;cursor:pointer}
+.wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
+.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
-<div class="top">
-  <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy</span></div>
-  <button class="menu-btn" onclick="toggleMenu(event)">☰ MENU ▼</button>
-</div>
-
+<div class="top"><div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy</span></div><button class="menu-btn" onclick="toggleMenu(event)">☰ MENU ▼</button></div>
 <div class="dropdown" id="dropdown">
-  <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>See everything</small></div><span>→</span></button>
-  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE</b><small>Do NOT pay first</small></div><span>→</span></button>
-  <button onclick="goPage('profiles-comments.html')"><div><b>👥 Profiles & Comments</b><small>See people's profiles</small></div><span>→</span></button>
-  <button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads</b><small>Road 1: $8 / Road 2: $80</small></div><span>→</span></button>
-  <button onclick="goPage('payment.html')"><div><b>💳 Payment</b><small>Pay $8</small></div><span>→</span></button>
-  <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
+<button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>See everything</small></div><span>→</span></button>
+<button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE</b><small>Do NOT pay first</small></div><span>→</span></button>
+<button onclick="goPage('profiles-comments.html')"><div><b>👥 Profiles & Comments</b><small>See people's profiles</small></div><span>→</span></button>
+<button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads</b><small>Road 1: $8 / Road 2: $80</small></div><span>→</span></button>
+<button onclick="goPage('payment.html')"><div><b>💳 Payment</b><small>Pay $8</small></div><span>→</span></button>
+<button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
 </div>
-
-<div class="currency-bar">
-  <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
-  <select id="currencySelect" onchange="changeCurrency()">
-    <option value="USD">🇺🇸 USD - US Dollar $</option>
-    <option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option>
-    <option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option>
-    <option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option>
-    <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
-    <option value="GBP">🇬🇧 GBP - British Pound £</option>
-    <option value="EUR">🇪🇺 EUR - Euro €</option>
-    <option value="XOF">🇸🇳 XOF - CFA Franc CFA</option>
-    <option value="XAF">🇨🇲 XAF - CFA Franc FCFA</option>
-    <option value="UGX">🇺🇬 UGX - Ugandan Shilling USh</option>
-    <option value="TZS">🇹🇿 TZS - Tanzanian Shilling TSh</option>
-  </select>
-  <span id="currencyNote">Prices in USD.</span>
-</div>
-
-<div class="hero">
-  <h1>PAYMENT<br><span>Pay $8 To Start</span></h1>
-  <p>You have created your FREE profile. Now pay to start learning.</p>
-  <p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p>
-</div>
-
+<div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - US Dollar $</option><option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option><option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option><option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option><option value="ZAR">🇿🇦 ZAR - South African Rand R</option><option value="GBP">🇬🇧 GBP - British Pound £</option><option value="EUR">🇪🇺 EUR - Euro €</option><option value="XOF">🇸🇳 XOF - CFA Franc CFA</option><option value="XAF">🇨🇲 XAF - CFA Franc FCFA</option><option value="UGX">🇺🇬 UGX - Ugandan Shilling USh</option><option value="TZS">🇹🇿 TZS - Tanzanian Shilling TSh</option></select><span id="currencyNote">Prices in USD.</span></div>
+<div class="hero"><h1>PAYMENT<br><span>Pay $8 To Start - ₦12,160</span></h1><p>You have created your FREE profile. Now pay to start learning.</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
-  <div class="card"><h2>What You Will Pay</h2><table class="curr-table"><tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr><tr><td><b>Pay Now - First Payment</b></td><td><b class="conv-price" data-usd="8">$8</b></td></tr><tr><td><b>Second Payment - Later</b></td><td><b>Depends on persons you invite - 1 person = $7.20</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
-
-  <!-- NEW - PAYSTACK API - VARIABLE AMOUNT -->
-  <div class="card" style="border:2px solid #00a651"><h2>💳 Pay Now - With Paystack API - AUTO Approve</h2>
-  <p>Gateway will see your transfer / card automatically. After payment, you will enter <b>Group 1</b> automatically. No WhatsApp receipt, no manual approve from Founder.</p>
-  <div class="note green"><b>✅ AUTO MODE:</b> Pay → Gateway verifies → Auto-Add to Group 1 → Dashboard Opens.</div>
-  <label>Your Full Name</label><input id="payName" placeholder="Type your full name">
-  <label>Your Email</label><input id="payEmail" placeholder="Type your email">
-  <label>Your WhatsApp Number</label><input id="payPhone" placeholder="e.g. 0803..." inputmode="numeric">
-  <button class="pay-big" onclick="payEntry()">💳 PAY $8 NOW - FIRST PAYMENT →</button>
-  <p class="small" style="margin-top:10px;text-align:center">TEST MODE: Use test card 4084 0840 8408 4081, Expiry 12/30, CVV 408, PIN 0000 - No real money.</p>
-  </div>
-
-  <div class="card" style="border:2px solid #ffcc00"><h2>💰 Second Payment - Pay For Persons You Invited</h2>
-  <p>After you are in Group 1, you invite people. To move to Group 2, you must complete $72 total. <b>1 person = $7.20</b></p>
-  <p>Example: Invited 3 persons = 3 x $7.20 = <b>$21.60</b> &nbsp;|&nbsp; Invited 9 persons = 9 x $7.20 = <b>$64.80</b></p>
-  <label>How Many Persons Did You Invite?</label><input id="inviteCount" type="number" placeholder="Type number - e.g. 3" oninput="calcTopUp()">
-  <p id="topUpCalc" style="font-weight:900;color:#00a651;font-size:16px;text-align:center;margin:8px 0">You will pay: $0.00</p>
-  <button class="pay-green" onclick="payTopUp()">💰 PAY SECOND PAYMENT - VARIABLE AMOUNT</button>
-  <p class="small" style="margin-top:8px">Gateway will calculate amount from your invites. After you complete $72 total, you move to Group 2 automatically.</p>
-  <button onclick="simulateGateway()" style="padding:12px;width:100%;border:none;border-radius:10px;background:#eee;font-weight:900;margin-top:8px">🧪 TEST WITHOUT CARD - Simulate Gateway Success</button>
-  </div>
-
-  <div class="card"><h2>🔐 After Payment - Register Or Log In</h2>
-  <div style="display:flex;gap:8px;margin:12px 0">
-    <button class="tab-btn active" id="btnRegister" onclick="showTab('register')">REGISTER</button>
-    <button class="tab-btn" id="btnLogin" onclick="showTab('login')">LOG IN</button>
-  </div>
-
-  <div id="tabRegister">
-    <label>Full Name</label><input id="regName" placeholder="Your full name">
-    <label>Username</label><input id="regUsername" placeholder="Choose username">
-    <label>Email</label><input id="regEmail" placeholder="Your email">
-    <label>WhatsApp Number</label><input id="regPhone" placeholder="e.g. 0803..." inputmode="numeric">
-    <label>Which Road?</label><select id="regRoad"><option value="Road 1 - Pay Only $8">Road 1 - Pay Only $8</option><option value="Road 2 - Pay $80 Total">Road 2 - Pay $80 Total</option></select>
-    <label>Password</label><input id="regPass" type="password" placeholder="Create password">
-    <label>Confirm Password</label><input id="regPass2" type="password" placeholder="Type password again">
-    <button class="wa-btn" onclick="doRegister()">✅ REGISTER</button>
-    <p id="regMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p>
-  </div>
-
-  <div id="tabLogin" class="hidden">
-    <label>Username or Email</label><input id="loginUser" placeholder="Enter username or email">
-    <label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
-    <button class="wa-btn" onclick="doLogin()">🔓 LOG IN</button>
-    <p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false" style="color:#0a1a3f;font-weight:800">Forgot Password?</a></p>
-    <div id="forgotBox" class="hidden" style="background:#fff3cd;padding:14px;border-radius:12px;margin-top:10px">
-      <b>Forgot Password?</b><p style="font-size:13px;margin:6px 0">Enter your Username or Email or WhatsApp Number.</p>
-      <input id="forgotInput" placeholder="Username / Email / WhatsApp">
-      <button class="wa-btn" onclick="doForgot()">📤 SEND ME NEW PASSWORD ON WHATSAPP</button>
-      <p id="forgotMsg" style="font-size:13px;text-align:center;margin-top:8px;"></p>
-    </div>
-    <p id="loginMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p>
-  </div>
-  </div>
+<div class="card"><h2>What You Will Pay</h2><table class="curr-table"><tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr><tr><td><b>Pay Now - First Payment</b></td><td><b class="conv-price" data-usd="8">$8 = ₦12,160</b></td></tr><tr><td><b>Second Payment - Later</b></td><td><b>Depends on persons - 1 person = $7.20 = ₦10,944</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
+<div class="card" style="border:2px solid #00a651"><h2>💳 Pay Now - With Paystack - AUTO Approve</h2><p>Gateway will see your transfer / card automatically. After payment, you will enter <b>Group 1</b> automatically. No WhatsApp receipt.</p><div class="note green"><b>✅ AUTO MODE:</b> Pay → Gateway verifies → Auto-Add to Group 1 → Dashboard Opens. Paystack collects in Naira, we count as $8.</div><label>Your Full Name</label><input id="payName" placeholder="Type your full name"><label>Your Email</label><input id="payEmail" placeholder="Type your email"><label>Your WhatsApp Number</label><input id="payPhone" placeholder="e.g. 0803..." inputmode="numeric"><button class="pay-big" onclick="payEntry()">💳 PAY ₦12,160 NOW - $8 FIRST PAYMENT →</button><p class="small" style="margin-top:10px;text-align:center">TEST MODE: Use test card 4084 0840 8408 4081, Expiry 12/30, CVV 408, PIN 0000 - No real money.</p></div>
+<div class="card" style="border:2px solid #ffcc00"><h2>💰 Second Payment - Pay For Persons You Invited</h2><p>After Group 1, invite people. To move to Group 2, complete $72 total. <b>1 person = $7.20 = ₦10,944</b></p><p>Example: 3 persons = 3 x ₦10,944 = <b>₦32,832</b> &nbsp;|&nbsp; 9 persons = <b>₦98,496</b></p><label>How Many Persons Did You Invite?</label><input id="inviteCount" type="number" placeholder="Type number - e.g. 3" oninput="calcTopUp()"><p id="topUpCalc" style="font-weight:900;color:#00a651;font-size:16px;text-align:center;margin:8px 0">You will pay: ₦0 = $0.00</p><button class="pay-green" onclick="payTopUp()">💰 PAY SECOND PAYMENT - VARIABLE AMOUNT</button><p class="small" style="margin-top:8px">Gateway calculates from your invites. After $72 total, you move to Group 2 automatically.</p><button onclick="simulateGateway()" style="padding:12px;width:100%;border:none;border-radius:10px;background:#eee;font-weight:900;margin-top:8px">🧪 TEST WITHOUT CARD - Simulate Gateway Success</button></div>
+<div class="card"><h2>🔐 After Payment - Register Or Log In</h2><div style="display:flex;gap:8px;margin:12px 0"><button class="tab-btn active" id="btnRegister" onclick="showTab('register')">REGISTER</button><button class="tab-btn" id="btnLogin" onclick="showTab('login')">LOG IN</button></div><div id="tabRegister"><label>Full Name</label><input id="regName" placeholder="Your full name"><label>Username</label><input id="regUsername" placeholder="Choose username"><label>Email</label><input id="regEmail" placeholder="Your email"><label>WhatsApp Number</label><input id="regPhone" placeholder="e.g. 0803..." inputmode="numeric"><label>Which Road?</label><select id="regRoad"><option value="Road 1 - Pay Only $8">Road 1 - Pay Only $8</option><option value="Road 2 - Pay $80 Total">Road 2 - Pay $80 Total</option></select><label>Password</label><input id="regPass" type="password" placeholder="Create password"><label>Confirm Password</label><input id="regPass2" type="password" placeholder="Type password again"><button class="wa-btn" style="display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;border:none;width:100%;cursor:pointer" onclick="doRegister()">✅ REGISTER</button><p id="regMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p></div><div id="tabLogin" class="hidden"><label>Username or Email</label><input id="loginUser" placeholder="Enter username or email"><label>Password</label><input id="loginPass" type="password" placeholder="Enter password"><button class="wa-btn" style="display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;border:none;width:100%;cursor:pointer" onclick="doLogin()">🔓 LOG IN</button><p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false" style="color:#0a1a3f;font-weight:800">Forgot Password?</a></p><div id="forgotBox" class="hidden" style="background:#fff3cd;padding:14px;border-radius:12px;margin-top:10px"><b>Forgot Password?</b><p style="font-size:13px;margin:6px 0">Enter your Username or Email or WhatsApp Number.</p><input id="forgotInput" placeholder="Username / Email / WhatsApp"><button class="wa-btn" style="display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;border:none;width:100%;cursor:pointer" onclick="doForgot()">📤 SEND ME NEW PASSWORD ON WHATSAPP</button><p id="forgotMsg" style="font-size:13px;text-align:center;margin-top:8px;"></p></div><p id="loginMsg" style="text-align:center;margin-top:10px;font-size:13px;"></p></div></div>
 </div>
-
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
-<a class="wa wa-link" data-msg="Hello, I want to pay $8 for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20pay%20%248%20for%20Programming%20Made%20Easy" target="_blank">💬 WhatsApp Us</a>
-
+<a class="wa wa-link" data-msg="Hello, I want to pay $8 for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20pay%20%248%20for%20Programming%20Made%20Easy" target="_blank" style="position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200">💬 WhatsApp Us</a>
 <script>
-var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},UGX:{rate:3720,symbol:"USh",name:"Ugandan Shilling"},TZS:{rate:2680,symbol:"TSh",name:"Tanzanian Shilling"}};
+var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"CFA Franc"},UGX:{rate:3720,symbol:"USh",name:"Ugandan Shilling"},TZS:{rate:2680,symbol:"TSh",name:"Tanzanian Shilling"}};
 var currentCurrency="USD";
 function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
-function changeCurrency(){
-  currentCurrency=document.getElementById('currencySelect').value;
-  var info=RATES[currentCurrency] || RATES.USD;
-  document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+").";
-  document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+" ($"+usd+")"; } });
-  var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Start $8 = "+formatMoney(8*info.rate, info.symbol)+" | Normal $80 = "+formatMoney(80*info.rate, info.symbol)+" in "+info.name; } }
-  try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){}
-}
+function changeCurrency(){ currentCurrency=document.getElementById('currencySelect').value; var info=RATES[currentCurrency]||RATES.USD; document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+")."; document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+" ($"+usd+")"; } }); var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Start $8 = "+formatMoney(8*info.rate, info.symbol)+" | Normal $80 = "+formatMoney(80*info.rate, info.symbol)+" in "+info.name; } } try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){} }
 var referrerNumber="";
-function getReferrerFromURL(){ var params=new URLSearchParams(window.location.search); var r=params.get('ref') || params.get('referrer'); if(r){ r=r.replace(/\D/g,''); if(r) return r; } try{ var saved=localStorage.getItem('tvi_referrer'); if(saved) return saved; }catch(e){} return ""; }
-function applyReferrer(){
-  if(!referrerNumber) return;
-  document.querySelectorAll('a.wa-link, a.wa').forEach(function(a){
-    var baseMsg=a.getAttribute('data-msg') || "Hello, I want Programming Made Easy";
-    a.href="https://wa.me/2348166560012?text="+encodeURIComponent(baseMsg+" | I was invited by WhatsApp Number: +"+referrerNumber);
-  });
-  try{ localStorage.setItem('tvi_referrer', referrerNumber); }catch(e){}
-}
+function getReferrerFromURL(){ var params=new URLSearchParams(window.location.search); var r=params.get('ref')||params.get('referrer'); if(r){ r=r.replace(/\D/g,''); if(r) return r; } try{ var saved=localStorage.getItem('tvi_referrer'); if(saved) return saved; }catch(e){} return ""; }
+function applyReferrer(){ if(!referrerNumber) return; document.querySelectorAll('a.wa-link, a.wa').forEach(function(a){ var baseMsg=a.getAttribute('data-msg')||"Hello, I want Programming Made Easy"; a.href="https://wa.me/2348166560012?text="+encodeURIComponent(baseMsg+" | I was invited by WhatsApp Number: +"+referrerNumber); }); try{ localStorage.setItem('tvi_referrer', referrerNumber); }catch(e){} }
 function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
-document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd && dd.classList.contains('show') && !dd.contains(e.target) && !btn.contains(e.target)){ dd.classList.remove('show'); } });
-function goPage(page){ document.getElementById('dropdown').classList.remove('show'); var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
-function showTab(tab){
-  document.getElementById('tabRegister').classList.add('hidden');
-  document.getElementById('tabLogin').classList.add('hidden');
-  document.getElementById('btnRegister').classList.remove('active');
-  document.getElementById('btnLogin').classList.remove('active');
-  if(tab==='register'){ document.getElementById('tabRegister').classList.remove('hidden'); document.getElementById('btnRegister').classList.add('active'); }
-  else { document.getElementById('tabLogin').classList.remove('hidden'); document.getElementById('btnLogin').classList.add('active'); }
-}
+document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd&&dd.classList.contains('show')&&!dd.contains(e.target)&&!btn.contains(e.target)){ dd.classList.remove('show'); } });
+function goPage(page){ document.getElementById('dropdown').classList.remove('show'); var ref=referrerNumber?'?ref='+referrerNumber:''; window.location.href=page+ref; }
+function showTab(tab){ document.getElementById('tabRegister').classList.add('hidden'); document.getElementById('tabLogin').classList.add('hidden'); document.getElementById('btnRegister').classList.remove('active'); document.getElementById('btnLogin').classList.remove('active'); if(tab==='register'){ document.getElementById('tabRegister').classList.remove('hidden'); document.getElementById('btnRegister').classList.add('active'); } else { document.getElementById('tabLogin').classList.remove('hidden'); document.getElementById('btnLogin').classList.add('active'); } }
 function showForgot(){ document.getElementById('forgotBox').classList.remove('hidden'); }
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('pme_users')||'[]'); }catch(e){ return []; } }
 function saveUsers(u){ try{ localStorage.setItem('pme_users', JSON.stringify(u)); }catch(e){} }
-var ADMIN_USERNAME = "founder";
-var ADMIN_EMAIL = "dot2025.top@gmail.com";
-var ADMIN_PASSWORD = "SStone@@2020";
-
-// ===== PAYSTACK API - VARIABLE AMOUNT =====
-function getPayInfo(){
-  let name=document.getElementById('payName').value.trim() || document.getElementById('regName').value.trim();
-  let email=document.getElementById('payEmail').value.trim() || document.getElementById('regEmail').value.trim();
-  let phone=document.getElementById('payPhone').value.trim() || document.getElementById('regPhone').value.trim();
-  return {name:name, email:email, phone:phone};
-}
-function calcTopUp(){
-  let n=parseInt(document.getElementById('inviteCount').value||'0');
-  if(isNaN(n)||n<0) n=0;
-  let amt=n*7.20;
-  document.getElementById('topUpCalc').innerText="You will pay: $"+amt.toFixed(2)+"  ("+n+" persons x $7.20)";
-  return amt;
-}
+var ADMIN_USERNAME="founder"; var ADMIN_EMAIL="dot2025.top@gmail.com"; var ADMIN_PASSWORD="SStone@@2020";
+function getPayInfo(){ let name=document.getElementById('payName').value.trim()||document.getElementById('regName').value.trim(); let email=document.getElementById('payEmail').value.trim()||document.getElementById('regEmail').value.trim(); let phone=document.getElementById('payPhone').value.trim()||document.getElementById('regPhone').value.trim(); return {name:name,email:email,phone:phone}; }
+function calcTopUp(){ let n=parseInt(document.getElementById('inviteCount').value||'0'); if(isNaN(n)||n<0) n=0; let amtUSD=n*7.20; let amtNGN=amtUSD*NGN_RATE; document.getElementById('topUpCalc').innerText="You will pay: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"  ("+n+" persons x ₦10,944)"; return amtUSD; }
 function payWithPaystack(name, email, phone, amountUSD, type){
-  if(!name||!email||!phone){ alert("Type your Name, Email and WhatsApp Number first - in Pay boxes above."); return; }
+  if(!name||!email||!phone){ alert("Type your Name, Email and WhatsApp Number first."); return; }
   if(!email.includes('@')){ alert("Type correct email - e.g. david@gmail.com"); return; }
-  let amountInKobo = Math.round(amountUSD*100);
+  // FIXED: Paystack Nigeria = NGN ONLY
+  let amountNGN = amountUSD * NGN_RATE;
+  let amountInKobo = Math.round(amountNGN * 100);
   let handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
     email: email,
     amount: amountInKobo,
-    currency: "USD",
+    currency: "NGN",
     ref: 'PME-'+type+'-'+Date.now(),
-    metadata: { custom_fields: [
-      {display_name:"Name", variable_name:"name", value:name},
-      {display_name:"Phone", variable_name:"phone", value:phone},
-      {display_name:"Payment Type", variable_name:"type", value:type},
-      {display_name:"Amount USD", variable_name:"amount", value:String(amountUSD)}
-    ]},
-    callback: function(response){
-      // GATEWAY SAYS MONEY RECEIVED
-      autoAddMemberAfterGateway(name, phone, email, response.reference, amountUSD, type);
-    },
+    metadata: { custom_fields: [{display_name:"Name", variable_name:"name", value:name},{display_name:"Phone", variable_name:"phone", value:phone},{display_name:"Payment Type", variable_name:"type", value:type},{display_name:"Amount USD", variable_name:"amount", value:String(amountUSD)},{display_name:"Amount NGN", variable_name:"amount_ngn", value:String(amountNGN)}]},
+    callback: function(response){ autoAddMemberAfterGateway(name, phone, email, response.reference, amountUSD, type); },
     onClose: function(){ alert("Payment window closed. No money taken."); }
   });
   handler.openIframe();
 }
-function payEntry(){
-  let info=getPayInfo();
-  payWithPaystack(info.name, info.email, info.phone, 8, "entry");
-}
-function payTopUp(){
-  let info=getPayInfo();
-  let n=parseInt(document.getElementById('inviteCount').value||'0');
-  if(!n||n<=0){ alert("Type how many persons you invited - e.g. 3"); return; }
-  let amount=n*7.20;
-  if(!confirm("You invited "+n+" persons. You will pay $"+amount.toFixed(2)+" now. Continue?")) return;
-  payWithPaystack(info.name, info.email, info.phone, amount, "topup");
-}
+function payEntry(){ let info=getPayInfo(); payWithPaystack(info.name, info.email, info.phone, 8, "entry"); }
+function payTopUp(){ let info=getPayInfo(); let n=parseInt(document.getElementById('inviteCount').value||'0'); if(!n||n<=0){ alert("Type how many persons you invited - e.g. 3"); return; } let amount=n*7.20; let amountNGN=amount*NGN_RATE; if(!confirm("You invited "+n+" persons. You will pay ₦"+amountNGN.toLocaleString()+" = $"+amount.toFixed(2)+" now. Continue?")) return; payWithPaystack(info.name, info.email, info.phone, amount, "topup"); }
 async function autoAddMemberAfterGateway(name, phone, email, reference, amountUSD, type){
   try{
     if(type==="entry"){
-      // Check if already exists
       let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle();
       if(exists){ alert("You are already in Group 1. Going to Dashboard..."); window.location.href='dashboard.html'; return; }
       let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
-      if(error){ alert("Gateway paid but could not auto-add: "+error.message+" - Run SQL to open pme_members table."); return; }
+      if(error){ alert("Gateway paid but could not auto-add: "+error.message); return; }
       try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){}
-      // Auto-fill register form so user just clicks REGISTER
-      document.getElementById('regName').value=name;
-      document.getElementById('regEmail').value=email;
-      document.getElementById('regPhone').value=phone;
-      alert("✅ PAYMENT SUCCESS! $8 received. Ref: "+reference+"\n🎉 You are now in GROUP 1 automatically!\nNow fill password below and click REGISTER to open Dashboard.");
+      document.getElementById('regName').value=name; document.getElementById('regEmail').value=email; document.getElementById('regPhone').value=phone;
+      alert("✅ PAYMENT SUCCESS! ₦"+(amountUSD*NGN_RATE).toLocaleString()+" = $"+amountUSD+" received. Ref: "+reference+"\n🎉 You are now in GROUP 1 automatically!\nNow fill password below and click REGISTER.");
       document.getElementById('regName').scrollIntoView();
     } else {
-      // TOPUP - Update money
       let {data:cur} = await supabaseClient.from('pme_members').select('*').eq('phone', phone).single();
-      if(!cur){ alert("You are not in Group 1 yet. Pay $8 entry first."); return; }
+      if(!cur){ alert("You are not in Group 1 yet. Pay ₦12,160 entry first."); return; }
       let newMoney = parseFloat(cur.money_paid||0) + amountUSD;
       let totalValue = (cur.invited_count||0)*7.2 + (newMoney - 8);
       let remainingMoney = Math.max(0, 72 - totalValue);
@@ -270,76 +128,15 @@ async function autoAddMemberAfterGateway(name, phone, email, reference, amountUS
       let newGroup = (remainingMoney <= 0) ? 'Group 2' : 'Group 1';
       await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons, group_name:newGroup}).eq('id', cur.id);
       try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amountUSD, payment_type:'topup', status:'approved'}]); }catch(e){}
-      if(newGroup==='Group 2'){ alert("🚀 CONGRATULATIONS! You completed $72! You are now in GROUP 2! Ref: "+reference); }
-      else { alert("✅ Payment $"+amountUSD.toFixed(2)+" received. Ref: "+reference+"\nRemaining to Group 2: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)"); }
+      if(newGroup==='Group 2'){ alert("🚀 CONGRATULATIONS! You completed $72! You are now in GROUP 2! Ref: "+reference); } else { alert("✅ Payment ₦"+(amountUSD*NGN_RATE).toLocaleString()+" received. Ref: "+reference+"\nRemaining to Group 2: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)"); }
     }
   }catch(e){ alert("Error after payment: "+e.message); }
 }
-function simulateGateway(){
-  let info=getPayInfo();
-  if(!info.name||!info.email||!info.phone){ alert("Type Name, Email, Phone first."); return; }
-  let n=parseInt(document.getElementById('inviteCount').value||'0');
-  if(n>0){ autoAddMemberAfterGateway(info.name, info.phone, info.email, "SIM-TOPUP-"+Date.now(), n*7.20, "topup"); }
-  else { autoAddMemberAfterGateway(info.name, info.phone, info.email, "SIM-ENTRY-"+Date.now(), 8, "entry"); }
-}
-async function doRegister(){
-  let name=document.getElementById('regName').value.trim();
-  let username=document.getElementById('regUsername').value.trim().toLowerCase();
-  let email=document.getElementById('regEmail').value.trim().toLowerCase();
-  let phone=document.getElementById('regPhone').value.trim();
-  let road=document.getElementById('regRoad').value;
-  let p1=document.getElementById('regPass').value;
-  let p2=document.getElementById('regPass2').value;
-  if(!name || !username || !phone || !p1){ document.getElementById('regMsg').innerText="Please fill Name, Username, WhatsApp Number and Password."; return; }
-  if(p1!==p2){ document.getElementById('regMsg').innerText="Passwords do not match."; return; }
-  let users=getUsers();
-  if(users.find(u=>u.username===username)){ document.getElementById('regMsg').innerText="This username is already taken."; return; }
-  let isAdmin = (username===ADMIN_USERNAME || email===ADMIN_EMAIL);
-  let newUser={name:name, username:username, email:email, phone:phone, road:road, password:p1, role: isAdmin ? 'admin' : 'student', referrer: referrerNumber || '', created: new Date().toLocaleString()};
-  users.push(newUser);
-  saveUsers(users);
-  try{
-    await supabaseClient.from('pme_profiles').insert([{name:name, link:'Registered: '+username+' - '+road, comment:'Registered from Payment Page - Phone: '+phone+' - Referrer: '+(referrerNumber||'Direct'), status:'pending'}]);
-    document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Registered saved";
-  }catch(e){ }
-  try{ localStorage.setItem('pme_current', JSON.stringify(newUser)); }catch(e){}
-  document.getElementById('regMsg').innerText="Registered. Going to dashboard...";
-  setTimeout(()=>{ if(isAdmin){ window.location.href='admin.html'; } else { window.location.href='dashboard.html'; } }, 800);
-}
-function doLogin(){
-  let userInput=document.getElementById('loginUser').value.trim().toLowerCase();
-  let pass=document.getElementById('loginPass').value;
-  if(!userInput || !pass){ document.getElementById('loginMsg').innerText="Please enter Username or Email and Password."; return; }
-  let users=getUsers();
-  if((userInput===ADMIN_USERNAME || userInput===ADMIN_EMAIL) && pass===ADMIN_PASSWORD){
-    let adminUser={name:'Founder', username:ADMIN_USERNAME, email:ADMIN_EMAIL, role:'admin'};
-    try{ localStorage.setItem('pme_current', JSON.stringify(adminUser)); }catch(e){}
-    document.getElementById('loginMsg').innerText="Welcome. Going to dashboard...";
-    setTimeout(()=>{ window.location.href='admin.html'; }, 800);
-    return;
-  }
-  let found=users.find(u=> (u.username===userInput || u.email===userInput) && u.password===pass);
-  if(!found){ document.getElementById('loginMsg').innerText="Wrong username/email or password."; return; }
-  try{ localStorage.setItem('pme_current', JSON.stringify(found)); }catch(e){}
-  if(found.role==='admin'){ setTimeout(()=>{ window.location.href='admin.html'; }, 500); }
-  else { setTimeout(()=>{ window.location.href='dashboard.html'; }, 500); }
-}
-function doForgot(){
-  let v=document.getElementById('forgotInput').value.trim();
-  if(!v){ document.getElementById('forgotMsg').innerText="Please enter Username / Email / WhatsApp."; return; }
-  let msg="Hello, I forgot my password. My Username / Email / WhatsApp is: "+v+". Please send me a new password.";
-  if(referrerNumber) msg += " | I was invited by: +"+referrerNumber;
-  window.open("https://wa.me/2348166560012?text="+encodeURIComponent(msg), "_blank");
-  document.getElementById('forgotMsg').innerText="WhatsApp opened. Send the message.";
-}
-window.onload=function(){
-  referrerNumber=getReferrerFromURL();
-  if(referrerNumber) applyReferrer();
-  try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
-  changeCurrency();
-  if(referrerNumber) applyReferrer();
-  try{ supabaseClient.from('pme_profiles').select('id').limit(1).then(()=>{ document.getElementById('supaStatus').innerText="✅ Connected to Supabase"; }).catch(()=>{ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live saving."; }); }catch(e){}
-};
+function simulateGateway(){ let info=getPayInfo(); if(!info.name||!info.email||!info.phone){ alert("Type Name, Email, Phone first."); return; } let n=parseInt(document.getElementById('inviteCount').value||'0'); if(n>0){ autoAddMemberAfterGateway(info.name, info.phone, info.email, "SIM-TOPUP-"+Date.now(), n*7.20, "topup"); } else { autoAddMemberAfterGateway(info.name, info.phone, info.email, "SIM-ENTRY-"+Date.now(), 8, "entry"); } }
+async function doRegister(){ let name=document.getElementById('regName').value.trim(); let username=document.getElementById('regUsername').value.trim().toLowerCase(); let email=document.getElementById('regEmail').value.trim().toLowerCase(); let phone=document.getElementById('regPhone').value.trim(); let road=document.getElementById('regRoad').value; let p1=document.getElementById('regPass').value; let p2=document.getElementById('regPass2').value; if(!name||!username||!phone||!p1){ document.getElementById('regMsg').innerText="Please fill Name, Username, WhatsApp Number and Password."; return; } if(p1!==p2){ document.getElementById('regMsg').innerText="Passwords do not match."; return; } let users=getUsers(); if(users.find(u=>u.username===username)){ document.getElementById('regMsg').innerText="This username is already taken."; return; } let isAdmin=(username===ADMIN_USERNAME||email===ADMIN_EMAIL); let newUser={name:name, username:username, email:email, phone:phone, road:road, password:p1, role:isAdmin?'admin':'student', referrer:referrerNumber||'', created:new Date().toLocaleString()}; users.push(newUser); saveUsers(users); try{ await supabaseClient.from('pme_profiles').insert([{name:name, link:'Registered: '+username+' - '+road, comment:'Registered from Payment Page - Phone: '+phone+' - Referrer: '+(referrerNumber||'Direct'), status:'pending'}]); document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Registered saved"; }catch(e){} try{ localStorage.setItem('pme_current', JSON.stringify(newUser)); }catch(e){} document.getElementById('regMsg').innerText="Registered. Going to dashboard..."; setTimeout(()=>{ if(isAdmin){ window.location.href='admin.html'; } else { window.location.href='dashboard.html'; } }, 800); }
+function doLogin(){ let userInput=document.getElementById('loginUser').value.trim().toLowerCase(); let pass=document.getElementById('loginPass').value; if(!userInput||!pass){ document.getElementById('loginMsg').innerText="Please enter Username or Email and Password."; return; } let users=getUsers(); if((userInput===ADMIN_USERNAME||userInput===ADMIN_EMAIL)&&pass===ADMIN_PASSWORD){ let adminUser={name:'Founder', username:ADMIN_USERNAME, email:ADMIN_EMAIL, role:'admin'}; try{ localStorage.setItem('pme_current', JSON.stringify(adminUser)); }catch(e){} document.getElementById('loginMsg').innerText="Welcome. Going to dashboard..."; setTimeout(()=>{ window.location.href='admin.html'; }, 800); return; } let found=users.find(u=>(u.username===userInput||u.email===userInput)&&u.password===pass); if(!found){ document.getElementById('loginMsg').innerText="Wrong username/email or password."; return; } try{ localStorage.setItem('pme_current', JSON.stringify(found)); }catch(e){} if(found.role==='admin'){ setTimeout(()=>{ window.location.href='admin.html'; }, 500); } else { setTimeout(()=>{ window.location.href='dashboard.html'; }, 500); } }
+function doForgot(){ let v=document.getElementById('forgotInput').value.trim(); if(!v){ document.getElementById('forgotMsg').innerText="Please enter Username / Email / WhatsApp."; return; } let msg="Hello, I forgot my password. My Username / Email / WhatsApp is: "+v+". Please send me a new password."; if(referrerNumber) msg+=" | I was invited by: +"+referrerNumber; window.open("https://wa.me/2348166560012?text="+encodeURIComponent(msg), "_blank"); document.getElementById('forgotMsg').innerText="WhatsApp opened. Send the message."; }
+window.onload=function(){ referrerNumber=getReferrerFromURL(); if(referrerNumber) applyReferrer(); try{ let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){} changeCurrency(); if(referrerNumber) applyReferrer(); try{ supabaseClient.from('pme_profiles').select('id').limit(1).then(()=>{ document.getElementById('supaStatus').innerText="✅ Connected to Supabase"; }).catch(()=>{ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live saving."; }); }catch(e){} };
 </script>
 </body>
 </html>
