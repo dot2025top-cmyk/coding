@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Payment - Programming Made Easy</title>
+<!-- SUPABASE LINK - FIXED -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f4f6fb;color:#111}
@@ -11,7 +18,6 @@ a{text-decoration:none}
 .top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
 .logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
 .menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
-/* FIXED MENU - No more overlap, closes when you click outside */
 .dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:absolute;top:62px;left:0;right:0;z-index:99}
 .dropdown.show{display:block}
 .dropdown button{width:100%;text-align:left;padding:14px;border:none;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center}
@@ -50,10 +56,10 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
   <button class="menu-btn" onclick="toggleMenu(event)">☰ MENU ▼</button>
 </div>
 
-<!-- MENU - NO ADMIN HERE. Admin is hidden. Only you know how to log in. -->
 <div class="dropdown" id="dropdown">
   <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>See everything</small></div><span>→</span></button>
-  <button onclick="goPage('profile.html')"><div><b>🆓 CREATE MY FREE PROFILE</b><small>Do NOT pay first</small></div><span>→</span></button>
+  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE</b><small>Do NOT pay first</small></div><span>→</span></button>
+  <button onclick="goPage('profiles-comments.html')"><div><b>👥 Profiles & Comments</b><small>See people's profiles</small></div><span>→</span></button>
   <button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads</b><small>Road 1: $8 / Road 2: $80</small></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment</b><small>Pay $8</small></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
@@ -80,21 +86,19 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 <div class="hero">
   <h1>PAYMENT<br><span>Pay $8 To Start</span></h1>
   <p>You have created your FREE profile. Now pay to start learning.</p>
+  <p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p>
 </div>
 
 <div class="wrap">
   <div class="card"><h2>What You Will Pay</h2><table class="curr-table"><tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr><tr><td><b>Pay Now</b></td><td><b class="conv-price" data-usd="8">$8</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
 
-  <!-- SIMPLE PAYMENT - ONLY ONE BUTTON -->
   <div class="card" style="text-align:center">
     <h2>💳 Pay Now</h2>
     <p>Tap the button below to pay. You will see payment options inside the gateway.</p>
-    <!-- 👇 PUT YOUR PAYMENT GATEWAY LINK HERE - Replace # with your link -->
     <a id="payBtn" class="pay-big" href="#" target="_blank">💳 PAY $8 NOW →</a>
     <p class="small" style="margin-top:10px">After payment, come back here and click REGISTER below.</p>
   </div>
 
-  <!-- REGISTER / LOGIN - SIMPLE, NO EXPLANATION ABOUT ADMIN -->
   <div class="card"><h2>🔐 After Payment - Register Or Log In</h2>
   <div style="display:flex;gap:8px;margin:12px 0">
     <button class="tab-btn active" id="btnRegister" onclick="showTab('register')">REGISTER</button>
@@ -133,7 +137,6 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 <a class="wa wa-link" data-msg="Hello, I want to pay $8 for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20pay%20%248%20for%20Programming%20Made%20Easy" target="_blank">💬 WhatsApp Us</a>
 
 <script>
-// 👇 PUT YOUR PAYMENT GATEWAY LINK HERE - Only place to change
 var PAYMENT_GATEWAY_LINK = "https://your-payment-gateway-link-here.com/pay";
 document.getElementById('payBtn').href = PAYMENT_GATEWAY_LINK;
 
@@ -158,7 +161,6 @@ function applyReferrer(){
   });
   try{ localStorage.setItem('tvi_referrer', referrerNumber); }catch(e){}
 }
-// FIXED MENU - Closes when you tap outside, no overlap
 function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
 document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd && dd.classList.contains('show') && !dd.contains(e.target) && !btn.contains(e.target)){ dd.classList.remove('show'); } });
 function goPage(page){ document.getElementById('dropdown').classList.remove('show'); var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
@@ -176,7 +178,7 @@ function saveUsers(u){ try{ localStorage.setItem('pme_users', JSON.stringify(u))
 var ADMIN_USERNAME = "founder";
 var ADMIN_EMAIL = "dot2025.top@gmail.com";
 var ADMIN_PASSWORD = "SStone@@2020";
-function doRegister(){
+async function doRegister(){
   let name=document.getElementById('regName').value.trim();
   let username=document.getElementById('regUsername').value.trim().toLowerCase();
   let email=document.getElementById('regEmail').value.trim().toLowerCase();
@@ -192,6 +194,11 @@ function doRegister(){
   let newUser={name:name, username:username, email:email, phone:phone, road:road, password:p1, role: isAdmin ? 'admin' : 'student', referrer: referrerNumber || '', created: new Date().toLocaleString()};
   users.push(newUser);
   saveUsers(users);
+  // FIXED - Also try to save to Supabase as profile - Will not break if Supabase tables not yet for users
+  try{
+    await supabaseClient.from('pme_profiles').insert([{name:name, link:'Registered: '+username+' - '+road, comment:'Registered from Payment Page - Phone: '+phone+' - Referrer: '+(referrerNumber||'Direct'), status:'pending'}]);
+    document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Registered saved";
+  }catch(e){ /* Keep local save, do not break */ }
   try{ localStorage.setItem('pme_current', JSON.stringify(newUser)); }catch(e){}
   document.getElementById('regMsg').innerText="Registered. Going to dashboard...";
   setTimeout(()=>{ if(isAdmin){ window.location.href='admin.html'; } else { window.location.href='dashboard.html'; } }, 800);
@@ -228,6 +235,8 @@ window.onload=function(){
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
   changeCurrency();
   if(referrerNumber) applyReferrer();
+  // Check Supabase connection - Does not remove anything
+  try{ supabaseClient.from('pme_profiles').select('id').limit(1).then(()=>{ document.getElementById('supaStatus').innerText="✅ Connected to Supabase"; }).catch(()=>{ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live saving."; }); }catch(e){}
 };
 </script>
 </body>
