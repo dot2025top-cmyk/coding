@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard - Programming Made Easy</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  // REPLACE THIS WITH YOUR REAL PAYSTACK PUBLIC KEY WHEN YOU GET IT
-  const PAYSTACK_PUBLIC_KEY = "pk_test_XXXXXXXXXXXXXXXXXXXX";
+  // === COMPANY BANK ACCOUNT - REAL ===
+  const BANK_NAME = "First Bank";
+  const BANK_ACCOUNT_NUMBER = "2036341221";
+  const BANK_ACCOUNT_NAME = "Target Ventures Interbiz";
+  let NGN_RATE = 1520;
+  let LIVE_RATE_LOADED = false;
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -59,141 +62,148 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 .tabs button.active{background:#ffcc00;color:#000}
 pre{background:#0a1a3f;color:#aaffaa;padding:12px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap}
 iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
 </style>
 </head>
 <body>
-
-<div class="top">
-  <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Admin Dashboard • Programming Made Easy</span></div>
-  <button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button>
-</div>
-
-<div class="currency-bar">
-  <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
-  <select id="currencySelect" onchange="changeCurrency()">
-    <option value="USD">🇺🇸 USD - US Dollar $ - Default</option>
-    <option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option>
-    <option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option>
-    <option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option>
-    <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
-    <option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option>
-    <option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option>
-    <option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option>
-    <option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option>
-    <option value="GBP">🇬🇧 GBP - British Pound £</option>
-    <option value="EUR">🇪🇺 EUR - Euro €</option>
-    <option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option>
-    <option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option>
-    <option value="AED">🇦🇪 AED - UAE Dirham د.إ</option>
-    <option value="INR">🇮🇳 INR - Indian Rupee ₹</option>
-    <option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option>
-    <option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option>
-    <option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option>
-    <option value="AUD">🇦🇺 AUD - Australian Dollar A$</option>
-    <option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option>
-    <option value="BRL">🇧🇷 BRL - Brazilian Real R$</option>
-  </select>
-  <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
-</div>
-
+<div class="top"><div class="logo">TARGET VENTURES<br>INTERBIZ<span>Admin Dashboard • Programming Made Easy</span></div><button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button></div>
+<div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - US Dollar $ - Default</option><option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option><option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option><option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option><option value="ZAR">🇿🇦 ZAR - South African Rand R</option><option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option><option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option><option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option><option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option><option value="GBP">🇬🇧 GBP - British Pound £</option><option value="EUR">🇪🇺 EUR - Euro €</option><option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option><option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option><option value="AED">🇦🇪 AED - UAE Dirham د.إ</option><option value="INR">🇮🇳 INR - Indian Rupee ₹</option><option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option><option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option><option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option><option value="AUD">🇦🇺 AUD - Australian Dollar A$</option><option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option><option value="BRL">🇧🇷 BRL - Brazilian Real R$</option></select><span id="currencyNote">Prices in USD. Select your currency to see local price.</span></div>
 <div class="dropdown" id="dropdown">
-  <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>Go back to home</small></div><span>→</span></button>
-  <button onclick="goPage('create-profile.html')"><div><b>🆓 Create Profile Page</b><small>Free Profile Creation</small></div><span>→</span></button>
-  <button onclick="goPage('profiles-comments.html')"><div><b>👥 Profiles & Comments</b><small>See approved profiles</small></div><span>→</span></button>
-  <button onclick="goPage('roads.html')"><div><b>🛣️ Roads Page</b><small>Two Roads</small></div><span>→</span></button>
-  <button onclick="goPage('payment.html')"><div><b>💳 Payment Page</b><small>Register / Log In</small></div><span>→</span></button>
-  <button onclick="goPage('dashboard.html')"><div><b>📈 Student Dashboard</b><small>See as student</small></div><span>→</span></button>
-  <button onclick="goPage('admin.html')" class="active"><div><b>🛠️ Admin Dashboard</b><small>You are here</small></div><span>→</span></button>
-  <button onclick="doLogout()"><div><b>🚪 Log Out</b><small>Log out from admin</small></div><span>→</span></button>
+<button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>Go back to home</small></div><span>→</span></button>
+<button onclick="goPage('create-profile.html')"><div><b>🆓 Create Profile Page</b><small>Free Profile Creation</small></div><span>→</span></button>
+<button onclick="goPage('profiles-comments.html')"><div><b>👥 Profiles & Comments</b><small>See approved profiles</small></div><span>→</span></button>
+<button onclick="goPage('roads.html')"><div><b>🛣️ Roads Page</b><small>Two Roads</small></div><span>→</span></button>
+<button onclick="goPage('payment.html')"><div><b>💳 Payment Page</b><small>Register / Log In</small></div><span>→</span></button>
+<button onclick="goPage('dashboard.html')"><div><b>📈 Student Dashboard</b><small>See as student</small></div><span>→</span></button>
+<button onclick="goPage('admin.html')" class="active"><div><b>🛠️ Admin Dashboard</b><small>You are here</small></div><span>→</span></button>
+<button onclick="doLogout()"><div><b>🚪 Log Out</b><small>Log out from admin</small></div><span>→</span></button>
 </div>
-
-<div class="hero">
-  <h1>Welcome Founder 👋<br><span id="adminName">Target Ventures Interbiz</span></h1>
-  <p>You are Admin. System knows you are Admin because you logged in with Admin Username / Email + Password.</p>
-  <p>Username: <b id="adminUser">founder</b> | Email: <b>dot2025.top@gmail.com</b> | Role: <b style="color:#ffcc00">ADMIN - FOUNDER</b></p>
-  <p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p>
-</div>
-
+<div class="hero"><h1>Welcome Founder 👋<br><span id="adminName">Target Ventures Interbiz</span></h1><p>You are Admin. System knows you are Admin because you logged in with Admin Username / Email + Password.</p><p>Username: <b id="adminUser">founder</b> | Email: <b>dot2025.top@gmail.com</b> | Role: <b style="color:#ffcc00">ADMIN - FOUNDER</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
-  <div class="card" style="border:2px solid #00a651"><h2>👥 Approve Profiles - From Supabase - Waiting For You</h2><p>Profiles people sent from Profiles & Comments page. If you click <b>APPROVE</b>, everybody will see it. If you click <b>REJECT</b>, nobody will see it.</p><div id="pendingProfiles"><p style="font-size:13px;color:#666">Loading pending profiles from Supabase...</p></div><button class="btn-small btn-blue" onclick="loadSupabasePending()">🔄 REFRESH - Check New Ones</button></div>
 
-  <div class="card" style="border:2px solid #0a1a3f"><h2>💬 Approve Comments - From Supabase</h2><p>Comments people sent. Approve good ones only.</p><div id="pendingComments"><p style="font-size:13px;color:#666">Loading pending comments...</p></div></div>
+<!-- MANUAL BANK TRANSFER - NEW MAIN SECTION -->
+<div class="card" style="border:3px solid #00a651"><h2>🏦 Approve Bank Transfer Payments - MANUAL</h2><p><b>MANUAL MODE ON:</b> Customer pays to <b>First Bank - 2036341221 - Target Ventures Interbiz</b> then sends receipt on WhatsApp. <b>YOU must check First Bank app</b> and click APPROVE. No automatic approval.</p>
+<div class="bank-box"><b>Company Account:</b><br>Bank: <b>First Bank</b> | Number: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBox">Today: 1 USD = ₦1,520</span><br><b>First Payment:</b> <span id="todayPayNGN">$8 = ₦12,160</span> | <b>1 Person:</b> <span id="perPersonNGN">$7.20 = ₦10,944</span></div>
+<div class="note green"><b>Steps:</b> 1. Customer sends receipt on WhatsApp &nbsp; 2. Open First Bank app, confirm money is there &nbsp; 3. Type name/phone below &nbsp; 4. Click APPROVE - They enter Group 1</div>
+<label>Customer Full Name (from WhatsApp receipt)</label><input id="manualName" placeholder="e.g. Chidi Okafor">
+<label>Customer Email</label><input id="manualEmail" placeholder="e.g. chidi@gmail.com">
+<label>Customer WhatsApp / Phone</label><input id="manualPhone" placeholder="e.g. 0803...">
+<label>Payment Type</label><select id="manualType"><option value="entry">First Payment - $8 - Entry to Group 1</option><option value="topup">Second Payment - For Invited Persons - $7.20 x Persons</option></select>
+<label>How Many Persons? (Only for Second Payment - e.g. 3)</label><input id="manualPersons" type="number" placeholder="For First Payment leave 0 - For Second Payment type e.g. 3" value="0">
+<label>Amount in USD - Will auto-calculate</label><input id="manualAmountUSD" type="number" placeholder="8" value="8" oninput="calcManualNGN()">
+<p id="manualNGNPreview" style="font-weight:900;color:#00a651;text-align:center;font-size:16px">You will approve: ₦12,160 = $8.00</p>
+<button class="btn-small btn-green" onclick="approveManualPayment()" style="padding:16px;width:100%;font-size:16px">✅ APPROVE - I CHECKED FIRST BANK - MONEY IS THERE - ADD TO GROUP 1</button>
+<button class="btn-small btn-red" onclick="rejectManualPayment()" style="padding:12px;width:100%;margin-top:8px">❌ REJECT - No Money / Fake Receipt</button>
+<p class="small" style="margin-top:8px;text-align:center">Always check First Bank app before you click APPROVE. If you approve fake receipt, you lose money.</p>
+<h3>📋 Recent Manual Approvals</h3><div id="manualHistory"><p style="font-size:13px;color:#666">No manual approvals yet.</p></div>
+<button class="btn-small btn-blue" onclick="renderManualHistory()">🔄 REFRESH HISTORY</button></div>
 
-  <div class="card" style="border:2px solid #ffcc00"><h2>❓ Answer Questions - From Supabase</h2><p>Questions people asked in Create Profile and Profiles & Comments pages. Type your answer, click <b>SAVE ANSWER & APPROVE</b>. Everybody will see question + answer.</p><div id="pendingQuestions"><p style="font-size:13px;color:#666">Loading pending questions...</p></div></div>
+<div class="card" style="border:2px solid #00a651"><h2>👥 Approve Profiles - From Supabase - Waiting For You</h2><p>Profiles people sent from Profiles & Comments page. If you click <b>APPROVE</b>, everybody will see it. If you click <b>REJECT</b>, nobody will see it.</p><div id="pendingProfiles"><p style="font-size:13px;color:#666">Loading pending profiles from Supabase...</p></div><button class="btn-small btn-blue" onclick="loadSupabasePending()">🔄 REFRESH - Check New Ones</button></div>
+<div class="card" style="border:2px solid #0a1a3f"><h2>💬 Approve Comments - From Supabase</h2><p>Comments people sent. Approve good ones only.</p><div id="pendingComments"><p style="font-size:13px;color:#666">Loading pending comments...</p></div></div>
+<div class="card" style="border:2px solid #ffcc00"><h2>❓ Answer Questions - From Supabase</h2><p>Questions people asked in Create Profile and Profiles & Comments pages. Type your answer, click <b>SAVE ANSWER & APPROVE</b>. Everybody will see question + answer.</p><div id="pendingQuestions"><p style="font-size:13px;color:#666">Loading pending questions...</p></div></div>
 
-  <!-- FIXED GROUP - AUTO PAYMENT GATEWAY -->
-  <div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - AUTO by Payment Gateway</h2>
-  <p><b>Rule:</b> Everybody starts in <b>Group 1</b> after paying $8. <b>Payment Gateway does approval automatically.</b> You do NOT add manually. You do NOT approve manually. Gateway sees transfer / card, then auto-adds to Group 1.</p>
-  <div class="note green"><b>✅ AUTO MODE ON:</b> Paystack / Flutterwave → Sees Money → Auto-Adds to Group 1 → Dashboard Opens. No WhatsApp receipt needed.</div>
-  <div class="note"><b>Group 1:</b> <b id="group1Count">0</b> members &nbsp; | &nbsp; <b>Group 2:</b> <b id="group2Count">0</b> members</div>
-  <p><b>To move to Group 2:</b> Bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p>
-  <div id="membersList"><p style="font-size:13px;color:#666">Loading members...</p></div>
-  <button class="btn-small btn-blue" onclick="loadMembers()">🔄 REFRESH MEMBERS</button>
-  </div>
+<!-- GROUP - MANUAL NOW -->
+<div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - MANUAL by YOU</h2><p><b>Rule:</b> Everybody starts in <b>Group 1</b> after you approve their $8 bank transfer manually. <b>YOU approve, not gateway.</b> You check First Bank, then approve above.</p><div class="note green"><b>✅ MANUAL MODE ON:</b> Customer → Bank Transfer to First Bank 2036341221 → Sends Receipt on WhatsApp → YOU Check Bank → YOU Click APPROVE Above → Member Added to Group 1.</div><div class="note"><b>Group 1:</b> <b id="group1Count">0</b> members &nbsp; | &nbsp; <b>Group 2:</b> <b id="group2Count">0</b> members</div><p><b>To move to Group 2:</b> Bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p><div id="membersList"><p style="font-size:13px;color:#666">Loading members...</p></div><button class="btn-small btn-blue" onclick="loadMembers()">🔄 REFRESH MEMBERS</button></div>
 
-  <!-- NEW - PAYMENT GATEWAY TEST -->
-  <div class="card" style="border:2px solid #00a651"><h2>💳 Payment Gateway - Auto Approve - Pay $8</h2>
-  <p>This is how student will pay. Gateway will notice transfer/card automatically and add him to Group 1. <b>Test it here as Founder:</b></p>
-  <label>Test Student Name</label><input id="payName" placeholder="Type name - e.g. Test David">
-  <label>Test Student Email</label><input id="payEmail" placeholder="Type email">
-  <label>Test Student Phone / WhatsApp</label><input id="payPhone" placeholder="Type phone">
-  <button class="btn-small btn-green" onclick="payWithGateway()" style="padding:14px;width:100%;font-size:15px">💳 PAY $8 WITH PAYSTACK - AUTO ADD TO GROUP 1</button>
-  <p class="small" style="margin-top:8px">If Paystack key is still test key, it will open test payment. After payment success, member appears in Group 1 above automatically. No manual approve.</p>
-  <button class="btn-small btn-gold" onclick="simulateGatewaySuccess()" style="padding:12px;width:100%;margin-top:8px">🧪 SIMULATE GATEWAY SUCCESS - No Real Money - For Testing Only</button>
-  </div>
-
-  <!-- NEW - CODE EDITOR + LESSONS -->
-  <div class="card" style="border:2px solid #ffcc00"><h2>💻 Learn & Practice - Code Editor</h2>
-  <p>Student learns here. Step 1: Read lesson. Step 2: Tap COPY. Step 3: Paste in Editor. Step 4: Tap RUN.</p>
-  <div class="tabs">
-  <button id="btnHTML" class="active" onclick="showLesson('html')">HTML</button>
-  <button id="btnCSS" onclick="showLesson('css')">CSS</button>
-  <button id="btnJS" onclick="showLesson('js')">JavaScript</button>
-  </div>
-  <div id="lessonBox" style="margin-top:12px"></div>
-  <h3>✍️ YOUR CODE EDITOR - Test Your Work Here</h3>
-  <textarea id="editor" rows="8"><h1>Hello World</h1><p>My first website!</p><button onclick="alert('It works!')">Click Me</button></textarea>
-  <button class="btn-small btn-green" onclick="runCode()" style="padding:13px;width:100%">▶ RUN CODE - SEE RESULT</button>
-  <h3>Result:</h3>
-  <iframe id="output"></iframe>
-  </div>
-
-  <div class="card"><h2>📊 Admin Numbers - Today</h2>
-  <div class="dash-grid">
-    <div class="dash"><b id="totalStudents">0</b><span>Total Students Registered</span></div>
-    <div class="dash"><b id="totalPaid">0</b><span>Total Who Paid $8</span></div>
-    <div class="dash"><b id="totalRoad1">0</b><span>Road 1 Students</span></div>
-    <div class="dash"><b id="totalRoad2">0</b><span>Road 2 Students</span></div>
-    <div class="dash admin"><b id="totalMoney">$0</b><span>Total Money - $8 x Paid Students</span></div>
-    <div class="dash admin"><b id="totalToPay">$0</b><span>Total To Pay Out - Referral Earnings + $300 Sponsorship</span></div>
-  </div>
-  <table class="curr-table"><tr><td><b>Total Money In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="moneyConv">$0</b></td></tr><tr><td><b>Total To Pay Out In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="payoutConv">$0</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
-  </div>
-
-  <div class="card"><h2>✅ Students - Auto Approved By Gateway</h2><p>Students below are auto-approved by Payment Gateway. No manual approve needed. Search to see status.</p>
-  <label>Search Student - Type Username / Email / Phone</label><input id="searchInput" placeholder="Type username, email or phone to search..." oninput="renderStudents()">
-  <div id="studentsList"><p style="font-size:13px;color:#666">No students yet. Students will appear here after they register on Payment Page.</p></div>
-  </div>
-
-  <div class="card"><h2>👥 Who Is Under Who - Referral Tree</h2><p>See who invited who. System already knows because referral link carries referrer WhatsApp number.</p><div id="referralTree"><p style="font-size:13px;color:#666">No referrals yet. When a student comes through another student's link, they will appear here.</p></div></div>
-
-  <div class="card"><h2>💸 Withdrawal Requests - Road 1 Only</h2><p>Students will request withdrawal on WhatsApp when their wallet reaches <b><span class="price-tag" data-usd="10">$10</span></b>. Check their earnings. If correct, send money to OPay / PalmPay / Bank and tap <b>PAID</b>.</p><div id="withdrawList"><p style="font-size:13px;color:#666">No withdrawal requests yet. When student reaches $10, they will send you WhatsApp message to withdraw.</p></div></div>
-
-  <div class="card" style="border:2px solid #ffcc00"><h2>🏆 $300 Sponsorship - 300 People In 3 Months</h2><p>Check who reached 300 people. If they reached 300, give them <b><span class="price-tag" data-usd="300">$300</span> Sponsorship</b> to start their business as a programmer.</p><div id="sponsorList"><p style="font-size:13px;color:#666">Nobody has reached 300 yet. When someone reaches 300, they will appear here.</p></div><div class="note"><b>Rule:</b> Student must have invited 10 in Month 1 to qualify, then reach 300 total in 3 months. First 10 = Qualify. Next 290 x $2 = $580 earnings + $300 sponsorship = $880 total.</div></div>
-
-  <div class="card"><h2>📢 Send Announcement To WhatsApp Group</h2><p>Write announcement here. Copy it and send to WhatsApp Group.</p><input id="announceInput" placeholder="e.g. Good morning, today is Month 1 Lesson 5..."><button onclick="copyAnnounce()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">📋 COPY ANNOUNCEMENT</button><p id="announceMsg" style="font-size:13px;text-align:center;margin-top:8px"></p></div>
-
-  <div class="card"><h2>🚪 Log Out</h2><p>Tap below to log out from Admin. You will need Founder Username / Email + Password to log in again.</p><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">🚪 LOG OUT - ADMIN</button></div>
+<div class="card" style="border:2px solid #ffcc00"><h2>💻 Learn & Practice - Code Editor</h2><p>Student learns here. Step 1: Read lesson. Step 2: Tap COPY. Step 3: Paste in Editor. Step 4: Tap RUN.</p><div class="tabs"><button id="btnHTML" class="active" onclick="showLesson('html')">HTML</button><button id="btnCSS" onclick="showLesson('css')">CSS</button><button id="btnJS" onclick="showLesson('js')">JavaScript</button></div><div id="lessonBox" style="margin-top:12px"></div><h3>✍️ YOUR CODE EDITOR - Test Your Work Here</h3><textarea id="editor" rows="8"><h1>Hello World</h1><p>My first website!</p><button onclick="alert('It works!')">Click Me</button></textarea><button class="btn-small btn-green" onclick="runCode()" style="padding:13px;width:100%">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe></div>
+<div class="card"><h2>📊 Admin Numbers - Today</h2><div class="dash-grid"><div class="dash"><b id="totalStudents">0</b><span>Total Students Registered</span></div><div class="dash"><b id="totalPaid">0</b><span>Total Who Paid $8</span></div><div class="dash"><b id="totalRoad1">0</b><span>Road 1 Students</span></div><div class="dash"><b id="totalRoad2">0</b><span>Road 2 Students</span></div><div class="dash admin"><b id="totalMoney">$0</b><span>Total Money - $8 x Paid Students</span></div><div class="dash admin"><b id="totalToPay">$0</b><span>Total To Pay Out - Referral Earnings + $300 Sponsorship</span></div></div><table class="curr-table"><tr><td><b>Total Money In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="moneyConv">$0</b></td></tr><tr><td><b>Total To Pay Out In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="payoutConv">$0</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
+<div class="card"><h2>✅ Students - Approved Manually By YOU</h2><p>Students below are approved by YOU after you check First Bank transfer. No automatic approval.</p><label>Search Student - Type Username / Email / Phone</label><input id="searchInput" placeholder="Type username, email or phone to search..." oninput="renderStudents()"><div id="studentsList"><p style="font-size:13px;color:#666">No students yet. Students will appear here after they register on Payment Page.</p></div></div>
+<div class="card"><h2>👥 Who Is Under Who - Referral Tree</h2><p>See who invited who. System already knows because referral link carries referrer WhatsApp number.</p><div id="referralTree"><p style="font-size:13px;color:#666">No referrals yet. When a student comes through another student's link, they will appear here.</p></div></div>
+<div class="card"><h2>💸 Withdrawal Requests - Road 1 Only</h2><p>Students will request withdrawal on WhatsApp when their wallet reaches <b><span class="price-tag" data-usd="10">$10</span></b>. Check their earnings. If correct, send money to OPay / PalmPay / Bank and tap <b>PAID</b>.</p><div id="withdrawList"><p style="font-size:13px;color:#666">No withdrawal requests yet. When student reaches $10, they will send you WhatsApp message to withdraw.</p></div></div>
+<div class="card" style="border:2px solid #ffcc00"><h2>🏆 $300 Sponsorship - 300 People In 3 Months</h2><p>Check who reached 300 people. If they reached 300, give them <b><span class="price-tag" data-usd="300">$300</span> Sponsorship</b> to start their business as a programmer.</p><div id="sponsorList"><p style="font-size:13px;color:#666">Nobody has reached 300 yet. When someone reaches 300, they will appear here.</p></div><div class="note"><b>Rule:</b> Student must have invited 10 in Month 1 to qualify, then reach 300 total in 3 months. First 10 = Qualify. Next 290 x $2 = $580 earnings + $300 sponsorship = $880 total.</div></div>
+<div class="card"><h2>📢 Send Announcement To WhatsApp Group</h2><p>Write announcement here. Copy it and send to WhatsApp Group.</p><input id="announceInput" placeholder="e.g. Good morning, today is Month 1 Lesson 5..."><button onclick="copyAnnounce()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">📋 COPY ANNOUNCEMENT</button><p id="announceMsg" style="font-size:13px;text-align:center;margin-top:8px"></p></div>
+<div class="card"><h2>🚪 Log Out</h2><p>Tap below to log out from Admin. You will need Founder Username / Email + Password to log in again.</p><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">🚪 LOG OUT - ADMIN</button></div>
 </div>
-
 <div class="footer"><b>Target Ventures Interbiz</b><br>Admin Only - Founder - Programming Made Easy<br>Learn, Build, Create and Earn.<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
-
 <script>
 var ADMIN_USERNAME = "founder";
 var ADMIN_EMAIL = "dot2025.top@gmail.com";
 var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"}};
 var currentCurrency="USD";
 function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
+async function fetchLiveNGNRate(){
+  try{
+    let res = await fetch('https://open.er-api.com/v6/latest/USD');
+    let data = await res.json();
+    if(data && data.rates && data.rates.NGN){ NGN_RATE = Math.round(data.rates.NGN); RATES.NGN.rate = NGN_RATE; LIVE_RATE_LOADED = true; }
+  }catch(e){
+    try{ let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD'); let d2=await r2.json(); if(d2 && d2.rates && d2.rates.NGN){ NGN_RATE=Math.round(d2.rates.NGN); RATES.NGN.rate=NGN_RATE; LIVE_RATE_LOADED=true; } }catch(e2){}
+  }
+  updateLiveRateUI();
+}
+function updateLiveRateUI(){
+  document.getElementById('liveRateNote').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " (Live Rate)" : " (Standard Rate)");
+  document.getElementById('liveRateBox').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " - Live today" : " - Updating...");
+  document.getElementById('todayPayNGN').textContent = "$8 = ₦" + Math.round(8*NGN_RATE).toLocaleString();
+  document.getElementById('perPersonNGN').textContent = "$7.20 = ₦" + Math.round(7.20*NGN_RATE).toLocaleString();
+  calcManualNGN();
+}
+function calcManualNGN(){
+  let type=document.getElementById('manualType').value;
+  let persons=parseInt(document.getElementById('manualPersons').value||'0');
+  let amtInput=document.getElementById('manualAmountUSD');
+  if(type==='entry'){ amtInput.value=8; }
+  else { if(persons>0) amtInput.value=(persons*7.20).toFixed(2); }
+  let amt=parseFloat(amtInput.value||'0');
+  document.getElementById('manualNGNPreview').textContent = "You will approve: ₦" + Math.round(amt*NGN_RATE).toLocaleString() + " = $" + amt.toFixed(2) + "  (Rate: 1 USD = ₦" + NGN_RATE.toLocaleString() + ")";
+}
+function getManualHistory(){ try{ return JSON.parse(localStorage.getItem('pme_manual_history')||'[]'); }catch(e){ return []; } }
+function saveManualHistory(h){ try{ localStorage.setItem('pme_manual_history', JSON.stringify(h)); }catch(e){} }
+function renderManualHistory(){
+  let h=getManualHistory();
+  if(!h.length){ document.getElementById('manualHistory').innerHTML="<p style='font-size:13px;color:#666'>No manual approvals yet.</p>"; return; }
+  let html="";
+  h.slice().reverse().forEach(item=>{ html+="<div class='pending-item'><b>"+item.name+"</b> - "+item.phone+"<br><span style='font-size:13px'>"+item.type+" - $"+item.amount+" = ₦"+Math.round(item.amount*item.rate).toLocaleString()+" | Rate: ₦"+item.rate+" | "+item.date+"</span><br><span style='font-size:12px;color:#00a651'>✅ APPROVED - Added to Group 1 / Updated</span></div>"; });
+  document.getElementById('manualHistory').innerHTML=html;
+}
+async function approveManualPayment(){
+  let name=document.getElementById('manualName').value.trim();
+  let email=document.getElementById('manualEmail').value.trim();
+  let phone=document.getElementById('manualPhone').value.trim();
+  let type=document.getElementById('manualType').value;
+  let persons=parseInt(document.getElementById('manualPersons').value||'0');
+  let amtUSD=parseFloat(document.getElementById('manualAmountUSD').value||'0');
+  if(!name||!phone){ alert("Type Customer Name and Phone first - From WhatsApp receipt."); return; }
+  if(!amtUSD||amtUSD<=0){ alert("Type Amount in USD - e.g. 8"); return; }
+  let amtNGN=Math.round(amtUSD*NGN_RATE);
+  if(!confirm("CONFIRM - Did you check First Bank app?\n\nName: "+name+"\nPhone: "+phone+"\nAmount: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nType: "+type+"\n\nClick OK if money is REALLY in First Bank 2036341221. Click Cancel if not sure.")) return;
+  // Save history
+  let h=getManualHistory(); h.push({name:name,email:email,phone:phone,type:type,persons:persons,amount:amtUSD,rate:NGN_RATE,date:new Date().toLocaleString()}); saveManualHistory(h);
+  try{
+    if(type==='entry'){
+      let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle();
+      if(exists){ alert("This phone is already in Group 1. History saved."); renderManualHistory(); loadMembers(); return; }
+      let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
+      if(error){ alert("Could not add to Supabase: "+error.message+" - History saved locally. Check Supabase tables."); renderManualHistory(); return; }
+      try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){}
+      try{
+        let users=JSON.parse(localStorage.getItem('pme_users')||'[]');
+        let u=users.find(x=>x.phone===phone || x.email===email);
+        if(u){ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[u.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); }
+      }catch(e){}
+      alert("✅ APPROVED! "+name+" is now in GROUP 1.\nPaid: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nTell them on WhatsApp: You are confirmed, go and REGISTER / LOG IN.");
+    } else {
+      let {data:cur} = await supabaseClient.from('pme_members').select('*').eq('phone', phone).single();
+      if(!cur){ alert("This person is not in Group 1 yet. Approve First Payment $8 first."); return; }
+      let newMoney = parseFloat(cur.money_paid||0) + amtUSD;
+      let totalValue = (cur.invited_count||0)*7.2 + (newMoney - 8);
+      let remainingMoney = Math.max(0, 72 - totalValue);
+      let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2));
+      let newGroup = (remainingMoney <= 0) ? 'Group 2' : 'Group 1';
+      await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons, group_name:newGroup}).eq('id', cur.id);
+      try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amtUSD, payment_type:'topup', status:'approved'}]); }catch(e){}
+      if(newGroup==='Group 2') alert("🚀 CONGRATULATIONS! "+name+" completed $72! Now in GROUP 2!");
+      else alert("✅ Second Payment Approved. Remaining to Group 2: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)");
+    }
+  }catch(e){ alert("Error: "+e.message+" - History saved. Try Refresh Members."); }
+  renderManualHistory(); loadMembers(); renderStudents(); renderNumbers();
+  document.getElementById('manualName').value=""; document.getElementById('manualEmail').value=""; document.getElementById('manualPhone').value=""; document.getElementById('manualPersons').value="0"; document.getElementById('manualAmountUSD').value="8"; calcManualNGN();
+}
+function rejectManualPayment(){
+  let name=document.getElementById('manualName').value.trim()||"Customer";
+  if(!confirm("REJECT "+name+"? No money will be added. Tell them receipt is not correct.")) return;
+  alert("❌ Rejected. Tell "+name+" on WhatsApp: Receipt not confirmed. Please send correct receipt or pay again to First Bank 2036341221.");
+}
 function changeCurrency(){
   currentCurrency=document.getElementById('currencySelect').value;
   var info=RATES[currentCurrency] || RATES.USD;
@@ -218,16 +228,12 @@ function renderStudents(){
   if(users.length===0){ document.getElementById('studentsList').innerHTML="<p style='font-size:13px;color:#666'>No students yet. Students will appear here after they register on Payment Page.</p>"; return; }
   let html="";
   users.forEach((u,i)=>{
-    let status = approved[u.username] ? "✅ AUTO-APPROVED BY GATEWAY - Paid $8" : "⏳ PENDING - Waiting For Gateway Payment";
+    let status = approved[u.username] ? "✅ APPROVED MANUALLY BY YOU - Paid $8" : "⏳ PENDING - Waiting For Your Manual Approval After Bank Transfer";
     html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'><button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>";
   });
   document.getElementById('studentsList').innerHTML=html;
 }
-function viewStudent(username){
-  let users=getUsers(); let u=users.find(x=>x.username===username); if(!u) return;
-  let count=users.filter(x=>x.referrer && u.phone && x.referrer===u.phone.replace(/\D/g,'').replace(/^0+/,'')).length;
-  alert("Name: "+u.name+"\nUsername: "+u.username+"\nEmail: "+u.email+"\nPhone: "+u.phone+"\nRoad: "+u.road+"\nReferrer: "+(u.referrer||"Direct")+"\nPeople Under Him: "+count);
-}
+function viewStudent(username){ let users=getUsers(); let u=users.find(x=>x.username===username); if(!u) return; let count=users.filter(x=>x.referrer && u.phone && x.referrer===u.phone.replace(/\D/g,'').replace(/^0+/,'')).length; alert("Name: "+u.name+"\nUsername: "+u.username+"\nEmail: "+u.email+"\nPhone: "+u.phone+"\nRoad: "+u.road+"\nReferrer: "+(u.referrer||"Direct")+"\nPeople Under Him: "+count); }
 function renderNumbers(){
   let users=getUsers().filter(u=>u.role!=='admin');
   let approved=getApproved();
@@ -236,12 +242,7 @@ function renderNumbers(){
   let road2=users.filter(u=>(u.road||'').indexOf('Road 2')!==-1).length;
   let totalMoney=paidCount*8;
   let payout=0;
-  users.forEach(u=>{
-    let myPhone=(u.phone||'').replace(/\D/g,'').replace(/^0+/,'');
-    let cnt=users.filter(x=>x.referrer===myPhone).length;
-    if(cnt>10) payout+=(cnt-10)*2;
-    if(cnt>=300) payout+=300;
-  });
+  users.forEach(u=>{ let myPhone=(u.phone||'').replace(/\D/g,'').replace(/^0+/,''); let cnt=users.filter(x=>x.referrer===myPhone).length; if(cnt>10) payout+=(cnt-10)*2; if(cnt>=300) payout+=300; });
   document.getElementById('totalStudents').innerText=users.length;
   document.getElementById('totalPaid').innerText=paidCount;
   document.getElementById('totalRoad1').innerText=road1;
@@ -251,23 +252,13 @@ function renderNumbers(){
   document.getElementById('moneyConv').setAttribute('data-usd', totalMoney);
   document.getElementById('payoutConv').setAttribute('data-usd', payout);
   let treeHtml="";
-  users.forEach(u=>{
-    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
-    if(cnt>0) treeHtml+="<p style='padding:8px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> invited <b>"+cnt+" people</b> | Phone: "+u.phone+" | "+(cnt>=10?"✅ Qualified":"⏳ Need "+(10-cnt)+" more to qualify")+" | "+(cnt>=300?"🏆 Reached 300 - Give $300 Sponsorship":"")+"</p>";
-  });
+  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>0) treeHtml+="<p style='padding:8px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> invited <b>"+cnt+" people</b> | Phone: "+u.phone+" | "+(cnt>=10?"✅ Qualified":"⏳ Need "+(10-cnt)+" more to qualify")+" | "+(cnt>=300?"🏆 Reached 300 - Give $300 Sponsorship":"")+"</p>"; });
   if(treeHtml) document.getElementById('referralTree').innerHTML=treeHtml;
   let sponsorHtml="";
-  users.forEach(u=>{
-    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
-    if(cnt>=300) sponsorHtml+="<p style='padding:10px;border:1px solid #ffcc00;border-radius:10px;margin:6px 0'><b>"+u.name+" (@"+u.username+")</b> - "+cnt+" people - <b>Give $300 Sponsorship</b> - Phone: "+u.phone+"</p>";
-  });
+  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>=300) sponsorHtml+="<p style='padding:10px;border:1px solid #ffcc00;border-radius:10px;margin:6px 0'><b>"+u.name+" (@"+u.username+")</b> - "+cnt+" people - <b>Give $300 Sponsorship</b> - Phone: "+u.phone+"</p>"; });
   if(sponsorHtml) document.getElementById('sponsorList').innerHTML=sponsorHtml;
   let wHtml="";
-  users.forEach(u=>{
-    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
-    let earn=Math.max(0, cnt-10)*2;
-    if(earn>=10) wHtml+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> - Earnings: $"+earn+" - Can Withdraw - Phone: "+u.phone+"</p>";
-  });
+  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; let earn=Math.max(0, cnt-10)*2; if(earn>=10) wHtml+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> - Earnings: $"+earn+" - Can Withdraw - Phone: "+u.phone+"</p>"; });
   if(wHtml) document.getElementById('withdrawList').innerHTML=wHtml;
   changeCurrency();
 }
@@ -277,37 +268,15 @@ async function loadSupabasePending(){
     let {data:profiles} = await supabaseClient.from('pme_profiles').select('*').eq('status','pending').order('created_at',{ascending:false});
     let pDiv=document.getElementById('pendingProfiles');
     if(!profiles || profiles.length===0){ pDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending profiles. All approved or none sent yet.</p>"; }
-    else{
-      pDiv.innerHTML="";
-      profiles.forEach(p=>{
-        let d=document.createElement('div'); d.className='pending-item';
-        let link=p.link||"No link";
-        d.innerHTML="<b>"+p.name+"</b><br><span style='font-size:12px;color:#666'>Link: <a href='"+(link.startsWith('http')?link:'https://'+link)+"' target='_blank'>"+link+"</a></span><br><span style='font-size:13px'>"+(p.comment||"")+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveProfile("+p.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectProfile("+p.id+")\">❌ REJECT</button></div>";
-        pDiv.appendChild(d);
-      });
-    }
+    else{ pDiv.innerHTML=""; profiles.forEach(p=>{ let d=document.createElement('div'); d.className='pending-item'; let link=p.link||"No link"; d.innerHTML="<b>"+p.name+"</b><br><span style='font-size:12px;color:#666'>Link: <a href='"+(link.startsWith('http')?link:'https://'+link)+"' target='_blank'>"+link+"</a></span><br><span style='font-size:13px'>"+(p.comment||"")+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveProfile("+p.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectProfile("+p.id+")\">❌ REJECT</button></div>"; pDiv.appendChild(d); }); }
     let {data:comments} = await supabaseClient.from('pme_comments').select('*').eq('status','pending').order('created_at',{ascending:false});
     let cDiv=document.getElementById('pendingComments');
     if(!comments || comments.length===0){ cDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending comments.</p>"; }
-    else{
-      cDiv.innerHTML="";
-      comments.forEach(c=>{
-        let d=document.createElement('div'); d.className='pending-item';
-        d.innerHTML="<b>"+c.name+"</b><br><span style='font-size:13px'>"+c.comment+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveComment("+c.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectComment("+c.id+")\">❌ REJECT</button></div>";
-        cDiv.appendChild(d);
-      });
-    }
+    else{ cDiv.innerHTML=""; comments.forEach(c=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+c.name+"</b><br><span style='font-size:13px'>"+c.comment+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveComment("+c.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectComment("+c.id+")\">❌ REJECT</button></div>"; cDiv.appendChild(d); }); }
     let {data:qs} = await supabaseClient.from('pme_questions').select('*').eq('status','pending').order('created_at',{ascending:false});
     let qDiv=document.getElementById('pendingQuestions');
     if(!qs || qs.length===0){ qDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending questions.</p>"; }
-    else{
-      qDiv.innerHTML="";
-      qs.forEach(q=>{
-        let d=document.createElement('div'); d.className='pending-item';
-        d.innerHTML="<b>"+q.name+"</b> | Phone: "+(q.phone||"")+"<br><span style='font-size:13px'>Q: "+q.question+"</span><br><label>Your Answer:</label><textarea id='ans_"+q.id+"' rows='2' placeholder='Type your answer here...'></textarea><div style='margin-top:6px'><button class='btn-small btn-green' onclick=\"answerQuestion("+q.id+")\">💾 SAVE ANSWER & APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectQuestion("+q.id+")\">❌ REJECT</button></div>";
-        qDiv.appendChild(d);
-      });
-    }
+    else{ qDiv.innerHTML=""; qs.forEach(q=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+q.name+"</b> | Phone: "+(q.phone||"")+"<br><span style='font-size:13px'>Q: "+q.question+"</span><br><label>Your Answer:</label><textarea id='ans_"+q.id+"' rows='2' placeholder='Type your answer here...'></textarea><div style='margin-top:6px'><button class='btn-small btn-green' onclick=\"answerQuestion("+q.id+")\">💾 SAVE ANSWER & APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectQuestion("+q.id+")\">❌ REJECT</button></div>"; qDiv.appendChild(d); }); }
   }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Could not connect to Supabase. Check tables created: pme_profiles, pme_comments, pme_questions. Error: "+e.message; }
 }
 async function approveProfile(id){ await supabaseClient.from('pme_profiles').update({status:'approved'}).eq('id',id); alert("✅ Profile Approved! Everybody will see it now."); loadSupabasePending(); }
@@ -316,8 +285,6 @@ async function approveComment(id){ await supabaseClient.from('pme_comments').upd
 async function rejectComment(id){ if(!confirm("Reject this comment?")) return; await supabaseClient.from('pme_comments').update({status:'rejected'}).eq('id',id); alert("❌ Comment Rejected."); loadSupabasePending(); }
 async function answerQuestion(id){ var ans=document.getElementById('ans_'+id).value.trim(); if(!ans){ alert("Type your answer first."); return; } await supabaseClient.from('pme_questions').update({answer:ans, status:'approved'}).eq('id',id); alert("✅ Answer Saved & Approved! Everybody will see question + answer."); loadSupabasePending(); }
 async function rejectQuestion(id){ if(!confirm("Reject this question?")) return; await supabaseClient.from('pme_questions').update({status:'rejected'}).eq('id',id); alert("❌ Question Rejected."); loadSupabasePending(); }
-
-// GROUP - SAME AS YOUR OLD LOGIC
 async function loadMembers(){
   try{
     let {data:members, error} = await supabaseClient.from('pme_members').select('*').order('created_at',{ascending:false});
@@ -327,7 +294,7 @@ async function loadMembers(){
     let g2=(members||[]).filter(m=>m.group_name==='Group 2').length;
     document.getElementById('group1Count').innerText=g1;
     document.getElementById('group2Count').innerText=g2;
-    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. Gateway will add member automatically after $8 payment.</p>"; return; }
+    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. YOU will add member manually after $8 bank transfer above.</p>"; return; }
     div.innerHTML="";
     members.forEach(m=>{
       let d=document.createElement('div'); d.className='pending-item';
@@ -336,48 +303,7 @@ async function loadMembers(){
       d.innerHTML="<b>"+m.name+"</b> "+badge+"<br><span style='font-size:12px;color:#666'>Phone: "+(m.phone||"")+" | Joined: "+new Date(m.joined_date||m.created_at).toLocaleDateString()+"</span><br><span style='font-size:13px'>Invited: <b>"+m.invited_count+" / 10</b> | Money Paid: <b>$"+parseFloat(m.money_paid||0).toFixed(2)+"</b><br>Remaining Persons: <b>"+m.remaining_persons+"</b> | Remaining Money to Complete: <b>$"+parseFloat(m.remaining_money||0).toFixed(2)+"</b></span><br><div style='margin-top:8px'><button class='btn-small btn-blue' onclick=\"addInvite("+m.id+","+m.invited_count+","+m.money_paid+")\">➕ +1 INVITE</button> <button class='btn-small btn-gold' onclick=\"addPayment("+m.id+",'"+m.name+"',"+m.phone+")\">💰 ADD PAYMENT</button> "+(canMove?"<button class='btn-small btn-green' onclick=\"moveToGroup2("+m.id+")\">🚀 MOVE TO GROUP 2</button>":"<span style='font-size:12px;color:#666'>⏳ Not yet qualified - Stays in Group 1</span>")+"</div>";
       div.appendChild(d);
     });
-  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"<br>Run SQL to open table: ALTER TABLE pme_members ENABLE ROW LEVEL SECURITY; CREATE POLICY allow_all...</p>"; }
-}
-// AUTO-ADD CALLED BY PAYMENT GATEWAY - THIS IS THE KEY FUNCTION
-async function autoAddMemberAfterGateway(name, phone, email, reference){
-  // Check if already exists
-  let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle();
-  if(exists){ alert("This phone is already in Group 1."); loadMembers(); return; }
-  let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
-  if(error){ alert("Gateway paid but could not auto-add: "+error.message); return; }
-  try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){}
-  // Also mark local user as approved so dashboard opens
-  try{
-    let users=JSON.parse(localStorage.getItem('pme_users')||'[]');
-    let u=users.find(x=>x.phone===phone || x.email===email);
-    if(u){ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[u.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); }
-  }catch(e){}
-  alert("✅ PAYMENT SUCCESS! Gateway approved. "+name+" is now in Group 1 automatically. Ref: "+reference);
-  loadMembers(); renderStudents(); renderNumbers();
-}
-function payWithGateway(){
-  let name=document.getElementById('payName').value.trim();
-  let email=document.getElementById('payEmail').value.trim();
-  let phone=document.getElementById('payPhone').value.trim();
-  if(!name||!email||!phone){ alert("Type name, email and phone first."); return; }
-  if(PAYSTACK_PUBLIC_KEY.includes("XXXX")){ alert("Paystack key not yet set. Use SIMULATE button below for testing, or send me your Paystack Public Key and I will put it."); return; }
-  let handler = PaystackPop.setup({
-    key: PAYSTACK_PUBLIC_KEY,
-    email: email,
-    amount: 800, // $8 in cents - Paystack uses kobo/cents. For USD, 800 = $8.00
-    currency: "USD",
-    ref: 'PME-'+Date.now(),
-    metadata: { custom_fields: [{display_name:"Name", variable_name:"name", value:name},{display_name:"Phone", variable_name:"phone", value:phone}] },
-    callback: function(response){ autoAddMemberAfterGateway(name, phone, email, response.reference); },
-    onClose: function(){ alert("Payment window closed. No money taken."); }
-  });
-  handler.openIframe();
-}
-function simulateGatewaySuccess(){
-  let name=document.getElementById('payName').value.trim()||"Test David";
-  let email=document.getElementById('payEmail').value.trim()||"test@test.com";
-  let phone=document.getElementById('payPhone').value.trim()||"08000000000";
-  autoAddMemberAfterGateway(name, phone, email, "SIM-"+Date.now());
+  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"</p>"; }
 }
 async function addInvite(id, currentInvited, currentMoney){
   let newInvited = currentInvited + 1;
@@ -410,40 +336,24 @@ async function moveToGroup2(id){
   alert("🚀 Moved to Group 2! Congratulations!");
   loadMembers();
 }
-// LESSONS + EDITOR
 const lessons={
 html:{title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website. h1 is big heading, p is paragraph, button is button.",code:`<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick="alert('Hello!')">Click Me</button>`},
 css:{title:"Lesson 2: CSS - Make It Beautiful",explain:"CSS is colour and beauty. It changes colour, size, background.",code:`<h1 style="color:red; text-align:center;">I Am Red!</h1>\n<p style="background:yellow; padding:10px;">Yellow box</p>\n<button style="background:green;color:white;padding:10px;">Green Button</button>`},
 js:{title:"Lesson 3: JavaScript - Make It Work",explain:"JavaScript makes website talk and move. Click button, it does something.",code:`<h1 id="t">Hello</h1>\n<button onclick="document.getElementById('t').innerText='You Clicked Me! It Works!'">Click Me</button>`}
 };
-function showLesson(type){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('btn'+type.toUpperCase()).classList.add('active');
-  const L=lessons[type];
-  document.getElementById('lessonBox').innerHTML=`<h3>${L.title}</h3><p>${L.explain}</p><pre id="lessonCode">${L.code}</pre><button class="btn-small btn-gold" onclick="copyLesson()">📋 COPY THIS LESSON CODE</button>`;
-}
-function copyLesson(){
-  const txt=document.getElementById('lessonCode').innerText;
-  if(navigator.clipboard) navigator.clipboard.writeText(txt);
-  document.getElementById('editor').value=txt;
-  alert('Copied! Pasted in Editor below. Now tap RUN CODE.');
-}
-function runCode(){
-  const code=document.getElementById('editor').value;
-  document.getElementById('output').srcdoc=code;
-}
+function showLesson(type){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); document.getElementById('btn'+type.toUpperCase()).classList.add('active'); const L=lessons[type]; document.getElementById('lessonBox').innerHTML=`<h3>${L.title}</h3><p>${L.explain}</p><pre id="lessonCode">${L.code}</pre><button class="btn-small btn-gold" onclick="copyLesson()">📋 COPY THIS LESSON CODE</button>`; }
+function copyLesson(){ const txt=document.getElementById('lessonCode').innerText; if(navigator.clipboard) navigator.clipboard.writeText(txt); document.getElementById('editor').value=txt; alert('Copied! Pasted in Editor below. Now tap RUN CODE.'); }
+function runCode(){ const code=document.getElementById('editor').value; document.getElementById('output').srcdoc=code; }
 window.onload=function(){
   let current=null;
   try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
-  if(!current || current.role!=='admin' || (current.username!==ADMIN_USERNAME && current.email!==ADMIN_EMAIL)){
-    alert('Admin Only - Founder Only. Please log in with Founder Username / Email + Password on Payment Page.');
-    window.location.href='payment.html';
-    return;
-  }
+  if(!current || current.role!=='admin' || (current.username!==ADMIN_USERNAME && current.email!==ADMIN_EMAIL)){ alert('Admin Only - Founder Only. Please log in with Founder Username / Email + Password on Payment Page.'); window.location.href='payment.html'; return; }
   document.getElementById('adminName').innerText=current.name || 'Founder';
   document.getElementById('adminUser').innerText=current.username || current.email || 'founder';
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
-  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers(); showLesson('html');
+  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers(); showLesson('html'); updateLiveRateUI(); fetchLiveNGNRate(); renderManualHistory();
+  document.getElementById('manualType').addEventListener('change', calcManualNGN);
+  document.getElementById('manualPersons').addEventListener('input', calcManualNGN);
 };
 </script>
 </body>
