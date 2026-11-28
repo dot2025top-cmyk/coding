@@ -41,36 +41,20 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 .progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#00a651;width:0%}
 .locked{background:#ffebee;border:2px solid #d32f2f;border-radius:18px;padding:18px;margin:12px 0;text-align:center}.locked h2{color:#c62828}
 .bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
-.subject-card{border:3px solid #0a1a3f;border-radius:18px;padding:14px;margin:12px 0;background:#fff}
-.subject-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.subject-head h3{font-size:18px;color:#0a1a3f}.subject-head span{font-size:12px;background:#0a1a3f;color:#fff;padding:6px 10px;border-radius:99px}
-.lesson-item{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;background:#f8f9ff;cursor:pointer}
-.lesson-item.active{border-color:#00a651;background:#e8f5e9}
-.lesson-item b{font-size:14px}.lesson-item p{font-size:12px;color:#666}
-.lesson-detail{border:1px solid #00a651;border-radius:12px;padding:12px;margin:8px 0;background:#fff;display:none}
-.lesson-detail.show{display:block}
-pre{background:#0a1a3f;color:#aaffaa;padding:12px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:10px 0}
-textarea,input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:14px;margin:6px 0}
-iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
 .btn{padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:6px}
 .btn-green{background:#00a651;color:#fff}.btn-blue{background:#0a1a3f;color:#fff}.btn-gold{background:#ffcc00;color:#000}.btn-red{background:#d32f2f;color:#fff}.btn-grey{background:#eee;color:#0a1a3f}
-.chat-wrap{background:#ece5dd;border-radius:16px;padding:10px;margin-top:14px;border:2px solid #00a651}
-.chat-head{background:#075E54;color:#fff;padding:12px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center}
-.chat-head b{font-size:15px}.chat-head span{font-size:11px;background:#25D366;padding:4px 8px;border-radius:99px}
-.chat-msgs{background:#fff;min-height:140px;max-height:420px;overflow:auto;padding:10px}
-.msg{margin:10px 0;padding:12px;border-radius:14px;max-width:92%;font-size:15px;line-height:1.6;word-break:break-word}
-.msg.me{background:#dcf8c6;margin-left:auto}.msg.other{background:#f5f5f5;border:1px solid #eee}
-.msg small{font-size:11px;color:#666;display:block;margin-top:6px}
-.msg img{max-width:100%;border-radius:10px;margin-top:8px;display:block}
-.msg video{width:100%;max-height:300px;border-radius:10px;margin-top:8px;background:#000}
-.msg audio{width:100%;margin-top:8px}
-.chat-write{background:#fff;padding:12px;border-radius:12px;margin-top:10px;border:1px solid #ddd}
-.chat-write textarea{width:100%;min-height:70px;font-size:17px;padding:14px;border:2px solid #0a1a3f;border-radius:12px;margin:0;resize:vertical}
-.chat-icons{display:flex;gap:8px;margin-top:10px}
-.chat-icons button,.chat-icons label{flex:1;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
-.icon-attach{background:#eee}.icon-pic{background:#e3f2fd}.icon-mic{background:#fff3cd;border:2px solid #ff9800}.icon-send{background:#25D366;color:#fff}
-.rec-active{background:#d32f2f!important;color:#fff!important}
-.mic-note{font-size:12px;text-align:center;color:#666;margin-top:6px}
+/* ICON GRID */
+.icon-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.icon-item{background:#fff;border:2px solid #0a1a3f;border-radius:18px;padding:16px 6px;text-align:center;cursor:pointer;position:relative}
+.icon-item .big{font-size:38px;display:block}
+.icon-item b{font-size:13px;display:block;margin-top:6px;color:#0a1a3f}
+.icon-item small{font-size:11px;color:#666}
+.icon-item.locked-icon{background:#eee;border-color:#ccc;opacity:.75}
+.icon-item.locked-icon .big{filter:grayscale(1)}
+.icon-item .lock-badge{position:absolute;top:6px;right:6px;background:#d32f2f;color:#fff;font-size:11px;padding:3px 7px;border-radius:99px;font-weight:900}
+.icon-item .open-badge{position:absolute;top:6px;right:6px;background:#00a651;color:#fff;font-size:11px;padding:3px 7px;border-radius:99px;font-weight:900}
+.detail-box{display:none;background:#fff;border:2px solid #0a1a3f;border-radius:18px;padding:16px;margin:12px 0}
+.detail-box.show{display:block}
 </style>
 </head>
 <body>
@@ -88,17 +72,31 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
 <div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Loading...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="loadingNote" style="font-size:12px;color:#ffcc00">Loading your dashboard...</p></div>
 <div class="wrap">
   <div id="notLoggedBox" class="locked hidden"><h2>⚠️ You Are Not Logged In</h2><p>Your login expired. Please login again.</p><button onclick="goPage('payment.html')" class="btn btn-blue">🔑 LOGIN AGAIN →</button></div>
-  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><button onclick="location.reload()" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🔄 CHECK AGAIN - Did Admin Approve Me?</button><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
-  <div id="approvedBox" class="hidden">
-    <div class="card"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
-    <div class="card" id="road1Box"><h2>🔗 2. My Referral Link - Now Active</h2><div class="ref-link" id="myRefLink">...</div><button onclick="copyMyLink()" class="btn btn-blue">📋 COPY MY LINK</button><a class="wa-btn" id="shareMyLinkBtn" href="#" target="_blank">📤 Share My Link On WhatsApp</a></div>
-    <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div>
-    <div class="card"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p></div>
-    <div class="card"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
-    <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Groups - One Group Per Subject</h2><p>Lessons on top. Group chat below - Shared - Everybody sees same messages.</p><p style="font-size:13px"><b>Group 1:</b> HTML, CSS, JavaScript - Open now.</p><p style="font-size:13px"><b>Group 2:</b> Python, SQL, PHP, Java, C++ - Open now.</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
-    <div id="subjectsList"></div>
-    <div class="card"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
+
+  <!-- ICONS - ALWAYS VISIBLE, LOCKED IF NOT PAID -->
+  <div class="card"><h2>📱 My Dashboard - Tap An Icon</h2><p id="iconHint">Tap an icon to open it. If it shows 🔒 Locked, pay $8 first.</p>
+    <div class="icon-grid" id="iconGrid">
+      <div class="icon-item locked-icon" id="icon-numbers" onclick="clickIcon('numbers')"><span class="lock-badge" id="badge-numbers">🔒</span><span class="big">📊</span><b>My Numbers</b><small>People / Progress</small></div>
+      <div class="icon-item locked-icon" id="icon-link" onclick="clickIcon('link')"><span class="lock-badge" id="badge-link">🔒</span><span class="big">🔗</span><b>My Link</b><small>Referral Link</small></div>
+      <div class="icon-item locked-icon" id="icon-wallet" onclick="clickIcon('wallet')"><span class="lock-badge" id="badge-wallet">🔒</span><span class="big">💰</span><b>My Wallet</b><small>Earnings</small></div>
+      <div class="icon-item locked-icon" id="icon-people" onclick="clickIcon('people')"><span class="lock-badge" id="badge-people">🔒</span><span class="big">👥</span><b>People</b><small>Under Me</small></div>
+      <div class="icon-item locked-icon" id="icon-lecture" onclick="clickIcon('lecture')"><span class="lock-badge" id="badge-lecture">🔒</span><span class="big">📖</span><b>Lecture</b><small>Learn - Tutorials</small></div>
+      <div class="icon-item locked-icon" id="icon-group" onclick="clickIcon('group')"><span class="lock-badge" id="badge-group">🔒</span><span class="big">💬</span><b>Group</b><small>Ask Question</small></div>
+      <div class="icon-item locked-icon" id="icon-pay2" onclick="clickIcon('pay2')"><span class="lock-badge" id="badge-pay2">🔒</span><span class="big">🏦</span><b>Pay $72</b><small>Second Payment</small></div>
+      <div class="icon-item" id="icon-logout" onclick="doLogout()"><span class="big">🚪</span><b>Log Out</b><small>Exit</small></div>
+      <div class="icon-item" id="icon-payment" onclick="goPage('payment.html')"><span class="big">💳</span><b>Payment</b><small>Pay $8</small></div>
+    </div>
   </div>
+
+  <!-- DETAIL PANELS - OPEN WHEN ICON CLICKED AND APPROVED -->
+  <div id="detail-numbers" class="detail-box"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-link" class="detail-box"><div id="road1Box"><h2>🔗 2. My Referral Link - Now Active</h2><div class="ref-link" id="myRefLink">...</div><button onclick="copyMyLink()" class="btn btn-blue">📋 COPY MY LINK</button><a class="wa-btn" id="shareMyLinkBtn" href="#" target="_blank">📤 Share My Link On WhatsApp</a></div><div id="road2Box" class="hidden"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-wallet" class="detail-box"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-people" class="detail-box"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-pay2" class="detail-box"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+
+  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet. Icons above are 🔒 Locked. You cannot click them.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><button onclick="location.reload()" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🔄 CHECK AGAIN - Did Admin Approve Me?</button><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
+  <div id="approvedBox" class="hidden"><div class="card" style="border:3px solid #00a651"><h2>✅ Approved - All Icons Open</h2><p>Tap 📖 Lecture to learn. Tap 💬 Group to ask question. All icons above are now open.</p></div></div>
   <div class="card"><h2>🚪 Log Out</h2><button onclick="doLogout()" class="btn btn-red">🚪 LOG OUT</button></div>
 </div>
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.</div>
@@ -113,227 +111,28 @@ function goPage(p){ window.location.href=p; }
 function doLogout(){ try{localStorage.removeItem('pme_current');}catch(e){} window.location.href='payment.html'; }
 function copyMyLink(){ let t=document.getElementById('myRefLink').innerText; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Link copied!')); else alert(t); }
 var CURRENT_USER=null; window.IS_APPROVED=false; var IS_QUALIFIED=false;
-var SUBJECTS=[
-{key:"html",name:"HTML Group",emoji:"🧱",group:"Group 1",desc:"Complete HTML - From zero to building full pages",lessons:[
-{title:"1. What is HTML? - Bones of Website",explain:"HTML is the bones. Without it, no website.",code:"<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick=\"alert('Hello!')\">Click Me</button>"},
-{title:"2. Headings, Paragraphs & Text",explain:"h1 to h6, p, b, i. How to write text.",code:"<h1>Big Title</h1>\n<h2>Small Title</h2>\n<p>This is a <b>bold</b> paragraph.</p>"},
-{title:"3. Links & Images",explain:"a tag for links, img tag for pictures.",code:"<a href=\"https://google.com\">Go to Google</a>\n<img src=\"https://via.placeholder.com/200\" width=\"200\">"},
-{title:"4. Lists - Ordered & Unordered",explain:"ul, ol, li. How to make lists.",code:"<ul>\n<li>Rice</li>\n<li>Beans</li>\n</ul>\n<ol>\n<li>First</li>\n<li>Second</li>\n</ol>"},
-{title:"5. Tables - Show Data",explain:"table, tr, td. How to show price list.",code:"<table border=\"1\"><tr><td>Name</td><td>Price</td></tr><tr><td>Phone</td><td>$100</td></tr></table>"},
-{title:"6. Forms - Login, Register",explain:"input, button. How to collect name, phone.",code:"<h2>Register</h2>\n<input placeholder=\"Your Name\"><br>\n<input placeholder=\"Phone\"><br>\n<button>REGISTER</button>"},
-{title:"7. Div, Span & Layout",explain:"div = box. How to arrange page.",code:"<div style=\"background:yellow;padding:12px;\">\n<h2>Box 1</h2><p>Inside box</p>\n</div>"},
-{title:"8. Final HTML Project - My First Website",explain:"Combine all HTML. Build your full page.",code:"<h1 style=\"text-align:center;\">My First Website</h1>\n<p>I finished HTML!</p>\n<button onclick=\"alert('I did it!')\">I FINISHED HTML</button>"}
-]},
-{key:"css",name:"CSS Group",emoji:"🎨",group:"Group 1",desc:"Complete CSS - Make it beautiful",lessons:[
-{title:"1. What is CSS? - Beauty of Website",explain:"CSS = colour, size, beauty.",code:"<h1 style=\"color:red;\">I Am Red</h1>\n<p style=\"color:blue;\">I Am Blue</p>"},
-{title:"2. Colors, Background & Text",explain:"color, background, text-align.",code:"<h1 style=\"background:yellow;color:black;text-align:center;\">Yellow Box</h1>"},
-{title:"3. Boxes - Padding, Margin, Border",explain:"padding = inside space, margin = outside space.",code:"<div style=\"background:lightblue;padding:20px;margin:20px;border:3px solid black;\">Box</div>"},
-{title:"4. Width, Height & Display",explain:"How big is box? block vs inline.",code:"<div style=\"background:green;color:white;width:200px;height:100px;\">200 x 100 Box</div>"},
-{title:"5. Flex - Arrange Boxes Side by Side",explain:"display:flex puts boxes side by side.",code:"<div style=\"display:flex;gap:10px;\"><div style=\"background:red;padding:20px;\">A</div><div style=\"background:blue;color:white;padding:20px;\">B</div></div>"},
-{title:"6. Buttons, Cards & Shadows",explain:"How to make beautiful button and card.",code:"<button style=\"background:#0a1a3f;color:white;padding:14px;border-radius:12px;border:none;\">CLICK ME</button>"},
-{title:"7. Final CSS Project - Beautiful Page",explain:"Combine all CSS.",code:"<div style=\"background:#0a1a3f;color:white;padding:20px;text-align:center;border-radius:14px;\"><h2>My Beautiful Page</h2><p>I finished CSS!</p></div>"}
-]},
-{key:"js",name:"JavaScript Group",emoji:"⚡",group:"Group 1",desc:"Complete JavaScript - Make it work",lessons:[
-{title:"1. What is JavaScript? - Brain",explain:"JS = brain. Makes page talk.",code:"<h1 id=\"t\">Hello</h1>\n<button onclick=\"document.getElementById('t').innerText='You Clicked Me!'\">Click Me</button>"},
-{title:"2. Variables - Save Name, Number",explain:"let name = David. Save things.",code:"<button onclick=\"let n=prompt('Your name?'); alert('Hello '+n)\">Tell Me Your Name</button>"},
-{title:"3. If / Else - Check Condition",explain:"If money >= 8, approve. Else pending.",code:"<button onclick=\"let a=prompt('How much did you pay?'); if(a>=8) alert('Approved'); else alert('Pending');\">Check Payment</button>"},
-{title:"4. Functions - Do Work",explain:"function sayHello() - reuse code.",code:"<button onclick=\"alert('Hello from function!')\">Run Function</button>"},
-{title:"5. Forms + Validation",explain:"Check if name is empty.",code:"<input id=\"nm\" placeholder=\"Name\"><button onclick=\"if(document.getElementById('nm').value=='') alert('Type name!'); else alert('Good!')\">Check</button>"},
-{title:"6. Calculator Project",explain:"Build calculator.",code:"<button onclick=\"let a=Number(prompt('First number')); let b=Number(prompt('Second')); alert(a+b)\">Add Two Numbers</button>"},
-{title:"7. To-Do List Project",explain:"Add task, show list.",code:"<input id=\"task\" placeholder=\"Task\"><button onclick=\"alert('Task added: '+document.getElementById('task').value)\">Add Task</button>"},
-{title:"8. Final JS Project - Login Check",explain:"Combine all JS.",code:"<input id=\"u\" placeholder=\"Username\"><button onclick=\"if(document.getElementById('u').value=='') alert('Type username'); else alert('Welcome '+document.getElementById('u').value)\">LOGIN</button>"}
-]},
-{key:"python",name:"Python Group",emoji:"🐍",group:"Group 2",desc:"Complete Python - Easiest language",lessons:[
-{title:"1. What is Python? - print()",explain:"print() shows text.",code:"# Python\nprint(\"Hello, David\")\nprint(8 * 1520)"},
-{title:"2. Variables & Numbers",explain:"name = David, money = 8*1520",code:"# Python\nname = \"David\"\nmoney = 8 * 1520\nprint(name)\nprint(money)"},
-{title:"3. If / Else in Python",explain:"Check payment.",code:"# Python\npaid = 8\nif paid >= 8:\n    print(\"Approved\")\nelse:\n    print(\"Pending\")"},
-{title:"4. Loops - Repeat Work",explain:"for - do many times.",code:"# Python\nfor i in [1,2,3,4,5]:\n    print(\"Lesson\", i)"},
-{title:"5. Lists & Prices",explain:"Save many prices.",code:"# Python\nprices = [8, 7.20, 80]\nfor p in prices:\n    print(p * 1520)"},
-{title:"6. Calculator in Python",explain:"Build calculator.",code:"# Python\na = 8\nb = 1520\nprint(\"Total:\", a * b)"},
-{title:"7. Final Python Project - Payment Checker",explain:"Check all students.",code:"# Python\nstudents = [\"Peter\", \"Mike\", \"Promise\"]\nfor s in students:\n    print(s, \"- Paid $8\")"}
-]},
-{key:"sql",name:"SQL Group",emoji:"🗄️",group:"Group 2",desc:"Complete SQL - Save data",lessons:[
-{title:"1. What is SQL? - Save Data",explain:"SQL saves in tables.",code:"SELECT * FROM pme_members;"},
-{title:"2. SELECT - See Data",explain:"See all members.",code:"SELECT name, phone FROM pme_members;"},
-{title:"3. INSERT - Add New Person",explain:"Add new member.",code:"INSERT INTO pme_members (name, phone) VALUES ('David', '0803...');"},
-{title:"4. UPDATE - Approve Person",explain:"Change pending to approved.",code:"UPDATE pme_members SET group_name='Group 1' WHERE phone='0803...';"},
-{title:"5. WHERE - Find One Person",explain:"Find Peter only.",code:"SELECT * FROM pme_members WHERE name='Peter';"},
-{title:"6. Final SQL - Count Money",explain:"Count total money.",code:"SELECT COUNT(*) FROM pme_members;"}
-]},
-{key:"php",name:"PHP Group",emoji:"🐘",group:"Group 2",desc:"Complete PHP - Server language",lessons:[
-{title:"1. What is PHP? - Server",explain:"PHP runs on server.",code:"<?php\necho \"Hello David\";\n?>"},
-{title:"2. Echo & Variables",explain:"echo shows text.",code:"<?php\n$name = \"David\";\necho \"Hello \" . $name;\n?>"},
-{title:"3. If in PHP",explain:"Check payment.",code:"<?php\n$paid = 8;\nif($paid >= 8) echo \"Approved\";\nelse echo \"Pending\";\n?>"},
-{title:"4. Forms in PHP",explain:"Get name from form.",code:"<?php\n// Get name from form\n// $_POST['name']\necho \"Form received\";\n?>"},
-{title:"5. Final PHP Project",explain:"Payment checker.",code:"<?php\n$amount = 8 * 1520;\necho \"You pay N\" . $amount;\n?>"}
-]},
-{key:"java",name:"Java Group",emoji:"☕",group:"Group 2",desc:"Complete Java - Android apps",lessons:[
-{title:"1. What is Java?",explain:"Java builds Android apps.",code:"// Java\nSystem.out.println(\"Hello David\");"},
-{title:"2. Variables in Java",explain:"Save name.",code:"// Java\nString name = \"David\";\nSystem.out.println(name);"},
-{title:"3. If in Java",explain:"Check payment.",code:"// Java\nint paid = 8;\nif(paid >= 8) System.out.println(\"Approved\");"},
-{title:"4. Loop in Java",explain:"Repeat.",code:"// Java\nfor(int i=1; i<=5; i++) System.out.println(\"Lesson \" + i);"},
-{title:"5. Final Java Project",explain:"Payment checker.",code:"// Java\nSystem.out.println(\"Total: \" + (8*1520));"}
-]},
-{key:"cpp",name:"C++ Group",emoji:"💻",group:"Group 2",desc:"Complete C++ - Fast language",lessons:[
-{title:"1. What is C++?",explain:"C++ is fast. Games, banks.",code:"// C++\ncout << \"Hello David\" << endl;"},
-{title:"2. Variables in C++",explain:"Save number.",code:"// C++\nint money = 8 * 1520;\ncout << money << endl;"},
-{title:"3. If in C++",explain:"Check payment.",code:"// C++\nint paid = 8;\nif(paid >= 8) cout << \"Approved\";"},
-{title:"4. Loop in C++",explain:"Repeat.",code:"// C++\nfor(int i=1;i<=5;i++) cout << i << endl;"},
-{title:"5. Final C++ Project",explain:"Payment checker.",code:"// C++\ncout << \"Total: \" << (8*1520);"}
-]}
-];
-var OPEN_SUBJECT=null; var OPEN_LESSON={};
-var mediaRecorder=null; var audioChunks=[]; var chatTimers={};
-function getCompleted(){ try{ return JSON.parse(localStorage.getItem('pme_lessons_done')||'[]'); }catch(e){ return []; } }
-function saveCompleted(a){ try{ localStorage.setItem('pme_lessons_done', JSON.stringify(a)); }catch(e){} }
-function renderSubjects(){
-  let wrap=document.getElementById('subjectsList'); if(!wrap) return; wrap.innerHTML="";
-  let done=getCompleted(); let totalLessons=0; let doneCount=0;
-  SUBJECTS.forEach(function(S){ totalLessons+=S.lessons.length; S.lessons.forEach(function(L,idx){ if(done.indexOf(S.key+"_"+idx)!==-1) doneCount++; }); });
-  let sp=document.getElementById('subjectProgress'); if(sp) sp.textContent="You finished "+doneCount+" / "+totalLessons+" lessons - "+Math.round(doneCount/totalLessons*100)+"%";
-  SUBJECTS.forEach(function(S){
-    let div=document.createElement('div'); div.className='subject-card';
-    let doneInSubject=S.lessons.filter((L,i)=>done.indexOf(S.key+"_"+i)!==-1).length;
-    div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+" - ✅ Open - Shared Chat</p><button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - Lessons + Shared Group Chat ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>";
-    wrap.appendChild(div);
-    if(OPEN_SUBJECT===S.key){ renderSubjectContent(S); }
+function setIconsLocked(locked){
+  let ids=['numbers','link','wallet','people','lecture','group','pay2'];
+  ids.forEach(function(id){
+    let el=document.getElementById('icon-'+id); let badge=document.getElementById('badge-'+id);
+    if(!el) return;
+    if(locked){ el.classList.add('locked-icon'); if(badge){ badge.textContent='🔒'; badge.style.background='#d32f2f'; } }
+    else { el.classList.remove('locked-icon'); if(badge){ badge.textContent='✅'; badge.style.background='#00a651'; } }
   });
+  document.getElementById('iconHint').innerText = locked ? 'Icons are 🔒 Locked - Pay $8 first to open them.' : 'Icons are ✅ Open - Tap any icon to open it.';
 }
-function toggleSubject(key){ if(OPEN_SUBJECT===key) OPEN_SUBJECT=null; else OPEN_SUBJECT=key; renderSubjects(); if(OPEN_SUBJECT) setTimeout(()=>{ let el=document.getElementById('sub_'+key); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },100); }
-function renderSubjectContent(S){
-  let box=document.getElementById('sub_'+S.key); if(!box) return; box.innerHTML="";
-  let done=getCompleted();
-  let h=document.createElement('div'); h.innerHTML="<h3 style='margin-top:12px'>📖 Written Lessons</h3>"; box.appendChild(h);
-  S.lessons.forEach(function(L,idx){
-    let item=document.createElement('div'); item.className='lesson-item'+(OPEN_LESSON[S.key]===idx?' active':'');
-    item.innerHTML="<b>"+L.title+"</b><p>"+L.explain+" - "+(done.indexOf(S.key+"_"+idx)!==-1?"✅ Finished":"Tap to open")+"</p>";
-    item.onclick=function(){ OPEN_LESSON[S.key]=idx; renderSubjects(); };
-    box.appendChild(item);
-    if(OPEN_LESSON[S.key]===idx){
-      let det=document.createElement('div'); det.className='lesson-detail show';
-      det.innerHTML="<h3>"+L.title+"</h3><p>"+L.explain+"</p>"
-      +"<pre>"+escapeHtml(L.code)+"</pre>"
-      +"<button class='btn btn-blue' onclick=\"copyCode('"+S.key+"',"+idx+")\">📋 COPY CODE</button>"
-      +"<h3>✍️ Try It Yourself</h3><textarea id='editor_"+S.key+"_"+idx+"' rows='6'>"+escapeHtml(L.code)+"</textarea><button class='btn btn-green' onclick=\"runLessonCode('"+S.key+"',"+idx+")\">▶ RUN CODE - SEE RESULT</button><iframe id='out_"+S.key+"_"+idx+"'></iframe>"
-      +"<div style='display:flex;gap:8px;margin-top:10px'><button class='btn btn-grey' style='flex:1' onclick=\"prevLessonInSubject('"+S.key+"')\">← PREVIOUS</button><button class='btn btn-green' style='flex:1' onclick=\"completeLesson('"+S.key+"',"+idx+")\">✅ I FINISHED - NEXT →</button></div>";
-      box.appendChild(det);
-    }
-  });
-  let chat=document.createElement('div'); chat.className='chat-wrap';
-  chat.innerHTML="<div class='chat-head'><b>💬 "+S.name+" - Shared Group Chat</b><span>● Shared - All See It</span></div>"
-  +"<div class='chat-msgs' id='msgs_"+S.key+"'><p style='font-size:13px;color:#666;text-align:center'>Loading shared messages...</p></div>"
-  +"<div class='chat-write'>"
-  +"<textarea id='chatInput_"+S.key+"' placeholder='Type your question here... Everybody in this group will see it.' rows='3'></textarea>"
-  +"<div class='chat-icons'>"
-  +"<label class='icon-attach'>📎 Video / File<input type='file' id='file_"+S.key+"' accept='video/*,.pdf,.doc,.docx' style='display:none' onchange=\"sendFileShared('"+S.key+"')\"></label>"
-  +"<label class='icon-pic'>📷 Picture<input type='file' id='pic_"+S.key+"' accept='image/*' style='display:none' onchange=\"sendPictureShared('"+S.key+"')\"></label>"
-  +"<button class='icon-mic' id='micBtn_"+S.key+"' onclick=\"toggleRecordShared('"+S.key+"')\">🎤 Voice</button>"
-  +"<button class='icon-send' onclick=\"sendChatShared('"+S.key+"')\">➡️ Send</button>"
-  +"</div><p class='mic-note' id='chatMsg_"+S.key+"'>Shared - Your message, voice, picture, video will be seen by all in this group. Auto-refresh every 5 sec.</p><button class='btn btn-grey' onclick=\"loadSharedChat('"+S.key+"')\">🔄 Refresh Messages</button></div>";
-  box.appendChild(chat);
-  loadSharedChat(S.key);
-  if(chatTimers[S.key]) clearInterval(chatTimers[S.key]);
-  chatTimers[S.key]=setInterval(()=>{ if(OPEN_SUBJECT===S.key) loadSharedChat(S.key, true); }, 5000);
-}
-async function loadSharedChat(subjectKey, silent){
-  let box=document.getElementById('msgs_'+subjectKey); if(!box) return;
-  try{
-    let {data,error}=await supabaseClient.from('pme_group_messages').select('*').eq('subject',subjectKey).order('created_at',{ascending:true}).limit(100);
-    if(error) throw error;
-    if(!data||data.length===0){
-      box.innerHTML="<div class='msg other'><b>👨‍🏫 Admin - "+subjectKey.toUpperCase()+" Group</b><br>Welcome to "+subjectKey.toUpperCase()+" Group! This chat is shared. If you send here, everybody sees it. Read lessons above. Ask your question here.<small>Admin</small></div>";
-      return;
-    }
-    let myPhone=CURRENT_USER?String(CURRENT_USER.phone||''):''; let html="";
-    data.forEach(function(m){
-      let isMe = m.sender_phone && myPhone && String(m.sender_phone).replace(/\D/g,'').slice(-10)===String(myPhone).replace(/\D/g,'').slice(-10);
-      let cls = isMe ? 'msg me' : 'msg other';
-      html+="<div class='"+cls+"'><b>"+escapeHtml(isMe?"You":(m.sender_name||'Student'))+"</b><br>"+(m.text?escapeHtml(m.text):"");
-      if(m.media_type==='image' && m.media_url) html+="<br><img src='"+m.media_url+"'>";
-      if(m.media_type==='video' && m.media_url) html+="<br><video src='"+m.media_url+"' controls playsinline></video>";
-      if(m.media_type==='audio' && m.media_url) html+="<br><audio src='"+m.media_url+"' controls></audio>";
-      if(m.media_type==='file' && m.media_url) html+="<br>📎 <a href='"+m.media_url+"' target='_blank'>"+escapeHtml(m.file_name||'File')+"</a>";
-      let t=""; try{ t=new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }catch(e){}
-      html+="<small>"+t+"</small></div>";
-    });
-    let wasAtBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
-    box.innerHTML=html;
-    if(!silent || wasAtBottom) box.scrollTop=box.scrollHeight;
-  }catch(e){
-    if(!silent) box.innerHTML="<div class='msg other'><b>System</b><br>Shared chat not ready yet. Admin must create table pme_group_messages in Supabase. Your message will still save locally.<br><small>"+escapeHtml(e.message||'')+"</small></div>";
+function closeDetails(){ document.querySelectorAll('.detail-box').forEach(function(d){ d.classList.remove('show'); }); }
+function clickIcon(which){
+  if(!window.IS_APPROVED){
+    alert('🔒 Locked\n\nPay $8 first. Admin must approve you.\n\nYou cannot see Lecture or Group yet.');
+    goPage('payment.html'); return;
   }
-}
-async function uploadSharedFile(file){
-  let name=Date.now()+"_"+Math.random().toString(36).slice(2)+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-  let {data,error}=await supabaseClient.storage.from('pme-media').upload(name, file);
-  if(error) throw error;
-  let {data:pub}=supabaseClient.storage.from('pme-media').getPublicUrl(name);
-  return pub.publicUrl;
-}
-async function sendSharedMessage(subjectKey, text, mediaType, mediaUrl, fileName){
-  let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student'; let phone=CURRENT_USER?(CURRENT_USER.phone||''):'';
-  let {error}=await supabaseClient.from('pme_group_messages').insert([{subject:subjectKey,sender_name:name,sender_phone:phone,text:text||'',media_type:mediaType||'text',media_url:mediaUrl||'',file_name:fileName||''}]);
-  if(error) throw error;
-}
-async function sendChatShared(subjectKey){
-  let inp=document.getElementById('chatInput_'+subjectKey); if(!inp) return; let v=inp.value.trim(); if(!v){ alert('Type your question first'); return; }
-  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Sending to all...";
-  try{ await sendSharedMessage(subjectKey, v, 'text','',''); inp.value=""; document.getElementById('chatMsg_'+subjectKey).innerText="✅ Sent - Everybody in "+subjectKey.toUpperCase()+" Group will see it"; loadSharedChat(subjectKey); }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Could not share: "+e.message+" - Ask Admin to create table pme_group_messages"; }
-}
-async function sendFileShared(subjectKey){
-  let inp=document.getElementById('file_'+subjectKey); if(!inp.files[0]) return; let f=inp.files[0];
-  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading video/file for all to see... Please wait, do not close.";
-  try{
-    let url=await uploadSharedFile(f);
-    let isVideo=f.type.indexOf('video')===0;
-    await sendSharedMessage(subjectKey, (isVideo?"🎥 Video: ":"📎 File: ")+f.name, isVideo?'video':'file', url, f.name);
-    document.getElementById('chatMsg_'+subjectKey).innerText="✅ Video/File sent - Everybody can tap Play";
-    loadSharedChat(subjectKey);
-  }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Upload failed: "+e.message+" - Ask Admin to create Storage Bucket pme-media (Public)"; }
-  inp.value="";
-}
-async function sendPictureShared(subjectKey){
-  let inp=document.getElementById('pic_'+subjectKey); if(!inp.files[0]) return; let f=inp.files[0];
-  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading picture for all...";
-  try{
-    let url=await uploadSharedFile(f);
-    await sendSharedMessage(subjectKey, "📷 Picture: "+f.name, 'image', url, f.name);
-    document.getElementById('chatMsg_'+subjectKey).innerText="✅ Picture sent - Everybody can see it";
-    loadSharedChat(subjectKey);
-  }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Upload failed: "+e.message+" - Ask Admin to create Bucket pme-media (Public)"; }
-  inp.value="";
-}
-async function toggleRecordShared(subjectKey){
-  let btn=document.getElementById('micBtn_'+subjectKey);
-  if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); if(btn) btn.classList.remove('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading voice for all..."; return; }
-  try{
-    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    mediaRecorder=new MediaRecorder(stream); audioChunks=[];
-    mediaRecorder.ondataavailable=function(e){ audioChunks.push(e.data); };
-    mediaRecorder.onstop=async function(){
-      try{
-        let blob=new Blob(audioChunks,{type:'audio/webm'}); let file=new File([blob],"voice_"+Date.now()+".webm",{type:'audio/webm'});
-        let url=await uploadSharedFile(file);
-        await sendSharedMessage(subjectKey, "🎤 Voice Note - Tap Play to listen", 'audio', url, file.name);
-        document.getElementById('chatMsg_'+subjectKey).innerText="✅ Voice Note Sent - Everybody can tap Play";
-        loadSharedChat(subjectKey);
-      }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Voice upload failed: "+e.message+" - Ask Admin to create Bucket pme-media"; }
-      stream.getTracks().forEach(t=>t.stop());
-    };
-    mediaRecorder.start(); if(btn) btn.classList.add('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="🔴 Recording... Speak now. Tap 🎤 again to stop & send to all.";
-  }catch(e){
-    document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Mic blocked. Tap lock icon → Allow Microphone → Reload → Try again.";
-    alert("Mic is blocked.\n\n1. Tap lock icon 🔒 at top\n2. Microphone → Allow\n3. Reload page\n4. Tap 🎤 again");
-  }
-}
-function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function copyCode(key,idx){ let S=SUBJECTS.find(x=>x.key===key); let txt=S.lessons[idx].code; if(navigator.clipboard) navigator.clipboard.writeText(txt); alert('Copied!'); }
-function runLessonCode(key,idx){ let v=document.getElementById('editor_'+key+'_'+idx).value; document.getElementById('out_'+key+'_'+idx).srcdoc=v; }
-function prevLessonInSubject(key){ if(OPEN_LESSON[key]>0) OPEN_LESSON[key]--; renderSubjects(); }
-function completeLesson(key,idx){
-  let done=getCompleted(); let id=key+"_"+idx; if(done.indexOf(id)===-1){ done.push(id); saveCompleted(done); }
-  let S=SUBJECTS.find(x=>x.key===key); if(idx < S.lessons.length-1){ OPEN_LESSON[key]=idx+1; } else { alert('🎉 You finished ALL lessons in '+S.name+'!'); }
-  renderSubjects();
+  closeDetails();
+  if(which==='lecture'){ window.location.href='tutorials.html'; return; }
+  if(which==='group'){ window.location.href='group.html'; return; }
+  if(which==='pay2'){ let el=document.getElementById('detail-pay2'); if(el){ el.classList.add('show'); el.scrollIntoView({behavior:'smooth'}); } return; }
+  let map={numbers:'detail-numbers',link:'detail-link',wallet:'detail-wallet',people:'detail-people'};
+  let id=map[which]; if(id){ let el=document.getElementById(id); if(el){ el.classList.add('show'); el.scrollIntoView({behavior:'smooth'}); } }
 }
 async function checkApproved(current){
   try{
@@ -345,7 +144,8 @@ async function checkApproved(current){
   }catch(e){ return false; }
 }
 function showApproved(current, memberRow){
-  window.IS_APPROVED=true; document.getElementById('welcomeStatus').innerText="Approved ✅ - Link Is Now Active"; document.getElementById('welcomeStatus').style.color="#00ff00"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.remove('hidden');
+  window.IS_APPROVED=true; setIconsLocked(false);
+  document.getElementById('welcomeStatus').innerText="Approved ✅ - All Icons Open"; document.getElementById('welcomeStatus').style.color="#00ff00"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.remove('hidden');
   let isRoad1=(current.road||'').indexOf('Road 1')!==-1; if(!isRoad1){ document.getElementById('road1Box').classList.add('hidden'); document.getElementById('road2Box').classList.remove('hidden'); }
   let myPhone=(current.phone||'').replace(/\D/g,'').replace(/^0+/,''); let refNum=myPhone; let myLink=window.location.origin+window.location.pathname.replace('dashboard.html','index.html')+'?ref='+refNum; document.getElementById('myRefLink').innerText=myLink; document.getElementById('shareMyLinkBtn').href='https://wa.me/?text='+encodeURIComponent('Hello! Learn Programming Made Easy. My link: '+myLink);
   let allUsers=[]; try{allUsers=JSON.parse(localStorage.getItem('pme_users')||'[]');}catch(e){}
@@ -355,12 +155,12 @@ function showApproved(current, memberRow){
   let qualified=false; if(memberRow&&memberRow.group_name==='Group 2') qualified=true; if(memberRow&&parseFloat(memberRow.money_paid||0)>=80) qualified=true; if(isRoad1&&total>=10) qualified=true;
   IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! Group 2 is now open.";
   if(myPeople.length>0){ let html=""; myPeople.forEach((p,i)=>{ html+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+p.name+"</b><br><span style='font-size:12px;color:#666'>"+p.phone+" | "+p.road+"</span></p>"; }); document.getElementById('peopleList').innerHTML=html; }
-  try{let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]) document.getElementById('currencySelect').value=c;}catch(e){} changeCurrency(); renderSubjects();
+  try{let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]) document.getElementById('currencySelect').value=c;}catch(e){} changeCurrency();
 }
-function showPending(){ window.IS_APPROVED=false; document.getElementById('welcomeStatus').innerText="Payment Pending - Admin Will Approve - NO LINK YET"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.remove('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
-function showNotLogged(){ document.getElementById('welcomeStatus').innerText="Not Logged In"; document.getElementById('loadingNote').innerText="Please login again"; document.getElementById('notLoggedBox').classList.remove('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
+function showPending(){ window.IS_APPROVED=false; setIconsLocked(true); closeDetails(); document.getElementById('welcomeStatus').innerText="Payment Pending - Icons Locked - Pay $8 First"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.remove('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
+function showNotLogged(){ window.IS_APPROVED=false; setIconsLocked(true); document.getElementById('welcomeStatus').innerText="Not Logged In - Icons Locked"; document.getElementById('loadingNote').innerText="Please login again"; document.getElementById('notLoggedBox').classList.remove('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
 window.onload=async function(){
-  updateLiveRateUI(); fetchLiveNGNRate();
+  updateLiveRateUI(); fetchLiveNGNRate(); setIconsLocked(true);
   let current=null; try{current=JSON.parse(localStorage.getItem('pme_current')||'null');}catch(e){}
   if(!current || !current.phone){ showNotLogged(); return; }
   if(current.role==='admin'){ window.location.href='admin.html'; return; }
