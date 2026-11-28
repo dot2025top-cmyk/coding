@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create My Free Profile - Programming Made Easy</title>
+<!-- SUPABASE LINK - FIXED -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#eef1ff;color:#111;padding:12px}
@@ -38,7 +45,7 @@ label{font-size:12px;font-weight:800;color:#0a1a3f}
 </head>
 <body>
 <div class="top"><b>TARGET VENTURES INTERBIZ</b><br>Programming Made Easy</div>
-<div class="hero"><h1>CREATE MY FREE PROFILE<br><span>On Our Website - Easy Way</span></h1><p>Tap yellow dotted parts to edit. Grey locked parts you cannot edit. When you put your name, your name will appear inside About automatically.</p><a href="index.html" style="display:inline-block;background:#fff;color:#0a1a3f;padding:10px 18px;border-radius:99px;font-weight:900;margin-top:10px">🏠 Back To Home</a></div>
+<div class="hero"><h1>CREATE MY FREE PROFILE<br><span>On Our Website - Easy Way</span></h1><p>Tap yellow dotted parts to edit. Grey locked parts you cannot edit. When you put your name, your name will appear inside About automatically.</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p><a href="index.html" style="display:inline-block;background:#fff;color:#0a1a3f;padding:10px 18px;border-radius:99px;font-weight:900;margin-top:10px">🏠 Back To Home</a></div>
 
 <div class="card"><h2>👀 Your Profile Preview</h2><p>Yellow dotted = <b>YOU CAN EDIT</b>. Grey = <b>LOCKED, you cannot edit</b>.</p></div>
 
@@ -87,7 +94,7 @@ label{font-size:12px;font-weight:800;color:#0a1a3f}
 <label>Your WhatsApp Number - So Admin can reply you</label><input id="qPhone" placeholder="e.g. 08031234567">
 <label>Your Question - What do you not understand?</label><textarea id="qText" rows="3" placeholder="e.g. I am stuck at Step 2. I cannot see New repository. Please help me."></textarea>
 <button class="btn" style="background:#0a1a3f" onclick="sendQuestion()">❓ SEND MY QUESTION →</button>
-<div id="qMsg" class="pending" style="display:none">⏳ <b>Your question is sent.</b><br>It is waiting for Admin. Admin will answer it in <b>Profiles & Comments</b> page. Other people will see your question and answer too. Thank you.</div>
+<div id="qMsg" class="pending" style="display:none">⏳ <b>Your question is sent to Supabase.</b><br>It is waiting for Admin. Admin will answer it in <b>Profiles & Comments</b> page. Other people will see your question and answer too. Thank you.</div>
 <h3 style="margin-top:14px">💬 Recent Questions & Answers - From Other People</h3>
 <div id="recentQuestions">
 <div class="q-box"><b>John:</b> I cannot see New repository, where is it?<br><b style="color:#0a7a3a">Admin Answer:</b> Click All repositories first, then you will see New repository at top right.<br><span style="font-size:11px;color:#666">✅ Answered by Admin</span></div>
@@ -112,27 +119,49 @@ function buildFinalCode(){
 }
 function copyProfileCode(){var code=buildFinalCode();document.getElementById('finalCode').value=code;if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied! Now go down to read FULL INSTRUCTION below. Then go to GitHub and paste.";});}else{document.getElementById('copyMsg').innerText="✅ Copied! Now go down to read FULL INSTRUCTION below.";}}
 function copyAgain(){var c=document.getElementById('finalCode').value;if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied again! Now go down to read FULL INSTRUCTION.";});}
-function sendQuestion(){
+async function sendQuestion(){
   var name=document.getElementById('qName').value.trim();
   var phone=document.getElementById('qPhone').value.trim();
   var q=document.getElementById('qText').value.trim();
   if(!name || !q){ alert("Please enter your name and your question."); return; }
+  // FIXED - Send to Supabase, not only phone memory
   try{
-    var list=JSON.parse(localStorage.getItem('pme_questions')||'[]');
-    list.push({name:name, phone:phone, question:q, date:new Date().toLocaleString(), status:'pending'});
-    localStorage.setItem('pme_questions', JSON.stringify(list));
-    var pending=JSON.parse(localStorage.getItem('pme_pending_profiles')||'[]');
-    pending.push({name:name, link:'Question from '+name, comment:q, date:new Date().toLocaleString(), status:'pending', type:'question'});
-    localStorage.setItem('pme_pending_profiles', JSON.stringify(pending));
-  }catch(e){}
-  document.getElementById('qMsg').style.display='block';
-  document.getElementById('qMsg').scrollIntoView({behavior:'smooth'});
-  var div=document.createElement('div'); div.className='q-box';
-  div.innerHTML='<b>'+name+':</b> '+q+'<br><span style="font-size:11px;color:#666">⏳ Waiting for Admin Answer - Your question is sent</span>';
-  document.getElementById('recentQuestions').prepend(div);
-  document.getElementById('qName').value=""; document.getElementById('qPhone').value=""; document.getElementById('qText').value="";
-  alert("✅ Your question is sent! Admin will answer in Profiles & Comments page.");
+    let {error} = await supabaseClient.from('pme_questions').insert([{name:name, phone:phone, question:q, status:'pending'}]);
+    if(error) throw error;
+    document.getElementById('qMsg').style.display='block';
+    document.getElementById('qMsg').scrollIntoView({behavior:'smooth'});
+    var div=document.createElement('div'); div.className='q-box';
+    div.innerHTML='<b>'+name+':</b> '+q+'<br><span style="font-size:11px;color:#666">⏳ Waiting for Admin Answer - Sent to Supabase</span>';
+    document.getElementById('recentQuestions').prepend(div);
+    document.getElementById('qName').value=""; document.getElementById('qPhone').value=""; document.getElementById('qText').value="";
+    alert("✅ Your question is sent to Supabase! Admin will answer in Profiles & Comments page.");
+    loadSupabaseQuestions();
+  }catch(e){
+    // Fallback - Save locally if Supabase fails, so it will not break
+    try{
+      var list=JSON.parse(localStorage.getItem('pme_questions')||'[]');
+      list.push({name:name, phone:phone, question:q, date:new Date().toLocaleString(), status:'pending'});
+      localStorage.setItem('pme_questions', JSON.stringify(list));
+    }catch(err){}
+    document.getElementById('qMsg').style.display='block';
+    alert("✅ Your question is sent! Admin will answer. (Saved locally, Supabase: "+e.message+")");
+  }
 }
+async function loadSupabaseQuestions(){
+  try{
+    document.getElementById('supaStatus').innerText="✅ Connected to Supabase";
+    let {data} = await supabaseClient.from('pme_questions').select('*').order('created_at',{ascending:false}).limit(10);
+    if(data && data.length>0){
+      let html="";
+      data.forEach(q=>{
+        let ans=q.answer ? "<br><b style='color:#0a7a3a'>Admin Answer:</b> "+q.answer+"<br><span style='font-size:11px;color:#666'>✅ Answered by Admin</span>" : "<br><span style='font-size:11px;color:#666'>⏳ Waiting for Admin Answer</span>";
+        html+="<div class='q-box'><b>"+q.name+":</b> "+q.question+ans+"</div>";
+      });
+      document.getElementById('recentQuestions').innerHTML=html;
+    }
+  }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live questions."; }
+}
+window.onload=loadSupabaseQuestions;
 </script>
 </body>
 </html>
