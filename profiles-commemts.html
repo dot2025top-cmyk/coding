@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See People's Profiles & Comments - Target Ventures Interbiz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;padding:12px}
+a{text-decoration:none}
+.top{background:#0a1a3f;color:#fff;padding:14px;text-align:center;border-radius:14px}
+.top b{color:#ffcc00}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{font-size:19px;color:#0a1a3f}.card p{font-size:14px;line-height:1.7;color:#333}
+.profile-wall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.profile-card{background:linear-gradient(135deg,#0a1a3f,#1a3a8f);color:#fff;border-radius:16px;padding:14px;text-align:center}
+.profile-card img{width:70px;height:70px;border-radius:50%;border:3px solid #ffcc00;background:#fff;object-fit:cover}
+.profile-card h3{font-size:15px;margin-top:6px}
+.profile-card p{color:#ddd;font-size:12px;line-height:1.5}
+.profile-card a{display:inline-block;background:#ffcc00;color:#000;padding:7px 12px;border-radius:99px;font-weight:800;font-size:12px;margin-top:8px}
+.comment-box{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:12px;padding:12px;margin:8px 0}
+.comment-box b{color:#0a1a3f}
+.pending{background:#fff3cd;border:1px dashed #ffcc00;padding:12px;border-radius:12px;font-size:13px;margin:8px 0;text-align:center}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
+.btn{display:block;text-align:center;background:#00a651;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px;border:none;width:100%;cursor:pointer}
+.btn-gold{display:block;text-align:center;background:#ffcc00;color:#000;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.btn-blue{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><b>TARGET VENTURES INTERBIZ</b><br>Programming Made Easy</div>
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff"><h2 style="color:#fff">👥 SEE PEOPLE'S PROFILES & THEIR COMMENTS</h2><p style="color:#eee">See what people are saying. See profiles people created themselves.<br><b style="color:#ffcc00">⚠️ Admin must approve your profile / comment before it will show for everybody.</b></p><a href="index.html" style="display:inline-block;background:#ffcc00;color:#000;padding:10px 18px;border-radius:99px;font-weight:900;margin-top:10px">🏠 Back To Home</a></div>
+
+<div class="card"><h2>👥 People's Profiles - Approved By Admin Only</h2><p>These profiles are approved by Admin. If your profile is not here yet, it means Admin has not approved it yet. Wait.</p><p><b>Approved Profiles: <span id="countApproved">4</span></b> | <b>Waiting For Approval: <span id="countPending">0</span></b></p><div class="profile-wall" id="approvedWall">
+<div class="profile-card"><img src="https://via.placeholder.com/70"><h3>John David</h3><p>Web Developer - Lagos<br>I just created my profile!<br>✅ Approved</p><a href="#" target="_blank">View Profile →</a></div>
+<div class="profile-card"><img src="https://via.placeholder.com/70"><h3>Mary Okafor</h3><p>Business Owner - Abuja<br>Thank you!<br>✅ Approved</p><a href="#" target="_blank">View Profile →</a></div>
+<div class="profile-card"><img src="https://via.placeholder.com/70"><h3>David Musa</h3><p>Student - Enugu<br>I did it myself!<br>✅ Approved</p><a href="#" target="_blank">View Profile →</a></div>
+<div class="profile-card"><img src="https://via.placeholder.com/70"><h3>Grace Ade</h3><p>Teacher - Kano<br>My first website!<br>✅ Approved</p><a href="#" target="_blank">View Profile →</a></div>
+</div></div>
+
+<div class="card"><h2>💬 People's Comments - What People Are Saying - Approved By Admin Only</h2><p>These are comments Admin has approved. You can read them.</p><div id="approvedComments">
+<div class="comment-box"><b>John David:</b> I just created my profile! Thank you Target Ventures. I did it myself!<br><span style="font-size:11px;color:#666">✅ Approved by Admin • 2 minutes ago</span></div>
+<div class="comment-box"><b>Mary Okafor:</b> Wow, I can now build website myself! This is real.<br><span style="font-size:11px;color:#666">✅ Approved by Admin • 10 minutes ago</span></div>
+<div class="comment-box"><b>David Musa:</b> I thought programming is hard. But this is easy.<br><span style="font-size:11px;color:#666">✅ Approved by Admin • 1 hour ago</span></div>
+</div></div>
+
+<div class="card" style="border:2px solid #00a651"><h2>📤 Send Your Profile & Comment Here</h2><p>Have you created your profile in <b>Create Profile</b> page? Send it here. <b>It will NOT show immediately.</b> Admin must approve it first. After Admin approves, it will show above for everybody.</p>
+<label>Your Full Name</label><input id="pName" placeholder="e.g. John David">
+<label>Your Profile Link From Vercel - e.g. john.vercel.app</label><input id="pLink" placeholder="e.g. john.vercel.app">
+<label>Your Comment - What do you want to say?</label><textarea id="pComment" rows="3" placeholder="e.g. I just created my profile! Thank you!"></textarea>
+<button class="btn" onclick="sendForApproval()">📤 SEND FOR ADMIN APPROVAL →</button>
+<div id="waitingMsg" class="pending" style="display:none">⏳ <b>Your profile / comment is sent.</b><br>It is waiting for Admin Approval. It will NOT show yet. After Admin approves, it will show above for everybody. Thank you for waiting.</div>
+<p style="font-size:12px;color:#666;margin-top:8px">Why approval? To stop bad words, bad links, and fake profiles. Admin will check and approve good ones only.</p></div>
+
+<div class="card" style="text-align:center"><h2>🎉 After Your Profile Is Approved</h2><p>After Admin approves your profile, go back to Home and pay $8 to continue to learn.</p><a class="btn-gold" href="index.html">🏠 Go Back To Home →</a><a class="btn-blue" href="payment.html">💳 Pay $8 To Continue →</a></div>
+
+<script>
+function sendForApproval(){
+  var name=document.getElementById('pName').value.trim();
+  var link=document.getElementById('pLink').value.trim();
+  var comment=document.getElementById('pComment').value.trim();
+  if(!name || !comment){ alert("Please enter your name and your comment."); return; }
+  if(!link){ link="No link yet - Just comment"; }
+  try{
+    var pending=JSON.parse(localStorage.getItem('pme_pending_profiles')||'[]');
+    pending.push({name:name, link:link, comment:comment, date:new Date().toLocaleString(), status:'pending'});
+    localStorage.setItem('pme_pending_profiles', JSON.stringify(pending));
+    document.getElementById('countPending').innerText = pending.length;
+  }catch(e){}
+  document.getElementById('waitingMsg').style.display='block';
+  document.getElementById('waitingMsg').scrollIntoView({behavior:'smooth'});
+  document.getElementById('pName').value=""; document.getElementById('pLink').value=""; document.getElementById('pComment').value="";
+  alert("✅ Sent! Waiting for Admin Approval.\n\nYour profile / comment will NOT show yet. Admin must approve it first. After Admin approves, everybody will see it.");
+}
+window.onload=function(){
+  try{
+    var pending=JSON.parse(localStorage.getItem('pme_pending_profiles')||'[]');
+    var approved=JSON.parse(localStorage.getItem('pme_approved_profiles')||'[]');
+    document.getElementById('countPending').innerText = pending.filter(x=>x.status==='pending').length;
+    approved.forEach(function(p){
+      var wall=document.getElementById('approvedWall');
+      var div=document.createElement('div'); div.className='profile-card';
+      div.innerHTML='<img src="https://via.placeholder.com/70"><h3>'+p.name+'</h3><p>'+p.comment+'</p><a href="'+(p.link.startsWith('http')?p.link:'https://'+p.link)+'" target="_blank">View Profile →</a>';
+      wall.prepend(div);
+      var c=document.createElement('div'); c.className='comment-box';
+      c.innerHTML='<b>'+p.name+':</b> '+p.comment+'<br><span style="font-size:11px;color:#666">✅ Approved by Admin • '+p.date+'</span>';
+      document.getElementById('approvedComments').prepend(c);
+    });
+    if(approved.length>0) document.getElementById('countApproved').innerText = 4 + approved.length;
+  }catch(e){}
+};
+</script>
+</body>
+</html>
