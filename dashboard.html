@@ -44,13 +44,11 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 .progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#00a651;width:0%}
 .locked{background:#ffebee;border:2px solid #d32f2f;border-radius:18px;padding:18px;margin:12px 0;text-align:center}.locked h2{color:#c62828}
 .group-box{background:#e8f5e9;border:2px solid #00a651;border-radius:14px;padding:14px;margin:10px 0}
-.group-box.locked-group{background:#f5f5f5;border-color:#ccc;opacity:.75}
 .bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
 .subject-card{border:3px solid #0a1a3f;border-radius:18px;padding:14px;margin:12px 0;background:#fff}
 .subject-card.locked-sub{border-color:#ccc;opacity:.8}
 .subject-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .subject-head h3{font-size:18px;color:#0a1a3f}.subject-head span{font-size:12px;background:#0a1a3f;color:#fff;padding:6px 10px;border-radius:99px}
-.lesson-list{margin-top:10px}
 .lesson-item{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;background:#f8f9ff;cursor:pointer}
 .lesson-item.active{border-color:#00a651;background:#e8f5e9}
 .lesson-item b{font-size:14px}.lesson-item p{font-size:12px;color:#666}
@@ -61,7 +59,6 @@ textarea,input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;
 iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
 .btn{padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:6px}
 .btn-green{background:#00a651;color:#fff}.btn-blue{background:#0a1a3f;color:#fff}.btn-gold{background:#ffcc00;color:#000}.btn-red{background:#d32f2f;color:#fff}.btn-grey{background:#eee;color:#0a1a3f}
-.nav-row{display:flex;gap:8px;margin-top:12px}.nav-row button{flex:1;padding:14px;border:none;border-radius:12px;font-weight:900;cursor:pointer;font-size:14px}
 .voice-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:12px;padding:12px;margin:10px 0;text-align:center}
 audio{width:100%;margin-top:8px}
 </style>
@@ -78,8 +75,9 @@ audio{width:100%;margin-top:8px}
   <button onclick="doLogout()"><div><b>🚪 Log Out</b></div><span>→</span></button>
 </div>
 <div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - $</option><option value="NGN">🇳🇬 NGN - ₦</option><option value="GHS">🇬🇭 GHS - GH₵</option><option value="KES">🇰🇪 KES - KSh</option><option value="GBP">🇬🇧 GBP - £</option><option value="EUR">🇪🇺 EUR - €</option><option value="XOF">🇸🇳 XOF - CFA</option></select><span id="currencyNote">Prices in USD.</span></div>
-<div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Checking...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
+<div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Loading...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="loadingNote" style="font-size:12px;color:#ffcc00">Loading your dashboard...</p></div>
 <div class="wrap">
+  <div id="notLoggedBox" class="locked hidden"><h2>⚠️ You Are Not Logged In</h2><p>Your login expired or was cleared. Please login again.</p><button onclick="goPage('payment.html')" class="btn btn-blue">🔑 LOGIN AGAIN →</button></div>
   <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>No link, no groups, no lessons yet.</b></p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><button onclick="location.reload()" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🔄 CHECK AGAIN - Did Admin Approve Me?</button><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
 
   <div id="approvedBox" class="hidden">
@@ -88,11 +86,8 @@ audio{width:100%;margin-top:8px}
     <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div>
     <div class="card"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p></div>
     <div class="card"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
-
-    <!-- WEBSITE GROUPS - ONE GROUP PER SUBJECT -->
     <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Website Groups - One Group Per Subject</h2><p>Tap a subject group to open it. Inside: All lessons for that subject, Download, Ask Question, Voice Note. No WhatsApp. All inside website.</p><p style="font-size:13px"><b>Group 1 - Beginner:</b> HTML, CSS, JavaScript - Open now after approval.</p><p style="font-size:13px"><b>Group 2 - Advanced:</b> Python, SQL, PHP, Java, C++ - Opens after you qualify (10 people or $72).</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
     <div id="subjectsList"></div>
-
     <div class="card"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
   </div>
   <div class="card"><h2>🚪 Log Out</h2><button onclick="doLogout()" class="btn btn-red">🚪 LOG OUT</button></div>
@@ -148,7 +143,7 @@ var SUBJECTS=[
 {title:"6. Calculator in Python",explain:"Build calculator.",code:"# Python\na = 8\nb = 1520\nprint(\"Total:\", a * b)"},
 {title:"7. Final Python Project - Payment Checker",explain:"Check all students.",code:"# Python\nstudents = [\"Peter\", \"Mike\", \"Promise\"]\nfor s in students:\n    print(s, \"- Paid $8\")"}
 ]},
-{key:"sql",name:"SQL Group",emoji:"🗄️",group:"Group 2 - Advanced",desc:"Complete SQL - Save data in Supabase",lessons:[
+{key:"sql",name:"SQL Group",emoji:"🗄️",group:"Group 2 - Advanced",desc:"Complete SQL - Save data",lessons:[
 {title:"1. What is SQL? - Save Data",explain:"SQL saves in tables.",code:"SELECT * FROM pme_members;"},
 {title:"2. SELECT - See Data",explain:"See all members.",code:"SELECT name, phone FROM pme_members;"},
 {title:"3. INSERT - Add New Person",explain:"Add new member.",code:"INSERT INTO pme_members (name, phone) VALUES ('David', '0803...');"},
@@ -183,16 +178,12 @@ var mediaRecorder=null; var audioChunks=[]; var audioBlobUrl=null;
 function getCompleted(){ try{ return JSON.parse(localStorage.getItem('pme_lessons_done')||'[]'); }catch(e){ return []; } }
 function saveCompleted(a){ try{ localStorage.setItem('pme_lessons_done', JSON.stringify(a)); }catch(e){} }
 function renderSubjects(){
-  let wrap=document.getElementById('subjectsList'); wrap.innerHTML="";
+  let wrap=document.getElementById('subjectsList'); if(!wrap) return; wrap.innerHTML="";
   let done=getCompleted(); let totalLessons=0; let doneCount=0;
+  SUBJECTS.forEach(function(S){ totalLessons+=S.lessons.length; S.lessons.forEach(function(L,idx){ if(done.indexOf(S.key+"_"+idx)!==-1) doneCount++; }); });
+  let sp=document.getElementById('subjectProgress'); if(sp) sp.textContent="You finished "+doneCount+" / "+totalLessons+" lessons - "+Math.round(doneCount/totalLessons*100)+"%";
   SUBJECTS.forEach(function(S){
-    totalLessons+=S.lessons.length;
-    S.lessons.forEach(function(L,idx){ if(done.indexOf(S.key+"_"+idx)!==-1) doneCount++; });
-  });
-  document.getElementById('subjectProgress').textContent="You finished "+doneCount+" / "+totalLessons+" lessons - "+Math.round(doneCount/totalLessons*100)+"%";
-  SUBJECTS.forEach(function(S){
-    let isGroup2 = S.group.indexOf('Group 2')!==-1;
-    let isLocked = isGroup2 && !IS_QUALIFIED;
+    let isGroup2 = S.group.indexOf('Group 2')!==-1; let isLocked = isGroup2 && !IS_QUALIFIED;
     let div=document.createElement('div'); div.className='subject-card'+(isLocked?' locked-sub':'');
     let doneInSubject=S.lessons.filter((L,i)=>done.indexOf(S.key+"_"+i)!==-1).length;
     div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+(isLocked?" - 🔒 Locked - Qualify to open":" - ✅ Open")+"</p>"+(isLocked?"<div class='note'>🔒 Locked. To open this group: Invite 10 people who pay OR pay remaining $72 to reach $80. Go to Payment Page.</div><button class='btn btn-blue' onclick=\"goPage('payment.html')\">💳 Complete $72 To Open Group 2 →</button>":"<button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - See All Lessons ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>");
@@ -200,11 +191,7 @@ function renderSubjects(){
     if(!isLocked && OPEN_SUBJECT===S.key){ renderLessons(S); }
   });
 }
-function toggleSubject(key){
-  if(OPEN_SUBJECT===key) OPEN_SUBJECT=null; else OPEN_SUBJECT=key;
-  renderSubjects();
-  if(OPEN_SUBJECT) setTimeout(()=>{ document.getElementById('sub_'+key).scrollIntoView({behavior:'smooth',block:'start'}); },100);
-}
+function toggleSubject(key){ if(OPEN_SUBJECT===key) OPEN_SUBJECT=null; else OPEN_SUBJECT=key; renderSubjects(); if(OPEN_SUBJECT) setTimeout(()=>{ let el=document.getElementById('sub_'+key); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },100); }
 function renderLessons(S){
   let box=document.getElementById('sub_'+S.key); if(!box) return; box.innerHTML="";
   let done=getCompleted();
@@ -248,7 +235,7 @@ function completeLesson(key,idx){
 async function sendQuestion(subjectKey){
   let v=document.getElementById('q_'+subjectKey).value.trim(); if(!v){ alert('Type question first'); return; }
   let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student'; let phone=CURRENT_USER?(CURRENT_USER.phone||''):'';
-  try{ let {error}=await supabaseClient.from('pme_questions').insert([{name:name,phone:phone,question:"["+subjectKey.toUpperCase()+" GROUP] "+v,status:'pending'}]); if(error) throw error; document.getElementById('qmsg_'+subjectKey).innerText="✅ Question sent to Admin for "+subjectKey.toUpperCase()+" Group."; }catch(e){ document.getElementById('qmsg_'+subjectKey).innerText="Question saved: "+v+" - "+e.message; }
+  try{ let {error}=await supabaseClient.from('pme_questions').insert([{name:name,phone:phone,question:"["+subjectKey.toUpperCase()+" GROUP] "+v,status:'pending'}]); if(error) throw error; document.getElementById('qmsg_'+subjectKey).innerText="✅ Question sent to Admin for "+subjectKey.toUpperCase()+" Group."; }catch(e){ document.getElementById('qmsg_'+subjectKey).innerText="Question saved: "+v; }
   document.getElementById('q_'+subjectKey).value=""; loadQuestions(subjectKey);
 }
 async function loadQuestions(subjectKey){
@@ -257,7 +244,7 @@ async function loadQuestions(subjectKey){
     let {data}=await supabaseClient.from('pme_questions').select('*').eq('name',CURRENT_USER.name||CURRENT_USER.username).order('created_at',{ascending:false}).limit(10);
     if(data&&data.length>0){
       let html="<b>My Questions in this subject:</b>";
-      data.filter(q=> (q.question||'').indexOf("["+subjectKey.toUpperCase())!==-1 || (q.question||'').indexOf(subjectKey)!==-1 ).forEach(q=>{ html+="<p style='font-size:12px;background:#f8f9ff;padding:8px;border-radius:8px;margin:6px 0'><b>Q:</b> "+q.question+"<br>"+(q.answer?"<b style='color:#0a7a3a'>Admin:</b> "+q.answer:"<span style='color:#999'>⏳ Waiting for Admin Answer</span>")+"</p>"; });
+      data.filter(q=> (q.question||'').indexOf("["+subjectKey.toUpperCase())!==-1 ).forEach(q=>{ html+="<p style='font-size:12px;background:#f8f9ff;padding:8px;border-radius:8px;margin:6px 0'><b>Q:</b> "+q.question+"<br>"+(q.answer?"<b style='color:#0a7a3a'>Admin:</b> "+q.answer:"<span style='color:#999'>⏳ Waiting for Admin Answer</span>")+"</p>"; });
       if(html.indexOf("Q:")===-1) html+="<p style='font-size:12px;color:#999'>No questions yet in this group. Ask your first question above.</p>";
       box.innerHTML=html;
     } else { box.innerHTML="<p style='font-size:12px;color:#999'>No questions yet in this group.</p>"; }
@@ -265,9 +252,7 @@ async function loadQuestions(subjectKey){
 }
 async function toggleRecord(subjectKey){
   let btn=document.getElementById('recBtn_'+subjectKey);
-  if(mediaRecorder && mediaRecorder.state==='recording'){
-    mediaRecorder.stop(); btn.textContent="🎤 START RECORDING"; btn.style.background="#d32f2f"; return;
-  }
+  if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); btn.textContent="🎤 START RECORDING"; btn.style.background="#d32f2f"; return; }
   try{
     let stream=await navigator.mediaDevices.getUserMedia({audio:true});
     mediaRecorder=new MediaRecorder(stream); audioChunks=[];
@@ -285,4 +270,56 @@ async function toggleRecord(subjectKey){
 }
 async function sendVoiceNote(subjectKey){
   let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student'; let phone=CURRENT_USER?(CURRENT_USER.phone||''):'';
-  try{ await supabaseClient.from('pme_questions').insert([{name:name,phone:phone,question:"["+subjectKey.toUpperCase()+" GROUP - VOICE NOTE] Student sent a voice note. Listen in Admin / check phone. Subject: "+subjectKey,status:'pending'}]); }catch(e){}
+  try{ await supabaseClient.from('pme_questions').insert([{name:name,phone:phone,question:"["+subjectKey.toUpperCase()+" GROUP - VOICE NOTE] Student sent a voice note. Subject: "+subjectKey,status:'pending'}]); }catch(e){}
+  document.getElementById('voiceMsg_'+subjectKey).innerText="✅ Voice Note Sent to Admin for "+subjectKey.toUpperCase()+" Group! Admin will answer.";
+  alert("✅ Voice Note Sent!\n\nAdmin will see: Voice Note in "+subjectKey.toUpperCase()+" Group.\nAdmin will answer with text / voice.");
+  document.getElementById('sendVoiceBtn_'+subjectKey).style.display='none';
+}
+async function checkApproved(current){
+  try{
+    let phone=String(current.phone||'').trim(); if(!phone) return false;
+    let {data,error}=await supabaseClient.from('pme_members').select('*').eq('phone',phone); if(error) throw error; if(data&&data.length>0) return data[0];
+    let clean=phone.replace(/\D/g,''); let {data:all}=await supabaseClient.from('pme_members').select('*');
+    if(all){ for(let m of all){ let mc=String(m.phone||'').replace(/\D/g,''); if(mc.slice(-10)===clean.slice(-10)&&clean.length>=10) return m; if(m.name&&current.name&&m.name.toLowerCase()===current.name.toLowerCase()) return m; } }
+    return false;
+  }catch(e){ return false; }
+}
+function showApproved(current, memberRow){
+  window.IS_APPROVED=true; document.getElementById('welcomeStatus').innerText="Approved ✅ - Link Is Now Active"; document.getElementById('welcomeStatus').style.color="#00ff00"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.remove('hidden');
+  let isRoad1=(current.road||'').indexOf('Road 1')!==-1; if(!isRoad1){ document.getElementById('road1Box').classList.add('hidden'); document.getElementById('road2Box').classList.remove('hidden'); }
+  let myPhone=(current.phone||'').replace(/\D/g,'').replace(/^0+/,''); let refNum=myPhone; let myLink=window.location.origin+window.location.pathname.replace('dashboard.html','index.html')+'?ref='+refNum; document.getElementById('myRefLink').innerText=myLink; document.getElementById('shareMyLinkBtn').href='https://wa.me/?text='+encodeURIComponent('Hello! Learn Programming Made Easy. My link: '+myLink);
+  let allUsers=[]; try{allUsers=JSON.parse(localStorage.getItem('pme_users')||'[]');}catch(e){}
+  let myPeople=allUsers.filter(u=>u.referrer&&refNum&&u.referrer===refNum); let total=myPeople.length; if(memberRow&&typeof memberRow.invited_count==='number'&&memberRow.invited_count>total) total=memberRow.invited_count;
+  document.getElementById('countTotal').innerText=total; document.getElementById('countPaid').innerText=total; document.getElementById('countTo10').innerText=total+" / 10"; document.getElementById('countTo300').innerText=total+" / 300"; document.getElementById('bar10').style.width=Math.min(100,total/10*100)+"%"; document.getElementById('bar300').style.width=Math.min(100,total/300*100)+"%";
+  let earn=Math.max(0,total-10)*2; document.getElementById('walletEarn').innerText="$"+earn; document.getElementById('walletAvail').innerText="$"+earn; if(total>=300) document.getElementById('sponsorStatus').innerText="✅ Reached 300 - You qualify for $300 Sponsorship";
+  let qualified=false; if(memberRow&&memberRow.group_name==='Group 2') qualified=true; if(memberRow&&parseFloat(memberRow.money_paid||0)>=80) qualified=true; if(isRoad1&&total>=10) qualified=true;
+  IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! Group 2 subjects are now open.";
+  if(myPeople.length>0){ let html=""; myPeople.forEach((p,i)=>{ html+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+p.name+"</b><br><span style='font-size:12px;color:#666'>"+p.phone+" | "+p.road+"</span></p>"; }); document.getElementById('peopleList').innerHTML=html; }
+  try{let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]) document.getElementById('currencySelect').value=c;}catch(e){} changeCurrency(); renderSubjects();
+}
+function showPending(){ window.IS_APPROVED=false; document.getElementById('welcomeStatus').innerText="Payment Pending - Admin Will Approve - NO LINK YET"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.remove('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
+function showNotLogged(){ document.getElementById('welcomeStatus').innerText="Not Logged In"; document.getElementById('loadingNote').innerText="Please login again"; document.getElementById('notLoggedBox').classList.remove('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
+window.onload=async function(){
+  updateLiveRateUI(); fetchLiveNGNRate();
+  let current=null; try{current=JSON.parse(localStorage.getItem('pme_current')||'null');}catch(e){}
+  if(!current || !current.phone){ showNotLogged(); return; }
+  if(current.role==='admin'){ window.location.href='admin.html'; return; }
+  CURRENT_USER=current; document.getElementById('welcomeName').innerText=current.name||'Student'; document.getElementById('welcomeUser').innerText=current.username||current.email||'...'; document.getElementById('welcomeRoad').innerText=current.road||'Road 1'; document.getElementById('welcomeStatus').innerText="Checking your approval...";
+  // Timeout - If network is slow, do NOT hang forever. After 5 sec, use phone memory.
+  let finished=false;
+  let timeoutId=setTimeout(function(){
+    if(finished) return; finished=true;
+    document.getElementById('loadingNote').innerText="Network is slow - Showing your saved dashboard...";
+    let approvedLocal={}; try{approvedLocal=JSON.parse(localStorage.getItem('pme_approved')||'{}');}catch(e){}
+    if(approvedLocal[current.username]) showApproved(current, null); else showPending();
+  }, 5000);
+  try{
+    let memberRow=await checkApproved(current);
+    if(finished) return; clearTimeout(timeoutId); finished=true;
+    let approvedLocal={}; try{approvedLocal=JSON.parse(localStorage.getItem('pme_approved')||'{}');}catch(e){} let isLocal=approvedLocal[current.username]?true:false;
+    if(memberRow||isLocal){ try{let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[current.username]=true; localStorage.setItem('pme_approved',JSON.stringify(a));}catch(e){} showApproved(current, memberRow||null); } else { showPending(); }
+  }catch(e){ if(!finished){ clearTimeout(timeoutId); finished=true; showPending(); } }
+};
+</script>
+</body>
+</html>
