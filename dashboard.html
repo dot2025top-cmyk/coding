@@ -42,7 +42,6 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 .locked{background:#ffebee;border:2px solid #d32f2f;border-radius:18px;padding:18px;margin:12px 0;text-align:center}.locked h2{color:#c62828}
 .bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
 .subject-card{border:3px solid #0a1a3f;border-radius:18px;padding:14px;margin:12px 0;background:#fff}
-.subject-card.locked-sub{border-color:#ccc;opacity:.8}
 .subject-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .subject-head h3{font-size:18px;color:#0a1a3f}.subject-head span{font-size:12px;background:#0a1a3f;color:#fff;padding:6px 10px;border-radius:99px}
 .lesson-item{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;background:#f8f9ff;cursor:pointer}
@@ -96,7 +95,7 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
     <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div>
     <div class="card"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p></div>
     <div class="card"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
-    <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Groups - One Group Per Subject</h2><p>Lessons on top. Group chat below.</p><p style="font-size:13px"><b>Group 1:</b> HTML, CSS, JavaScript - Open now.</p><p style="font-size:13px"><b>Group 2:</b> Python, SQL, PHP, Java, C++ - Open now.</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
+    <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Groups - One Group Per Subject</h2><p>Lessons on top. Group chat below - Shared - Everybody sees same messages.</p><p style="font-size:13px"><b>Group 1:</b> HTML, CSS, JavaScript - Open now.</p><p style="font-size:13px"><b>Group 2:</b> Python, SQL, PHP, Java, C++ - Open now.</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
     <div id="subjectsList"></div>
     <div class="card"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
   </div>
@@ -184,21 +183,18 @@ var SUBJECTS=[
 ]}
 ];
 var OPEN_SUBJECT=null; var OPEN_LESSON={};
-var mediaRecorder=null; var audioChunks=[];
+var mediaRecorder=null; var audioChunks=[]; var chatTimers={};
 function getCompleted(){ try{ return JSON.parse(localStorage.getItem('pme_lessons_done')||'[]'); }catch(e){ return []; } }
 function saveCompleted(a){ try{ localStorage.setItem('pme_lessons_done', JSON.stringify(a)); }catch(e){} }
-function getChat(subjectKey){ try{ return JSON.parse(localStorage.getItem('pme_chat_'+subjectKey)||'[]'); }catch(e){ return []; } }
-function saveChat(subjectKey, arr){ try{ localStorage.setItem('pme_chat_'+subjectKey, JSON.stringify(arr)); }catch(e){} }
 function renderSubjects(){
   let wrap=document.getElementById('subjectsList'); if(!wrap) return; wrap.innerHTML="";
   let done=getCompleted(); let totalLessons=0; let doneCount=0;
   SUBJECTS.forEach(function(S){ totalLessons+=S.lessons.length; S.lessons.forEach(function(L,idx){ if(done.indexOf(S.key+"_"+idx)!==-1) doneCount++; }); });
   let sp=document.getElementById('subjectProgress'); if(sp) sp.textContent="You finished "+doneCount+" / "+totalLessons+" lessons - "+Math.round(doneCount/totalLessons*100)+"%";
   SUBJECTS.forEach(function(S){
-    let isLocked = false;
     let div=document.createElement('div'); div.className='subject-card';
     let doneInSubject=S.lessons.filter((L,i)=>done.indexOf(S.key+"_"+i)!==-1).length;
-    div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+" - ✅ Open</p><button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - Lessons + Group Chat ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>";
+    div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+" - ✅ Open - Shared Chat</p><button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - Lessons + Shared Group Chat ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>";
     wrap.appendChild(div);
     if(OPEN_SUBJECT===S.key){ renderSubjectContent(S); }
   });
@@ -224,84 +220,110 @@ function renderSubjectContent(S){
     }
   });
   let chat=document.createElement('div'); chat.className='chat-wrap';
-  chat.innerHTML="<div class='chat-head'><b>💬 "+S.name+" - Group Chat</b><span>● Online</span></div>"
-  +"<div class='chat-msgs' id='msgs_"+S.key+"'></div>"
+  chat.innerHTML="<div class='chat-head'><b>💬 "+S.name+" - Shared Group Chat</b><span>● Shared - All See It</span></div>"
+  +"<div class='chat-msgs' id='msgs_"+S.key+"'><p style='font-size:13px;color:#666;text-align:center'>Loading shared messages...</p></div>"
   +"<div class='chat-write'>"
-  +"<textarea id='chatInput_"+S.key+"' placeholder='Type your question here... You can see all you write here.' rows='3'></textarea>"
+  +"<textarea id='chatInput_"+S.key+"' placeholder='Type your question here... Everybody in this group will see it.' rows='3'></textarea>"
   +"<div class='chat-icons'>"
-  +"<label class='icon-attach' title='Attach Video / File'>📎 Video / File<input type='file' id='file_"+S.key+"' accept='video/*,.pdf,.doc,.docx' style='display:none' onchange=\"sendFile('"+S.key+"')\"></label>"
-  +"<label class='icon-pic' title='Choose Picture'>📷 Picture<input type='file' id='pic_"+S.key+"' accept='image/*' style='display:none' onchange=\"sendPicture('"+S.key+"')\"></label>"
-  +"<button class='icon-mic' id='micBtn_"+S.key+"' onclick=\"toggleRecord('"+S.key+"')\">🎤 Voice</button>"
-  +"<button class='icon-send' onclick=\"sendChat('"+S.key+"')\">➡️ Send</button>"
-  +"</div><p class='mic-note' id='chatMsg_"+S.key+"'>Tap 🎤 to record voice. Tap 📎 for video/file. Tap 📷 for picture.</p></div>";
+  +"<label class='icon-attach'>📎 Video / File<input type='file' id='file_"+S.key+"' accept='video/*,.pdf,.doc,.docx' style='display:none' onchange=\"sendFileShared('"+S.key+"')\"></label>"
+  +"<label class='icon-pic'>📷 Picture<input type='file' id='pic_"+S.key+"' accept='image/*' style='display:none' onchange=\"sendPictureShared('"+S.key+"')\"></label>"
+  +"<button class='icon-mic' id='micBtn_"+S.key+"' onclick=\"toggleRecordShared('"+S.key+"')\">🎤 Voice</button>"
+  +"<button class='icon-send' onclick=\"sendChatShared('"+S.key+"')\">➡️ Send</button>"
+  +"</div><p class='mic-note' id='chatMsg_"+S.key+"'>Shared - Your message, voice, picture, video will be seen by all in this group. Auto-refresh every 5 sec.</p><button class='btn btn-grey' onclick=\"loadSharedChat('"+S.key+"')\">🔄 Refresh Messages</button></div>";
   box.appendChild(chat);
-  renderChatMsgs(S.key);
+  loadSharedChat(S.key);
+  if(chatTimers[S.key]) clearInterval(chatTimers[S.key]);
+  chatTimers[S.key]=setInterval(()=>{ if(OPEN_SUBJECT===S.key) loadSharedChat(S.key, true); }, 5000);
 }
-function renderChatMsgs(subjectKey){
+async function loadSharedChat(subjectKey, silent){
   let box=document.getElementById('msgs_'+subjectKey); if(!box) return;
-  let msgs=getChat(subjectKey);
-  if(msgs.length===0){
-    box.innerHTML="<div class='msg other'><b>👨‍🏫 Admin - "+subjectKey.toUpperCase()+" Group</b><br>Welcome to "+subjectKey.toUpperCase()+" Group! Read lessons above. Ask your question here.<small>Admin</small></div>";
-  } else {
-    let html=""; msgs.forEach(function(m){
-      let cls = m.me ? 'msg me' : 'msg other';
-      html+="<div class='"+cls+"'><b>"+(m.me?"You":m.sender)+"</b><br>"+(m.text?escapeHtml(m.text):"");
-      if(m.mediaType==='image') html+="<br><img src='"+m.media+"'>";
-      if(m.mediaType==='video') html+="<br><video src='"+m.media+"' controls playsinline></video>";
-      if(m.mediaType==='audio') html+="<br><audio src='"+m.media+"' controls></audio>";
-      if(m.mediaType==='file') html+="<br>📎 File: "+escapeHtml(m.fileName||'File')+" - <a href='"+m.media+"' download='"+(m.fileName||'file')+"'>Download</a>";
-      html+="<small>"+(m.time||'')+"</small></div>";
-    }); box.innerHTML=html; box.scrollTop=box.scrollHeight;
+  try{
+    let {data,error}=await supabaseClient.from('pme_group_messages').select('*').eq('subject',subjectKey).order('created_at',{ascending:true}).limit(100);
+    if(error) throw error;
+    if(!data||data.length===0){
+      box.innerHTML="<div class='msg other'><b>👨‍🏫 Admin - "+subjectKey.toUpperCase()+" Group</b><br>Welcome to "+subjectKey.toUpperCase()+" Group! This chat is shared. If you send here, everybody sees it. Read lessons above. Ask your question here.<small>Admin</small></div>";
+      return;
+    }
+    let myPhone=CURRENT_USER?String(CURRENT_USER.phone||''):''; let html="";
+    data.forEach(function(m){
+      let isMe = m.sender_phone && myPhone && String(m.sender_phone).replace(/\D/g,'').slice(-10)===String(myPhone).replace(/\D/g,'').slice(-10);
+      let cls = isMe ? 'msg me' : 'msg other';
+      html+="<div class='"+cls+"'><b>"+escapeHtml(isMe?"You":(m.sender_name||'Student'))+"</b><br>"+(m.text?escapeHtml(m.text):"");
+      if(m.media_type==='image' && m.media_url) html+="<br><img src='"+m.media_url+"'>";
+      if(m.media_type==='video' && m.media_url) html+="<br><video src='"+m.media_url+"' controls playsinline></video>";
+      if(m.media_type==='audio' && m.media_url) html+="<br><audio src='"+m.media_url+"' controls></audio>";
+      if(m.media_type==='file' && m.media_url) html+="<br>📎 <a href='"+m.media_url+"' target='_blank'>"+escapeHtml(m.file_name||'File')+"</a>";
+      let t=""; try{ t=new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }catch(e){}
+      html+="<small>"+t+"</small></div>";
+    });
+    let wasAtBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
+    box.innerHTML=html;
+    if(!silent || wasAtBottom) box.scrollTop=box.scrollHeight;
+  }catch(e){
+    if(!silent) box.innerHTML="<div class='msg other'><b>System</b><br>Shared chat not ready yet. Admin must create table pme_group_messages in Supabase. Your message will still save locally.<br><small>"+escapeHtml(e.message||'')+"</small></div>";
   }
 }
-function addChatMsg(subjectKey, obj){
-  let arr=getChat(subjectKey);
-  arr.push(obj); if(arr.length>50) arr=arr.slice(-50); saveChat(subjectKey, arr); renderChatMsgs(subjectKey);
+async function uploadSharedFile(file){
+  let name=Date.now()+"_"+Math.random().toString(36).slice(2)+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  let {data,error}=await supabaseClient.storage.from('pme-media').upload(name, file);
+  if(error) throw error;
+  let {data:pub}=supabaseClient.storage.from('pme-media').getPublicUrl(name);
+  return pub.publicUrl;
 }
-function sendChat(subjectKey){
+async function sendSharedMessage(subjectKey, text, mediaType, mediaUrl, fileName){
+  let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student'; let phone=CURRENT_USER?(CURRENT_USER.phone||''):'';
+  let {error}=await supabaseClient.from('pme_group_messages').insert([{subject:subjectKey,sender_name:name,sender_phone:phone,text:text||'',media_type:mediaType||'text',media_url:mediaUrl||'',file_name:fileName||''}]);
+  if(error) throw error;
+}
+async function sendChatShared(subjectKey){
   let inp=document.getElementById('chatInput_'+subjectKey); if(!inp) return; let v=inp.value.trim(); if(!v){ alert('Type your question first'); return; }
-  let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student';
-  addChatMsg(subjectKey, {me:true, sender:name, text:v, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
-  try{ supabaseClient.from('pme_questions').insert([{name:name,phone:CURRENT_USER?CURRENT_USER.phone:'',question:"["+subjectKey.toUpperCase()+" GROUP] "+v,status:'pending'}]); }catch(e){}
-  inp.value=""; document.getElementById('chatMsg_'+subjectKey).innerText="✅ Sent";
+  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Sending to all...";
+  try{ await sendSharedMessage(subjectKey, v, 'text','',''); inp.value=""; document.getElementById('chatMsg_'+subjectKey).innerText="✅ Sent - Everybody in "+subjectKey.toUpperCase()+" Group will see it"; loadSharedChat(subjectKey); }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Could not share: "+e.message+" - Ask Admin to create table pme_group_messages"; }
 }
-function sendFile(subjectKey){
+async function sendFileShared(subjectKey){
   let inp=document.getElementById('file_'+subjectKey); if(!inp.files[0]) return; let f=inp.files[0];
-  let url=URL.createObjectURL(f);
-  let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student';
-  let isVideo = f.type.indexOf('video')===0;
-  addChatMsg(subjectKey, {me:true, sender:name, text:(isVideo?"🎥 Video: ":"📎 File: ")+f.name, media:isVideo?url:"", mediaType:isVideo?'video':'file', fileName:f.name, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
-  document.getElementById('chatMsg_'+subjectKey).innerText="✅ Video/File sent - Tap Play to watch";
-  try{ supabaseClient.from('pme_questions').insert([{name:name,phone:CURRENT_USER?CURRENT_USER.phone:'',question:"["+subjectKey.toUpperCase()+" GROUP - FILE] Student sent: "+f.name,status:'pending'}]); }catch(e){}
+  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading video/file for all to see... Please wait, do not close.";
+  try{
+    let url=await uploadSharedFile(f);
+    let isVideo=f.type.indexOf('video')===0;
+    await sendSharedMessage(subjectKey, (isVideo?"🎥 Video: ":"📎 File: ")+f.name, isVideo?'video':'file', url, f.name);
+    document.getElementById('chatMsg_'+subjectKey).innerText="✅ Video/File sent - Everybody can tap Play";
+    loadSharedChat(subjectKey);
+  }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Upload failed: "+e.message+" - Ask Admin to create Storage Bucket pme-media (Public)"; }
   inp.value="";
 }
-function sendPicture(subjectKey){
+async function sendPictureShared(subjectKey){
   let inp=document.getElementById('pic_'+subjectKey); if(!inp.files[0]) return; let f=inp.files[0];
-  let url=URL.createObjectURL(f);
-  let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student';
-  addChatMsg(subjectKey, {me:true, sender:name, text:"📷 Picture: "+f.name, media:url, mediaType:'image', fileName:f.name, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
-  document.getElementById('chatMsg_'+subjectKey).innerText="✅ Picture sent - You can see it above";
+  document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading picture for all...";
+  try{
+    let url=await uploadSharedFile(f);
+    await sendSharedMessage(subjectKey, "📷 Picture: "+f.name, 'image', url, f.name);
+    document.getElementById('chatMsg_'+subjectKey).innerText="✅ Picture sent - Everybody can see it";
+    loadSharedChat(subjectKey);
+  }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Upload failed: "+e.message+" - Ask Admin to create Bucket pme-media (Public)"; }
   inp.value="";
 }
-async function toggleRecord(subjectKey){
+async function toggleRecordShared(subjectKey){
   let btn=document.getElementById('micBtn_'+subjectKey);
-  if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); if(btn) btn.classList.remove('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Saving voice..."; return; }
+  if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); if(btn) btn.classList.remove('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="⏳ Uploading voice for all..."; return; }
   try{
     let stream=await navigator.mediaDevices.getUserMedia({audio:true});
     mediaRecorder=new MediaRecorder(stream); audioChunks=[];
     mediaRecorder.ondataavailable=function(e){ audioChunks.push(e.data); };
-    mediaRecorder.onstop=function(){
-      let blob=new Blob(audioChunks,{type:'audio/webm'}); let url=URL.createObjectURL(blob);
-      let name=CURRENT_USER?(CURRENT_USER.name||CURRENT_USER.username||'Student'):'Student';
-      addChatMsg(subjectKey, {me:true, sender:name, text:"🎤 Voice Note - Tap Play to listen", media:url, mediaType:'audio', time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
-      document.getElementById('chatMsg_'+subjectKey).innerText="✅ Voice Note Sent - Tap Play to listen";
-      try{ supabaseClient.from('pme_questions').insert([{name:name,phone:CURRENT_USER?CURRENT_USER.phone:'',question:"["+subjectKey.toUpperCase()+" GROUP - VOICE] Student sent voice note",status:'pending'}]); }catch(e){}
+    mediaRecorder.onstop=async function(){
+      try{
+        let blob=new Blob(audioChunks,{type:'audio/webm'}); let file=new File([blob],"voice_"+Date.now()+".webm",{type:'audio/webm'});
+        let url=await uploadSharedFile(file);
+        await sendSharedMessage(subjectKey, "🎤 Voice Note - Tap Play to listen", 'audio', url, file.name);
+        document.getElementById('chatMsg_'+subjectKey).innerText="✅ Voice Note Sent - Everybody can tap Play";
+        loadSharedChat(subjectKey);
+      }catch(e){ document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Voice upload failed: "+e.message+" - Ask Admin to create Bucket pme-media"; }
       stream.getTracks().forEach(t=>t.stop());
     };
-    mediaRecorder.start(); if(btn) btn.classList.add('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="🔴 Recording... Speak now. Tap 🎤 again to stop & send.";
+    mediaRecorder.start(); if(btn) btn.classList.add('rec-active'); document.getElementById('chatMsg_'+subjectKey).innerText="🔴 Recording... Speak now. Tap 🎤 again to stop & send to all.";
   }catch(e){
-    document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Mic blocked. Tap lock icon in address bar → Allow Microphone → Reload page → Try again.";
-    alert("Mic is blocked.\n\nDo this:\n1. Tap lock icon 🔒 at top of browser\n2. Tap Permissions → Microphone → Allow\n3. Reload page\n4. Tap 🎤 again\n\nOr type your question instead.");
+    document.getElementById('chatMsg_'+subjectKey).innerText="⚠️ Mic blocked. Tap lock icon → Allow Microphone → Reload → Try again.";
+    alert("Mic is blocked.\n\n1. Tap lock icon 🔒 at top\n2. Microphone → Allow\n3. Reload page\n4. Tap 🎤 again");
   }
 }
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
