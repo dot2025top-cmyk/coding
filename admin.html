@@ -9,7 +9,6 @@
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  // === COMPANY BANK ACCOUNT - REAL ===
   const BANK_NAME = "First Bank";
   const BANK_ACCOUNT_NUMBER = "2036341221";
   const BANK_ACCOUNT_NAME = "Target Ventures Interbiz";
@@ -40,7 +39,6 @@ a{text-decoration:none}
 .card p{font-size:14px;line-height:1.7;color:#333}
 .tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
 .tag.blue{background:#e3f2fd;color:#0a1a3f}.tag.gold{background:#fff3cd;color:#7a5a00}
-ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;overflow-x:auto;display:block}
 th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}th{background:#0a1a3f;color:#fff}td:first-child{font-weight:700}
 .wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
@@ -63,6 +61,8 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 pre{background:#0a1a3f;color:#aaffaa;padding:12px;border-radius:10px;overflow:auto;font-size:13px;white-space:pre-wrap}
 iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;background:#fff}
 .bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
+.tut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tut-chip{background:#f0f7ff;border:1px solid #e0e6ff;border-radius:10px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#0a1a3f;cursor:pointer}
 </style>
 </head>
 <body>
@@ -75,37 +75,22 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
 <button onclick="goPage('roads.html')"><div><b>🛣️ Roads Page</b><small>Two Roads</small></div><span>→</span></button>
 <button onclick="goPage('payment.html')"><div><b>💳 Payment Page</b><small>Register / Log In</small></div><span>→</span></button>
 <button onclick="goPage('dashboard.html')"><div><b>📈 Student Dashboard</b><small>See as student</small></div><span>→</span></button>
+<button onclick="goPage('tutorials.html')"><div><b>📚 Top Tutorials</b><small>HTML, CSS, JS, Python, SQL, PHP, Java, C++, ML + More</small></div><span>→</span></button>
 <button onclick="goPage('admin.html')" class="active"><div><b>🛠️ Admin Dashboard</b><small>You are here</small></div><span>→</span></button>
 <button onclick="doLogout()"><div><b>🚪 Log Out</b><small>Log out from admin</small></div><span>→</span></button>
 </div>
 <div class="hero"><h1>Welcome Founder 👋<br><span id="adminName">Target Ventures Interbiz</span></h1><p>You are Admin. System knows you are Admin because you logged in with Admin Username / Email + Password.</p><p>Username: <b id="adminUser">founder</b> | Email: <b>dot2025.top@gmail.com</b> | Role: <b style="color:#ffcc00">ADMIN - FOUNDER</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
+<div class="card" style="border:3px solid #00a651"><h2>🏦 Approve Bank Transfer Payments - MANUAL</h2><p><b>MANUAL MODE ON:</b> Customer pays to <b>First Bank - 2036341221 - Target Ventures Interbiz</b> then sends receipt on WhatsApp. <b>YOU must check First Bank app</b> and click APPROVE. No automatic approval.</p><div class="bank-box"><b>Company Account:</b><br>Bank: <b>First Bank</b> | Number: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBox">Today: 1 USD = ₦1,520</span><br><b>First Payment:</b> <span id="todayPayNGN">$8 = ₦12,160</span> | <b>1 Person:</b> <span id="perPersonNGN">$7.20 = ₦10,944</span></div><div class="note green"><b>Steps:</b> 1. Customer sends receipt on WhatsApp &nbsp; 2. Open First Bank app, confirm money is there &nbsp; 3. Type name/phone below &nbsp; 4. Click APPROVE - They enter Group 1</div><label>Customer Full Name (from WhatsApp receipt)</label><input id="manualName" placeholder="e.g. Chidi Okafor"><label>Customer Email</label><input id="manualEmail" placeholder="e.g. chidi@gmail.com"><label>Customer WhatsApp / Phone</label><input id="manualPhone" placeholder="e.g. 0803..."><label>Payment Type</label><select id="manualType"><option value="entry">First Payment - $8 - Entry to Group 1</option><option value="topup">Second Payment - For Invited Persons - $7.20 x Persons</option></select><label>How Many Persons? (Only for Second Payment - e.g. 3)</label><input id="manualPersons" type="number" placeholder="For First Payment leave 0 - For Second Payment type e.g. 3" value="0"><label>Amount in USD - Will auto-calculate</label><input id="manualAmountUSD" type="number" placeholder="8" value="8" oninput="calcManualNGN()"><p id="manualNGNPreview" style="font-weight:900;color:#00a651;text-align:center;font-size:16px">You will approve: ₦12,160 = $8.00</p><button class="btn-small btn-green" onclick="approveManualPayment()" style="padding:16px;width:100%;font-size:16px">✅ APPROVE - I CHECKED FIRST BANK - MONEY IS THERE - ADD TO GROUP 1</button><button class="btn-small btn-red" onclick="rejectManualPayment()" style="padding:12px;width:100%;margin-top:8px">❌ REJECT - No Money / Fake Receipt</button><p class="small" style="margin-top:8px;text-align:center">Always check First Bank app before you click APPROVE. If you approve fake receipt, you lose money.</p><h3>📋 Recent Manual Approvals</h3><div id="manualHistory"><p style="font-size:13px;color:#666">No manual approvals yet.</p></div><button class="btn-small btn-blue" onclick="renderManualHistory()">🔄 REFRESH HISTORY</button></div>
 
-<!-- MANUAL BANK TRANSFER - NEW MAIN SECTION -->
-<div class="card" style="border:3px solid #00a651"><h2>🏦 Approve Bank Transfer Payments - MANUAL</h2><p><b>MANUAL MODE ON:</b> Customer pays to <b>First Bank - 2036341221 - Target Ventures Interbiz</b> then sends receipt on WhatsApp. <b>YOU must check First Bank app</b> and click APPROVE. No automatic approval.</p>
-<div class="bank-box"><b>Company Account:</b><br>Bank: <b>First Bank</b> | Number: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBox">Today: 1 USD = ₦1,520</span><br><b>First Payment:</b> <span id="todayPayNGN">$8 = ₦12,160</span> | <b>1 Person:</b> <span id="perPersonNGN">$7.20 = ₦10,944</span></div>
-<div class="note green"><b>Steps:</b> 1. Customer sends receipt on WhatsApp &nbsp; 2. Open First Bank app, confirm money is there &nbsp; 3. Type name/phone below &nbsp; 4. Click APPROVE - They enter Group 1</div>
-<label>Customer Full Name (from WhatsApp receipt)</label><input id="manualName" placeholder="e.g. Chidi Okafor">
-<label>Customer Email</label><input id="manualEmail" placeholder="e.g. chidi@gmail.com">
-<label>Customer WhatsApp / Phone</label><input id="manualPhone" placeholder="e.g. 0803...">
-<label>Payment Type</label><select id="manualType"><option value="entry">First Payment - $8 - Entry to Group 1</option><option value="topup">Second Payment - For Invited Persons - $7.20 x Persons</option></select>
-<label>How Many Persons? (Only for Second Payment - e.g. 3)</label><input id="manualPersons" type="number" placeholder="For First Payment leave 0 - For Second Payment type e.g. 3" value="0">
-<label>Amount in USD - Will auto-calculate</label><input id="manualAmountUSD" type="number" placeholder="8" value="8" oninput="calcManualNGN()">
-<p id="manualNGNPreview" style="font-weight:900;color:#00a651;text-align:center;font-size:16px">You will approve: ₦12,160 = $8.00</p>
-<button class="btn-small btn-green" onclick="approveManualPayment()" style="padding:16px;width:100%;font-size:16px">✅ APPROVE - I CHECKED FIRST BANK - MONEY IS THERE - ADD TO GROUP 1</button>
-<button class="btn-small btn-red" onclick="rejectManualPayment()" style="padding:12px;width:100%;margin-top:8px">❌ REJECT - No Money / Fake Receipt</button>
-<p class="small" style="margin-top:8px;text-align:center">Always check First Bank app before you click APPROVE. If you approve fake receipt, you lose money.</p>
-<h3>📋 Recent Manual Approvals</h3><div id="manualHistory"><p style="font-size:13px;color:#666">No manual approvals yet.</p></div>
-<button class="btn-small btn-blue" onclick="renderManualHistory()">🔄 REFRESH HISTORY</button></div>
+<!-- TOP TUTORIALS CARD - NEW -->
+<div class="card" style="border:3px solid #0a1a3f"><h2>📚 Top Tutorials - All 14 Tutorials</h2><p>Tap any tutorial below to open full lesson with code + editor. Students learn step by step.</p><div class="tut-grid"><div class="tut-chip" onclick="goPage('tutorials.html')">HTML Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">CSS Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">JavaScript Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">How To Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">SQL Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Python Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">W3.CSS Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Bootstrap Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">PHP Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Java Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">C++ Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">jQuery Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Machine Learning Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">+ More Coming</div></div><button class="btn-small btn-blue" onclick="goPage('tutorials.html')" style="padding:16px;width:100%;font-size:16px;margin-top:12px">📚 OPEN ALL TUTORIALS →</button><p class="small" style="text-align:center;margin-top:8px">Make sure tutorials.html is in same folder as admin.html</p></div>
 
 <div class="card" style="border:2px solid #00a651"><h2>👥 Approve Profiles - From Supabase - Waiting For You</h2><p>Profiles people sent from Profiles & Comments page. If you click <b>APPROVE</b>, everybody will see it. If you click <b>REJECT</b>, nobody will see it.</p><div id="pendingProfiles"><p style="font-size:13px;color:#666">Loading pending profiles from Supabase...</p></div><button class="btn-small btn-blue" onclick="loadSupabasePending()">🔄 REFRESH - Check New Ones</button></div>
 <div class="card" style="border:2px solid #0a1a3f"><h2>💬 Approve Comments - From Supabase</h2><p>Comments people sent. Approve good ones only.</p><div id="pendingComments"><p style="font-size:13px;color:#666">Loading pending comments...</p></div></div>
 <div class="card" style="border:2px solid #ffcc00"><h2>❓ Answer Questions - From Supabase</h2><p>Questions people asked in Create Profile and Profiles & Comments pages. Type your answer, click <b>SAVE ANSWER & APPROVE</b>. Everybody will see question + answer.</p><div id="pendingQuestions"><p style="font-size:13px;color:#666">Loading pending questions...</p></div></div>
-
-<!-- GROUP - MANUAL NOW -->
 <div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - MANUAL by YOU</h2><p><b>Rule:</b> Everybody starts in <b>Group 1</b> after you approve their $8 bank transfer manually. <b>YOU approve, not gateway.</b> You check First Bank, then approve above.</p><div class="note green"><b>✅ MANUAL MODE ON:</b> Customer → Bank Transfer to First Bank 2036341221 → Sends Receipt on WhatsApp → YOU Check Bank → YOU Click APPROVE Above → Member Added to Group 1.</div><div class="note"><b>Group 1:</b> <b id="group1Count">0</b> members &nbsp; | &nbsp; <b>Group 2:</b> <b id="group2Count">0</b> members</div><p><b>To move to Group 2:</b> Bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p><div id="membersList"><p style="font-size:13px;color:#666">Loading members...</p></div><button class="btn-small btn-blue" onclick="loadMembers()">🔄 REFRESH MEMBERS</button></div>
-
-<div class="card" style="border:2px solid #ffcc00"><h2>💻 Learn & Practice - Code Editor</h2><p>Student learns here. Step 1: Read lesson. Step 2: Tap COPY. Step 3: Paste in Editor. Step 4: Tap RUN.</p><div class="tabs"><button id="btnHTML" class="active" onclick="showLesson('html')">HTML</button><button id="btnCSS" onclick="showLesson('css')">CSS</button><button id="btnJS" onclick="showLesson('js')">JavaScript</button></div><div id="lessonBox" style="margin-top:12px"></div><h3>✍️ YOUR CODE EDITOR - Test Your Work Here</h3><textarea id="editor" rows="8"><h1>Hello World</h1><p>My first website!</p><button onclick="alert('It works!')">Click Me</button></textarea><button class="btn-small btn-green" onclick="runCode()" style="padding:13px;width:100%">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe></div>
+<div class="card" style="border:2px solid #ffcc00"><h2>💻 Learn & Practice - Quick Code Editor</h2><p>Quick practice here. For full 14 tutorials, tap <b>Top Tutorials</b> above.</p><div class="tabs"><button id="btnHTML" class="active" onclick="showLesson('html')">HTML</button><button id="btnCSS" onclick="showLesson('css')">CSS</button><button id="btnJS" onclick="showLesson('js')">JavaScript</button></div><div id="lessonBox" style="margin-top:12px"></div><h3>✍️ YOUR CODE EDITOR - Test Your Work Here</h3><textarea id="editor" rows="8"><h1>Hello World</h1><p>My first website!</p><button onclick="alert('It works!')">Click Me</button></textarea><button class="btn-small btn-green" onclick="runCode()" style="padding:13px;width:100%">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe><button class="btn-small btn-blue" onclick="goPage('tutorials.html')" style="padding:12px;width:100%;margin-top:10px">📚 SEE ALL 14 TUTORIALS →</button></div>
 <div class="card"><h2>📊 Admin Numbers - Today</h2><div class="dash-grid"><div class="dash"><b id="totalStudents">0</b><span>Total Students Registered</span></div><div class="dash"><b id="totalPaid">0</b><span>Total Who Paid $8</span></div><div class="dash"><b id="totalRoad1">0</b><span>Road 1 Students</span></div><div class="dash"><b id="totalRoad2">0</b><span>Road 2 Students</span></div><div class="dash admin"><b id="totalMoney">$0</b><span>Total Money - $8 x Paid Students</span></div><div class="dash admin"><b id="totalToPay">$0</b><span>Total To Pay Out - Referral Earnings + $300 Sponsorship</span></div></div><table class="curr-table"><tr><td><b>Total Money In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="moneyConv">$0</b></td></tr><tr><td><b>Total To Pay Out In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="payoutConv">$0</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
 <div class="card"><h2>✅ Students - Approved Manually By YOU</h2><p>Students below are approved by YOU after you check First Bank transfer. No automatic approval.</p><label>Search Student - Type Username / Email / Phone</label><input id="searchInput" placeholder="Type username, email or phone to search..." oninput="renderStudents()"><div id="studentsList"><p style="font-size:13px;color:#666">No students yet. Students will appear here after they register on Payment Page.</p></div></div>
 <div class="card"><h2>👥 Who Is Under Who - Referral Tree</h2><p>See who invited who. System already knows because referral link carries referrer WhatsApp number.</p><div id="referralTree"><p style="font-size:13px;color:#666">No referrals yet. When a student comes through another student's link, they will appear here.</p></div></div>
@@ -121,98 +106,15 @@ var ADMIN_EMAIL = "dot2025.top@gmail.com";
 var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"}};
 var currentCurrency="USD";
 function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
-async function fetchLiveNGNRate(){
-  try{
-    let res = await fetch('https://open.er-api.com/v6/latest/USD');
-    let data = await res.json();
-    if(data && data.rates && data.rates.NGN){ NGN_RATE = Math.round(data.rates.NGN); RATES.NGN.rate = NGN_RATE; LIVE_RATE_LOADED = true; }
-  }catch(e){
-    try{ let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD'); let d2=await r2.json(); if(d2 && d2.rates && d2.rates.NGN){ NGN_RATE=Math.round(d2.rates.NGN); RATES.NGN.rate=NGN_RATE; LIVE_RATE_LOADED=true; } }catch(e2){}
-  }
-  updateLiveRateUI();
-}
-function updateLiveRateUI(){
-  document.getElementById('liveRateNote').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " (Live Rate)" : " (Standard Rate)");
-  document.getElementById('liveRateBox').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " - Live today" : " - Updating...");
-  document.getElementById('todayPayNGN').textContent = "$8 = ₦" + Math.round(8*NGN_RATE).toLocaleString();
-  document.getElementById('perPersonNGN').textContent = "$7.20 = ₦" + Math.round(7.20*NGN_RATE).toLocaleString();
-  calcManualNGN();
-}
-function calcManualNGN(){
-  let type=document.getElementById('manualType').value;
-  let persons=parseInt(document.getElementById('manualPersons').value||'0');
-  let amtInput=document.getElementById('manualAmountUSD');
-  if(type==='entry'){ amtInput.value=8; }
-  else { if(persons>0) amtInput.value=(persons*7.20).toFixed(2); }
-  let amt=parseFloat(amtInput.value||'0');
-  document.getElementById('manualNGNPreview').textContent = "You will approve: ₦" + Math.round(amt*NGN_RATE).toLocaleString() + " = $" + amt.toFixed(2) + "  (Rate: 1 USD = ₦" + NGN_RATE.toLocaleString() + ")";
-}
+async function fetchLiveNGNRate(){ try{ let res = await fetch('https://open.er-api.com/v6/latest/USD'); let data = await res.json(); if(data && data.rates && data.rates.NGN){ NGN_RATE = Math.round(data.rates.NGN); RATES.NGN.rate = NGN_RATE; LIVE_RATE_LOADED = true; } }catch(e){ try{ let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD'); let d2=await r2.json(); if(d2 && d2.rates && d2.rates.NGN){ NGN_RATE=Math.round(d2.rates.NGN); RATES.NGN.rate=NGN_RATE; LIVE_RATE_LOADED=true; } }catch(e2){} } updateLiveRateUI(); }
+function updateLiveRateUI(){ document.getElementById('liveRateNote').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " (Live Rate)" : " (Standard Rate)"); document.getElementById('liveRateBox').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " - Live today" : " - Updating..."); document.getElementById('todayPayNGN').textContent = "$8 = ₦" + Math.round(8*NGN_RATE).toLocaleString(); document.getElementById('perPersonNGN').textContent = "$7.20 = ₦" + Math.round(7.20*NGN_RATE).toLocaleString(); calcManualNGN(); }
+function calcManualNGN(){ let type=document.getElementById('manualType').value; let persons=parseInt(document.getElementById('manualPersons').value||'0'); let amtInput=document.getElementById('manualAmountUSD'); if(type==='entry'){ amtInput.value=8; } else { if(persons>0) amtInput.value=(persons*7.20).toFixed(2); } let amt=parseFloat(amtInput.value||'0'); document.getElementById('manualNGNPreview').textContent = "You will approve: ₦" + Math.round(amt*NGN_RATE).toLocaleString() + " = $" + amt.toFixed(2) + "  (Rate: 1 USD = ₦" + NGN_RATE.toLocaleString() + ")"; }
 function getManualHistory(){ try{ return JSON.parse(localStorage.getItem('pme_manual_history')||'[]'); }catch(e){ return []; } }
 function saveManualHistory(h){ try{ localStorage.setItem('pme_manual_history', JSON.stringify(h)); }catch(e){} }
-function renderManualHistory(){
-  let h=getManualHistory();
-  if(!h.length){ document.getElementById('manualHistory').innerHTML="<p style='font-size:13px;color:#666'>No manual approvals yet.</p>"; return; }
-  let html="";
-  h.slice().reverse().forEach(item=>{ html+="<div class='pending-item'><b>"+item.name+"</b> - "+item.phone+"<br><span style='font-size:13px'>"+item.type+" - $"+item.amount+" = ₦"+Math.round(item.amount*item.rate).toLocaleString()+" | Rate: ₦"+item.rate+" | "+item.date+"</span><br><span style='font-size:12px;color:#00a651'>✅ APPROVED - Added to Group 1 / Updated</span></div>"; });
-  document.getElementById('manualHistory').innerHTML=html;
-}
-async function approveManualPayment(){
-  let name=document.getElementById('manualName').value.trim();
-  let email=document.getElementById('manualEmail').value.trim();
-  let phone=document.getElementById('manualPhone').value.trim();
-  let type=document.getElementById('manualType').value;
-  let persons=parseInt(document.getElementById('manualPersons').value||'0');
-  let amtUSD=parseFloat(document.getElementById('manualAmountUSD').value||'0');
-  if(!name||!phone){ alert("Type Customer Name and Phone first - From WhatsApp receipt."); return; }
-  if(!amtUSD||amtUSD<=0){ alert("Type Amount in USD - e.g. 8"); return; }
-  let amtNGN=Math.round(amtUSD*NGN_RATE);
-  if(!confirm("CONFIRM - Did you check First Bank app?\n\nName: "+name+"\nPhone: "+phone+"\nAmount: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nType: "+type+"\n\nClick OK if money is REALLY in First Bank 2036341221. Click Cancel if not sure.")) return;
-  // Save history
-  let h=getManualHistory(); h.push({name:name,email:email,phone:phone,type:type,persons:persons,amount:amtUSD,rate:NGN_RATE,date:new Date().toLocaleString()}); saveManualHistory(h);
-  try{
-    if(type==='entry'){
-      let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle();
-      if(exists){ alert("This phone is already in Group 1. History saved."); renderManualHistory(); loadMembers(); return; }
-      let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
-      if(error){ alert("Could not add to Supabase: "+error.message+" - History saved locally. Check Supabase tables."); renderManualHistory(); return; }
-      try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){}
-      try{
-        let users=JSON.parse(localStorage.getItem('pme_users')||'[]');
-        let u=users.find(x=>x.phone===phone || x.email===email);
-        if(u){ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[u.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); }
-      }catch(e){}
-      alert("✅ APPROVED! "+name+" is now in GROUP 1.\nPaid: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nTell them on WhatsApp: You are confirmed, go and REGISTER / LOG IN.");
-    } else {
-      let {data:cur} = await supabaseClient.from('pme_members').select('*').eq('phone', phone).single();
-      if(!cur){ alert("This person is not in Group 1 yet. Approve First Payment $8 first."); return; }
-      let newMoney = parseFloat(cur.money_paid||0) + amtUSD;
-      let totalValue = (cur.invited_count||0)*7.2 + (newMoney - 8);
-      let remainingMoney = Math.max(0, 72 - totalValue);
-      let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2));
-      let newGroup = (remainingMoney <= 0) ? 'Group 2' : 'Group 1';
-      await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons, group_name:newGroup}).eq('id', cur.id);
-      try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amtUSD, payment_type:'topup', status:'approved'}]); }catch(e){}
-      if(newGroup==='Group 2') alert("🚀 CONGRATULATIONS! "+name+" completed $72! Now in GROUP 2!");
-      else alert("✅ Second Payment Approved. Remaining to Group 2: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)");
-    }
-  }catch(e){ alert("Error: "+e.message+" - History saved. Try Refresh Members."); }
-  renderManualHistory(); loadMembers(); renderStudents(); renderNumbers();
-  document.getElementById('manualName').value=""; document.getElementById('manualEmail').value=""; document.getElementById('manualPhone').value=""; document.getElementById('manualPersons').value="0"; document.getElementById('manualAmountUSD').value="8"; calcManualNGN();
-}
-function rejectManualPayment(){
-  let name=document.getElementById('manualName').value.trim()||"Customer";
-  if(!confirm("REJECT "+name+"? No money will be added. Tell them receipt is not correct.")) return;
-  alert("❌ Rejected. Tell "+name+" on WhatsApp: Receipt not confirmed. Please send correct receipt or pay again to First Bank 2036341221.");
-}
-function changeCurrency(){
-  currentCurrency=document.getElementById('currencySelect').value;
-  var info=RATES[currentCurrency] || RATES.USD;
-  document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+"). 1 USD = "+info.symbol+" "+info.rate.toLocaleString()+" approx.";
-  document.querySelectorAll('.price-tag').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent="$"+usd+" ("+formatMoney(usd*info.rate, info.symbol)+")"; } });
-  document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+"  ("+"$"+usd+")"; } });
-  var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Example: $8 = "+formatMoney(8*info.rate, info.symbol)+" | $80 = "+formatMoney(80*info.rate, info.symbol)+" | $300 = "+formatMoney(300*info.rate, info.symbol)+" in "+info.name; } }
-  try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){}
-}
+function renderManualHistory(){ let h=getManualHistory(); if(!h.length){ document.getElementById('manualHistory').innerHTML="<p style='font-size:13px;color:#666'>No manual approvals yet.</p>"; return; } let html=""; h.slice().reverse().forEach(item=>{ html+="<div class='pending-item'><b>"+item.name+"</b> - "+item.phone+"<br><span style='font-size:13px'>"+item.type+" - $"+item.amount+" = ₦"+Math.round(item.amount*item.rate).toLocaleString()+" | Rate: ₦"+item.rate+" | "+item.date+"</span><br><span style='font-size:12px;color:#00a651'>✅ APPROVED - Added to Group 1 / Updated</span></div>"; }); document.getElementById('manualHistory').innerHTML=html; }
+async function approveManualPayment(){ let name=document.getElementById('manualName').value.trim(); let email=document.getElementById('manualEmail').value.trim(); let phone=document.getElementById('manualPhone').value.trim(); let type=document.getElementById('manualType').value; let persons=parseInt(document.getElementById('manualPersons').value||'0'); let amtUSD=parseFloat(document.getElementById('manualAmountUSD').value||'0'); if(!name||!phone){ alert("Type Customer Name and Phone first - From WhatsApp receipt."); return; } if(!amtUSD||amtUSD<=0){ alert("Type Amount in USD - e.g. 8"); return; } let amtNGN=Math.round(amtUSD*NGN_RATE); if(!confirm("CONFIRM - Did you check First Bank app?\n\nName: "+name+"\nPhone: "+phone+"\nAmount: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nType: "+type+"\n\nClick OK if money is REALLY in First Bank 2036341221. Click Cancel if not sure.")) return; let h=getManualHistory(); h.push({name:name,email:email,phone:phone,type:type,persons:persons,amount:amtUSD,rate:NGN_RATE,date:new Date().toLocaleString()}); saveManualHistory(h); try{ if(type==='entry'){ let {data:exists} = await supabaseClient.from('pme_members').select('id').eq('phone', phone).maybeSingle(); if(exists){ alert("This phone is already in Group 1. History saved."); renderManualHistory(); loadMembers(); return; } let {error} = await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]); if(error){ alert("Could not add to Supabase: "+error.message+" - History saved locally. Check Supabase tables."); renderManualHistory(); return; } try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]); }catch(e){} try{ let users=JSON.parse(localStorage.getItem('pme_users')||'[]'); let u=users.find(x=>x.phone===phone || x.email===email); if(u){ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[u.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); } }catch(e){} alert("✅ APPROVED! "+name+" is now in GROUP 1.\nPaid: ₦"+amtNGN.toLocaleString()+" = $"+amtUSD.toFixed(2)+"\nTell them on WhatsApp: You are confirmed, go and REGISTER / LOG IN."); } else { let {data:cur} = await supabaseClient.from('pme_members').select('*').eq('phone', phone).single(); if(!cur){ alert("This person is not in Group 1 yet. Approve First Payment $8 first."); return; } let newMoney = parseFloat(cur.money_paid||0) + amtUSD; let totalValue = (cur.invited_count||0)*7.2 + (newMoney - 8); let remainingMoney = Math.max(0, 72 - totalValue); let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2)); let newGroup = (remainingMoney <= 0) ? 'Group 2' : 'Group 1'; await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons, group_name:newGroup}).eq('id', cur.id); try{ await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amtUSD, payment_type:'topup', status:'approved'}]); }catch(e){} if(newGroup==='Group 2') alert("🚀 CONGRATULATIONS! "+name+" completed $72! Now in GROUP 2!"); else alert("✅ Second Payment Approved. Remaining to Group 2: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)"); } }catch(e){ alert("Error: "+e.message+" - History saved. Try Refresh Members."); } renderManualHistory(); loadMembers(); renderStudents(); renderNumbers(); document.getElementById('manualName').value=""; document.getElementById('manualEmail').value=""; document.getElementById('manualPhone').value=""; document.getElementById('manualPersons').value="0"; document.getElementById('manualAmountUSD').value="8"; calcManualNGN(); }
+function rejectManualPayment(){ let name=document.getElementById('manualName').value.trim()||"Customer"; if(!confirm("REJECT "+name+"? No money will be added. Tell them receipt is not correct.")) return; alert("❌ Rejected. Tell "+name+" on WhatsApp: Receipt not confirmed. Please send correct receipt or pay again to First Bank 2036341221."); }
+function changeCurrency(){ currentCurrency=document.getElementById('currencySelect').value; var info=RATES[currentCurrency] || RATES.USD; document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+"). 1 USD = "+info.symbol+" "+info.rate.toLocaleString()+" approx."; document.querySelectorAll('.price-tag').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent="$"+usd+" ("+formatMoney(usd*info.rate, info.symbol)+")"; } }); document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+"  ("+"$"+usd+")"; } }); var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Example: $8 = "+formatMoney(8*info.rate, info.symbol)+" | $80 = "+formatMoney(80*info.rate, info.symbol)+" | $300 = "+formatMoney(300*info.rate, info.symbol)+" in "+info.name; } } try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){} }
 function toggleMenu(){ document.getElementById('dropdown').classList.toggle('show'); }
 function goPage(page){ window.location.href=page; }
 function doLogout(){ try{ localStorage.removeItem('pme_current'); }catch(e){} window.location.href='payment.html'; }
@@ -220,141 +122,25 @@ function copyAnnounce(){ let t=document.getElementById('announceInput').value.tr
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('pme_users')||'[]'); }catch(e){ return []; } }
 function getApproved(){ try{ return JSON.parse(localStorage.getItem('pme_approved')||'{}'); }catch(e){ return {}; } }
 function saveApproved(o){ try{ localStorage.setItem('pme_approved', JSON.stringify(o)); }catch(e){} }
-function renderStudents(){
-  let q=(document.getElementById('searchInput').value||'').toLowerCase();
-  let users=getUsers().filter(u=>u.role!=='admin');
-  if(q){ users=users.filter(u=> (u.username||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || (u.phone||'').includes(q) || (u.name||'').toLowerCase().includes(q)); }
-  let approved=getApproved();
-  if(users.length===0){ document.getElementById('studentsList').innerHTML="<p style='font-size:13px;color:#666'>No students yet. Students will appear here after they register on Payment Page.</p>"; return; }
-  let html="";
-  users.forEach((u,i)=>{
-    let status = approved[u.username] ? "✅ APPROVED MANUALLY BY YOU - Paid $8" : "⏳ PENDING - Waiting For Your Manual Approval After Bank Transfer";
-    html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'><button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>";
-  });
-  document.getElementById('studentsList').innerHTML=html;
-}
+function renderStudents(){ let q=(document.getElementById('searchInput').value||'').toLowerCase(); let users=getUsers().filter(u=>u.role!=='admin'); if(q){ users=users.filter(u=> (u.username||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || (u.phone||'').includes(q) || (u.name||'').toLowerCase().includes(q)); } let approved=getApproved(); if(users.length===0){ document.getElementById('studentsList').innerHTML="<p style='font-size:13px;color:#666'>No students yet. Students will appear here after they register on Payment Page.</p>"; return; } let html=""; users.forEach((u,i)=>{ let status = approved[u.username] ? "✅ APPROVED MANUALLY BY YOU - Paid $8" : "⏳ PENDING - Waiting For Your Manual Approval After Bank Transfer"; html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'><button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>"; }); document.getElementById('studentsList').innerHTML=html; }
 function viewStudent(username){ let users=getUsers(); let u=users.find(x=>x.username===username); if(!u) return; let count=users.filter(x=>x.referrer && u.phone && x.referrer===u.phone.replace(/\D/g,'').replace(/^0+/,'')).length; alert("Name: "+u.name+"\nUsername: "+u.username+"\nEmail: "+u.email+"\nPhone: "+u.phone+"\nRoad: "+u.road+"\nReferrer: "+(u.referrer||"Direct")+"\nPeople Under Him: "+count); }
-function renderNumbers(){
-  let users=getUsers().filter(u=>u.role!=='admin');
-  let approved=getApproved();
-  let paidCount=users.filter(u=>approved[u.username]).length;
-  let road1=users.filter(u=>(u.road||'').indexOf('Road 1')!==-1).length;
-  let road2=users.filter(u=>(u.road||'').indexOf('Road 2')!==-1).length;
-  let totalMoney=paidCount*8;
-  let payout=0;
-  users.forEach(u=>{ let myPhone=(u.phone||'').replace(/\D/g,'').replace(/^0+/,''); let cnt=users.filter(x=>x.referrer===myPhone).length; if(cnt>10) payout+=(cnt-10)*2; if(cnt>=300) payout+=300; });
-  document.getElementById('totalStudents').innerText=users.length;
-  document.getElementById('totalPaid').innerText=paidCount;
-  document.getElementById('totalRoad1').innerText=road1;
-  document.getElementById('totalRoad2').innerText=road2;
-  document.getElementById('totalMoney').innerText="$"+totalMoney;
-  document.getElementById('totalToPay').innerText="$"+payout;
-  document.getElementById('moneyConv').setAttribute('data-usd', totalMoney);
-  document.getElementById('payoutConv').setAttribute('data-usd', payout);
-  let treeHtml="";
-  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>0) treeHtml+="<p style='padding:8px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> invited <b>"+cnt+" people</b> | Phone: "+u.phone+" | "+(cnt>=10?"✅ Qualified":"⏳ Need "+(10-cnt)+" more to qualify")+" | "+(cnt>=300?"🏆 Reached 300 - Give $300 Sponsorship":"")+"</p>"; });
-  if(treeHtml) document.getElementById('referralTree').innerHTML=treeHtml;
-  let sponsorHtml="";
-  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>=300) sponsorHtml+="<p style='padding:10px;border:1px solid #ffcc00;border-radius:10px;margin:6px 0'><b>"+u.name+" (@"+u.username+")</b> - "+cnt+" people - <b>Give $300 Sponsorship</b> - Phone: "+u.phone+"</p>"; });
-  if(sponsorHtml) document.getElementById('sponsorList').innerHTML=sponsorHtml;
-  let wHtml="";
-  users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; let earn=Math.max(0, cnt-10)*2; if(earn>=10) wHtml+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> - Earnings: $"+earn+" - Can Withdraw - Phone: "+u.phone+"</p>"; });
-  if(wHtml) document.getElementById('withdrawList').innerHTML=wHtml;
-  changeCurrency();
-}
-async function loadSupabasePending(){
-  try{
-    document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Loading pending...";
-    let {data:profiles} = await supabaseClient.from('pme_profiles').select('*').eq('status','pending').order('created_at',{ascending:false});
-    let pDiv=document.getElementById('pendingProfiles');
-    if(!profiles || profiles.length===0){ pDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending profiles. All approved or none sent yet.</p>"; }
-    else{ pDiv.innerHTML=""; profiles.forEach(p=>{ let d=document.createElement('div'); d.className='pending-item'; let link=p.link||"No link"; d.innerHTML="<b>"+p.name+"</b><br><span style='font-size:12px;color:#666'>Link: <a href='"+(link.startsWith('http')?link:'https://'+link)+"' target='_blank'>"+link+"</a></span><br><span style='font-size:13px'>"+(p.comment||"")+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveProfile("+p.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectProfile("+p.id+")\">❌ REJECT</button></div>"; pDiv.appendChild(d); }); }
-    let {data:comments} = await supabaseClient.from('pme_comments').select('*').eq('status','pending').order('created_at',{ascending:false});
-    let cDiv=document.getElementById('pendingComments');
-    if(!comments || comments.length===0){ cDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending comments.</p>"; }
-    else{ cDiv.innerHTML=""; comments.forEach(c=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+c.name+"</b><br><span style='font-size:13px'>"+c.comment+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveComment("+c.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectComment("+c.id+")\">❌ REJECT</button></div>"; cDiv.appendChild(d); }); }
-    let {data:qs} = await supabaseClient.from('pme_questions').select('*').eq('status','pending').order('created_at',{ascending:false});
-    let qDiv=document.getElementById('pendingQuestions');
-    if(!qs || qs.length===0){ qDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending questions.</p>"; }
-    else{ qDiv.innerHTML=""; qs.forEach(q=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+q.name+"</b> | Phone: "+(q.phone||"")+"<br><span style='font-size:13px'>Q: "+q.question+"</span><br><label>Your Answer:</label><textarea id='ans_"+q.id+"' rows='2' placeholder='Type your answer here...'></textarea><div style='margin-top:6px'><button class='btn-small btn-green' onclick=\"answerQuestion("+q.id+")\">💾 SAVE ANSWER & APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectQuestion("+q.id+")\">❌ REJECT</button></div>"; qDiv.appendChild(d); }); }
-  }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Could not connect to Supabase. Check tables created: pme_profiles, pme_comments, pme_questions. Error: "+e.message; }
-}
+function renderNumbers(){ let users=getUsers().filter(u=>u.role!=='admin'); let approved=getApproved(); let paidCount=users.filter(u=>approved[u.username]).length; let road1=users.filter(u=>(u.road||'').indexOf('Road 1')!==-1).length; let road2=users.filter(u=>(u.road||'').indexOf('Road 2')!==-1).length; let totalMoney=paidCount*8; let payout=0; users.forEach(u=>{ let myPhone=(u.phone||'').replace(/\D/g,'').replace(/^0+/,''); let cnt=users.filter(x=>x.referrer===myPhone).length; if(cnt>10) payout+=(cnt-10)*2; if(cnt>=300) payout+=300; }); document.getElementById('totalStudents').innerText=users.length; document.getElementById('totalPaid').innerText=paidCount; document.getElementById('totalRoad1').innerText=road1; document.getElementById('totalRoad2').innerText=road2; document.getElementById('totalMoney').innerText="$"+totalMoney; document.getElementById('totalToPay').innerText="$"+payout; document.getElementById('moneyConv').setAttribute('data-usd', totalMoney); document.getElementById('payoutConv').setAttribute('data-usd', payout); let treeHtml=""; users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>0) treeHtml+="<p style='padding:8px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> invited <b>"+cnt+" people</b> | Phone: "+u.phone+" | "+(cnt>=10?"✅ Qualified":"⏳ Need "+(10-cnt)+" more to qualify")+" | "+(cnt>=300?"🏆 Reached 300 - Give $300 Sponsorship":"")+"</p>"; }); if(treeHtml) document.getElementById('referralTree').innerHTML=treeHtml; let sponsorHtml=""; users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; if(cnt>=300) sponsorHtml+="<p style='padding:10px;border:1px solid #ffcc00;border-radius:10px;margin:6px 0'><b>"+u.name+" (@"+u.username+")</b> - "+cnt+" people - <b>Give $300 Sponsorship</b> - Phone: "+u.phone+"</p>"; }); if(sponsorHtml) document.getElementById('sponsorList').innerHTML=sponsorHtml; let wHtml=""; users.forEach(u=>{ let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length; let earn=Math.max(0, cnt-10)*2; if(earn>=10) wHtml+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> - Earnings: $"+earn+" - Can Withdraw - Phone: "+u.phone+"</p>"; }); if(wHtml) document.getElementById('withdrawList').innerHTML=wHtml; changeCurrency(); }
+async function loadSupabasePending(){ try{ document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Loading pending..."; let {data:profiles} = await supabaseClient.from('pme_profiles').select('*').eq('status','pending').order('created_at',{ascending:false}); let pDiv=document.getElementById('pendingProfiles'); if(!profiles || profiles.length===0){ pDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending profiles. All approved or none sent yet.</p>"; } else{ pDiv.innerHTML=""; profiles.forEach(p=>{ let d=document.createElement('div'); d.className='pending-item'; let link=p.link||"No link"; d.innerHTML="<b>"+p.name+"</b><br><span style='font-size:12px;color:#666'>Link: <a href='"+(link.startsWith('http')?link:'https://'+link)+"' target='_blank'>"+link+"</a></span><br><span style='font-size:13px'>"+(p.comment||"")+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveProfile("+p.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectProfile("+p.id+")\">❌ REJECT</button></div>"; pDiv.appendChild(d); }); } let {data:comments} = await supabaseClient.from('pme_comments').select('*').eq('status','pending').order('created_at',{ascending:false}); let cDiv=document.getElementById('pendingComments'); if(!comments || comments.length===0){ cDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending comments.</p>"; } else{ cDiv.innerHTML=""; comments.forEach(c=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+c.name+"</b><br><span style='font-size:13px'>"+c.comment+"</span><br><div style='margin-top:8px'><button class='btn-small btn-green' onclick=\"approveComment("+c.id+")\">✅ APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectComment("+c.id+")\">❌ REJECT</button></div>"; cDiv.appendChild(d); }); } let {data:qs} = await supabaseClient.from('pme_questions').select('*').eq('status','pending').order('created_at',{ascending:false}); let qDiv=document.getElementById('pendingQuestions'); if(!qs || qs.length===0){ qDiv.innerHTML="<p style='font-size:13px;color:#666'>No pending questions.</p>"; } else{ qDiv.innerHTML=""; qs.forEach(q=>{ let d=document.createElement('div'); d.className='pending-item'; d.innerHTML="<b>"+q.name+"</b> | Phone: "+(q.phone||"")+"<br><span style='font-size:13px'>Q: "+q.question+"</span><br><label>Your Answer:</label><textarea id='ans_"+q.id+"' rows='2' placeholder='Type your answer here...'></textarea><div style='margin-top:6px'><button class='btn-small btn-green' onclick=\"answerQuestion("+q.id+")\">💾 SAVE ANSWER & APPROVE</button> <button class='btn-small btn-red' onclick=\"rejectQuestion("+q.id+")\">❌ REJECT</button></div>"; qDiv.appendChild(d); }); } }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Could not connect to Supabase. Check tables created: pme_profiles, pme_comments, pme_questions. Error: "+e.message; } }
 async function approveProfile(id){ await supabaseClient.from('pme_profiles').update({status:'approved'}).eq('id',id); alert("✅ Profile Approved! Everybody will see it now."); loadSupabasePending(); }
 async function rejectProfile(id){ if(!confirm("Reject this profile? It will not show.")) return; await supabaseClient.from('pme_profiles').update({status:'rejected'}).eq('id',id); alert("❌ Profile Rejected."); loadSupabasePending(); }
 async function approveComment(id){ await supabaseClient.from('pme_comments').update({status:'approved'}).eq('id',id); alert("✅ Comment Approved!"); loadSupabasePending(); }
 async function rejectComment(id){ if(!confirm("Reject this comment?")) return; await supabaseClient.from('pme_comments').update({status:'rejected'}).eq('id',id); alert("❌ Comment Rejected."); loadSupabasePending(); }
 async function answerQuestion(id){ var ans=document.getElementById('ans_'+id).value.trim(); if(!ans){ alert("Type your answer first."); return; } await supabaseClient.from('pme_questions').update({answer:ans, status:'approved'}).eq('id',id); alert("✅ Answer Saved & Approved! Everybody will see question + answer."); loadSupabasePending(); }
 async function rejectQuestion(id){ if(!confirm("Reject this question?")) return; await supabaseClient.from('pme_questions').update({status:'rejected'}).eq('id',id); alert("❌ Question Rejected."); loadSupabasePending(); }
-async function loadMembers(){
-  try{
-    let {data:members, error} = await supabaseClient.from('pme_members').select('*').order('created_at',{ascending:false});
-    if(error) throw error;
-    let div=document.getElementById('membersList');
-    let g1=(members||[]).filter(m=>m.group_name==='Group 1').length;
-    let g2=(members||[]).filter(m=>m.group_name==='Group 2').length;
-    document.getElementById('group1Count').innerText=g1;
-    document.getElementById('group2Count').innerText=g2;
-    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. YOU will add member manually after $8 bank transfer above.</p>"; return; }
-    div.innerHTML="";
-    members.forEach(m=>{
-      let d=document.createElement('div'); d.className='pending-item';
-      let badge = m.group_name==='Group 2' ? "<span class='tag'>✅ GROUP 2</span>" : "<span class='tag blue'>GROUP 1</span>";
-      let canMove = (m.invited_count>=10) || (parseFloat(m.money_paid)>=80) || ((m.invited_count*7.2 + parseFloat(m.money_paid) - 8) >= 72);
-      d.innerHTML="<b>"+m.name+"</b> "+badge+"<br><span style='font-size:12px;color:#666'>Phone: "+(m.phone||"")+" | Joined: "+new Date(m.joined_date||m.created_at).toLocaleDateString()+"</span><br><span style='font-size:13px'>Invited: <b>"+m.invited_count+" / 10</b> | Money Paid: <b>$"+parseFloat(m.money_paid||0).toFixed(2)+"</b><br>Remaining Persons: <b>"+m.remaining_persons+"</b> | Remaining Money to Complete: <b>$"+parseFloat(m.remaining_money||0).toFixed(2)+"</b></span><br><div style='margin-top:8px'><button class='btn-small btn-blue' onclick=\"addInvite("+m.id+","+m.invited_count+","+m.money_paid+")\">➕ +1 INVITE</button> <button class='btn-small btn-gold' onclick=\"addPayment("+m.id+",'"+m.name+"',"+m.phone+")\">💰 ADD PAYMENT</button> "+(canMove?"<button class='btn-small btn-green' onclick=\"moveToGroup2("+m.id+")\">🚀 MOVE TO GROUP 2</button>":"<span style='font-size:12px;color:#666'>⏳ Not yet qualified - Stays in Group 1</span>")+"</div>";
-      div.appendChild(d);
-    });
-  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"</p>"; }
-}
-async function addInvite(id, currentInvited, currentMoney){
-  let newInvited = currentInvited + 1;
-  let remainingPersons = Math.max(0, 10 - newInvited);
-  let remainingMoney = Math.max(0, 72 - (newInvited*7.2) - (parseFloat(currentMoney)-8));
-  await supabaseClient.from('pme_members').update({invited_count:newInvited, remaining_persons:remainingPersons, remaining_money:remainingMoney}).eq('id',id);
-  alert("✅ +1 Invite added. Now "+newInvited+" / 10. Remaining: "+remainingPersons+" persons or $"+remainingMoney.toFixed(2));
-  loadMembers();
-}
-async function addPayment(id, name, phone){
-  let amtStr=prompt("How much did "+name+" pay now? Example: 7.20 for 1 person, 57.60 for 8 persons, 72 for full.");
-  if(!amtStr) return;
-  let amt=parseFloat(amtStr); if(isNaN(amt)||amt<=0){ alert("Type correct amount."); return; }
-  let {data:cur}=await supabaseClient.from('pme_members').select('*').eq('id',id).single();
-  if(!cur) return;
-  let newMoney = parseFloat(cur.money_paid||0) + amt;
-  let invitedValue = (cur.invited_count||0)*7.2;
-  let extraMoney = newMoney - 8;
-  let totalValue = invitedValue + extraMoney;
-  let remainingMoney = Math.max(0, 72 - totalValue);
-  let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2));
-  await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons}).eq('id',id);
-  await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amt, payment_type:'topup', status:'approved'}]);
-  alert("✅ Payment $"+amt.toFixed(2)+" added. Total paid: $"+newMoney.toFixed(2)+". Remaining to complete: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons).");
-  loadMembers();
-}
-async function moveToGroup2(id){
-  if(!confirm("Move this member to Group 2? Make sure he has 10 persons OR completed money.")) return;
-  await supabaseClient.from('pme_members').update({group_name:'Group 2', moved_to_group2_date:new Date().toISOString(), remaining_persons:0, remaining_money:0}).eq('id',id);
-  alert("🚀 Moved to Group 2! Congratulations!");
-  loadMembers();
-}
-const lessons={
-html:{title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website. h1 is big heading, p is paragraph, button is button.",code:`<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick="alert('Hello!')">Click Me</button>`},
-css:{title:"Lesson 2: CSS - Make It Beautiful",explain:"CSS is colour and beauty. It changes colour, size, background.",code:`<h1 style="color:red; text-align:center;">I Am Red!</h1>\n<p style="background:yellow; padding:10px;">Yellow box</p>\n<button style="background:green;color:white;padding:10px;">Green Button</button>`},
-js:{title:"Lesson 3: JavaScript - Make It Work",explain:"JavaScript makes website talk and move. Click button, it does something.",code:`<h1 id="t">Hello</h1>\n<button onclick="document.getElementById('t').innerText='You Clicked Me! It Works!'">Click Me</button>`}
-};
+async function loadMembers(){ try{ let {data:members, error} = await supabaseClient.from('pme_members').select('*').order('created_at',{ascending:false}); if(error) throw error; let div=document.getElementById('membersList'); let g1=(members||[]).filter(m=>m.group_name==='Group 1').length; let g2=(members||[]).filter(m=>m.group_name==='Group 2').length; document.getElementById('group1Count').innerText=g1; document.getElementById('group2Count').innerText=g2; if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. YOU will add member manually after $8 bank transfer above.</p>"; return; } div.innerHTML=""; members.forEach(m=>{ let d=document.createElement('div'); d.className='pending-item'; let badge = m.group_name==='Group 2' ? "<span class='tag'>✅ GROUP 2</span>" : "<span class='tag blue'>GROUP 1</span>"; let canMove = (m.invited_count>=10) || (parseFloat(m.money_paid)>=80) || ((m.invited_count*7.2 + parseFloat(m.money_paid) - 8) >= 72); d.innerHTML="<b>"+m.name+"</b> "+badge+"<br><span style='font-size:12px;color:#666'>Phone: "+(m.phone||"")+" | Joined: "+new Date(m.joined_date||m.created_at).toLocaleDateString()+"</span><br><span style='font-size:13px'>Invited: <b>"+m.invited_count+" / 10</b> | Money Paid: <b>$"+parseFloat(m.money_paid||0).toFixed(2)+"</b><br>Remaining Persons: <b>"+m.remaining_persons+"</b> | Remaining Money to Complete: <b>$"+parseFloat(m.remaining_money||0).toFixed(2)+"</b></span><br><div style='margin-top:8px'><button class='btn-small btn-blue' onclick=\"addInvite("+m.id+","+m.invited_count+","+m.money_paid+")\">➕ +1 INVITE</button> <button class='btn-small btn-gold' onclick=\"addPayment("+m.id+",'"+m.name+"',"+m.phone+")\">💰 ADD PAYMENT</button> "+(canMove?"<button class='btn-small btn-green' onclick=\"moveToGroup2("+m.id+")\">🚀 MOVE TO GROUP 2</button>":"<span style='font-size:12px;color:#666'>⏳ Not yet qualified - Stays in Group 1</span>")+"</div>"; div.appendChild(d); }); }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"</p>"; } }
+async function addInvite(id, currentInvited, currentMoney){ let newInvited = currentInvited + 1; let remainingPersons = Math.max(0, 10 - newInvited); let remainingMoney = Math.max(0, 72 - (newInvited*7.2) - (parseFloat(currentMoney)-8)); await supabaseClient.from('pme_members').update({invited_count:newInvited, remaining_persons:remainingPersons, remaining_money:remainingMoney}).eq('id',id); alert("✅ +1 Invite added. Now "+newInvited+" / 10. Remaining: "+remainingPersons+" persons or $"+remainingMoney.toFixed(2)); loadMembers(); }
+async function addPayment(id, name, phone){ let amtStr=prompt("How much did "+name+" pay now? Example: 7.20 for 1 person, 57.60 for 8 persons, 72 for full."); if(!amtStr) return; let amt=parseFloat(amtStr); if(isNaN(amt)||amt<=0){ alert("Type correct amount."); return; } let {data:cur}=await supabaseClient.from('pme_members').select('*').eq('id',id).single(); if(!cur) return; let newMoney = parseFloat(cur.money_paid||0) + amt; let invitedValue = (cur.invited_count||0)*7.2; let extraMoney = newMoney - 8; let totalValue = invitedValue + extraMoney; let remainingMoney = Math.max(0, 72 - totalValue); let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2)); await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons}).eq('id',id); await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amt, payment_type:'topup', status:'approved'}]); alert("✅ Payment $"+amt.toFixed(2)+" added. Total paid: $"+newMoney.toFixed(2)+". Remaining to complete: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons)."); loadMembers(); }
+async function moveToGroup2(id){ if(!confirm("Move this member to Group 2? Make sure he has 10 persons OR completed money.")) return; await supabaseClient.from('pme_members').update({group_name:'Group 2', moved_to_group2_date:new Date().toISOString(), remaining_persons:0, remaining_money:0}).eq('id',id); alert("🚀 Moved to Group 2! Congratulations!"); loadMembers(); }
+const lessons={ html:{title:"Lesson 1: HTML - Your First Page",explain:"HTML is the bones of a website. h1 is big heading, p is paragraph, button is button.",code:`<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick="alert('Hello!')">Click Me</button>`}, css:{title:"Lesson 2: CSS - Make It Beautiful",explain:"CSS is colour and beauty. It changes colour, size, background.",code:`<h1 style="color:red; text-align:center;">I Am Red!</h1>\n<p style="background:yellow; padding:10px;">Yellow box</p>\n<button style="background:green;color:white;padding:10px;">Green Button</button>`}, js:{title:"Lesson 3: JavaScript - Make It Work",explain:"JavaScript makes website talk and move. Click button, it does something.",code:`<h1 id="t">Hello</h1>\n<button onclick="document.getElementById('t').innerText='You Clicked Me! It Works!'">Click Me</button>`} };
 function showLesson(type){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); document.getElementById('btn'+type.toUpperCase()).classList.add('active'); const L=lessons[type]; document.getElementById('lessonBox').innerHTML=`<h3>${L.title}</h3><p>${L.explain}</p><pre id="lessonCode">${L.code}</pre><button class="btn-small btn-gold" onclick="copyLesson()">📋 COPY THIS LESSON CODE</button>`; }
 function copyLesson(){ const txt=document.getElementById('lessonCode').innerText; if(navigator.clipboard) navigator.clipboard.writeText(txt); document.getElementById('editor').value=txt; alert('Copied! Pasted in Editor below. Now tap RUN CODE.'); }
 function runCode(){ const code=document.getElementById('editor').value; document.getElementById('output').srcdoc=code; }
-window.onload=function(){
-  let current=null;
-  try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
-  if(!current || current.role!=='admin' || (current.username!==ADMIN_USERNAME && current.email!==ADMIN_EMAIL)){ alert('Admin Only - Founder Only. Please log in with Founder Username / Email + Password on Payment Page.'); window.location.href='payment.html'; return; }
-  document.getElementById('adminName').innerText=current.name || 'Founder';
-  document.getElementById('adminUser').innerText=current.username || current.email || 'founder';
-  try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
-  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers(); showLesson('html'); updateLiveRateUI(); fetchLiveNGNRate(); renderManualHistory();
-  document.getElementById('manualType').addEventListener('change', calcManualNGN);
-  document.getElementById('manualPersons').addEventListener('input', calcManualNGN);
-};
+window.onload=function(){ let current=null; try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){} if(!current || current.role!=='admin' || (current.username!==ADMIN_USERNAME && current.email!==ADMIN_EMAIL)){ alert('Admin Only - Founder Only. Please log in with Founder Username / Email + Password on Payment Page.'); window.location.href='payment.html'; return; } document.getElementById('adminName').innerText=current.name || 'Founder'; document.getElementById('adminUser').innerText=current.username || current.email || 'founder'; try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){} renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers(); showLesson('html'); updateLiveRateUI(); fetchLiveNGNRate(); renderManualHistory(); document.getElementById('manualType').addEventListener('change', calcManualNGN); document.getElementById('manualPersons').addEventListener('input', calcManualNGN); };
 </script>
 </body>
 </html>
