@@ -80,10 +80,8 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
 <div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - $</option><option value="NGN">🇳🇬 NGN - ₦</option><option value="GHS">🇬🇭 GHS - GH₵</option><option value="KES">🇰🇪 KES - KSh</option><option value="GBP">🇬🇧 GBP - £</option><option value="EUR">🇪🇺 EUR - €</option><option value="XOF">🇸🇳 XOF - CFA</option></select><span id="currencyNote">Prices in USD.</span></div>
 <div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Checking...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
-  <!-- PENDING - NO TUTORIALS HERE - FIXED -->
-  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b> No referral link. No group link. No tutorials. Nothing.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now - Bank Transfer:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span><br><span style="font-size:12px">1. Transfer exact amount &nbsp; 2. Send receipt on WhatsApp &nbsp; 3. Admin checks First Bank & approves you</span></div><div class="note" style="background:#fff;text-align:left;color:#111"><b>🔒 Tutorials Locked:</b><br>Tutorials will appear here ONLY after Admin approves your $8 payment. Pay first, learn after.</div><p>Please wait. Admin will check your payment and approve you. After approval, your link + tutorials will appear here automatically.</p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
+  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b> No referral link. No group link. No tutorials. Nothing.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now - Bank Transfer:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><div class="note" style="background:#fff;text-align:left;color:#111"><b>🔒 Tutorials Locked:</b><br>Tutorials will appear here ONLY after Admin approves your $8 payment. Pay first, learn after.</div><p>Please wait. Admin will check your payment and approve you. After approval, your link + tutorials will appear here automatically. Just refresh this page.</p><button onclick="location.reload()" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🔄 CHECK AGAIN - Did Admin Approve Me?</button><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
 
-  <!-- APPROVED ONLY - TUTORIALS INSIDE HERE NOW -->
   <div id="approvedBox" class="hidden">
     <div class="card"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me - Total</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid Under Me</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300 Sponsorship</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><p id="supaProfileStatus" style="font-size:12px;color:#666;margin-top:8px"></p></div>
 
@@ -104,9 +102,7 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
 
     <div class="card"><h2>👥 6. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
 
-    <!-- TUTORIALS - INSIDE APPROVED BOX ONLY - WILL NOT SHOW IF PENDING -->
     <div class="card" style="border:3px solid #0a1a3f"><h2>📚 7. Top Tutorials - All 14 - Unlocked ✅</h2><p>You are approved! Tutorials are now unlocked. Tap to open.</p><button id="tutToggleBtn" onclick="toggleTutorials()" style="background:#0a1a3f;color:#fff;padding:16px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">📚 SHOW TUTORIALS - Tap To Open ▼</button><div id="tutSection" class="hidden"><p style="margin-top:12px"><b id="lessonProgressText">Lesson 1 of 14</b></p><div class="progress"><div id="lessonProgressBar"></div></div><div class="tut-grid" id="tutList"></div><h3 id="lessonTitle" style="margin-top:14px">Lesson 1: HTML Tutorial</h3><p id="lessonExplain"></p><pre id="lessonCode"></pre><button onclick="copyLesson()" style="background:#ffcc00;color:#000;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%">📋 COPY THIS LESSON CODE</button><div class="note" id="lessonTip"></div><h3>✍️ YOUR CODE EDITOR</h3><textarea id="editor" rows="8"></textarea><button onclick="runCode()" style="background:#00a651;color:#fff;padding:13px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">▶ RUN CODE - SEE RESULT</button><h3>Result:</h3><iframe id="output"></iframe><div class="nav-row"><button style="background:#eee;color:#0a1a3f" onclick="prevLesson()">← PREVIOUS LESSON</button><button style="background:#00a651;color:#fff" id="completeBtn" onclick="completeAndNext()">✅ I FINISHED - NEXT LESSON →</button></div><p id="completeMsg" style="font-size:13px;text-align:center;margin-top:8px;color:#0a7a3a;font-weight:800"></p><button onclick="goPage('tutorials.html')" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:10px">📚 OPEN FULL TUTORIALS PAGE →</button></div></div>
-
   </div>
 
   <div class="card"><h2>🚪 Log Out</h2><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🚪 LOG OUT</button></div>
@@ -138,15 +134,15 @@ function changeCurrency(){var c=document.getElementById('currencySelect').value;
 function toggleMenu(e){if(e)e.stopPropagation();document.getElementById('dropdown').classList.toggle('show');}
 document.addEventListener('click',function(e){var dd=document.getElementById('dropdown');var btn=document.querySelector('.menu-btn');if(dd&&dd.classList.contains('show')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('show');}});
 function goPage(p){
-  // BLOCK tutorials.html if not approved
   if(p==='tutorials.html'){
-    try{ var cur=JSON.parse(localStorage.getItem('pme_current')||'null'); var appr=JSON.parse(localStorage.getItem('pme_approved')||'{}'); if(cur && cur.role!=='admin' && !appr[cur.username]){ alert("🔒 Tutorials Locked! Pay $8 first. Admin must approve you before you can see Tutorials."); return; } }catch(e){}
+    try{ var cur=JSON.parse(localStorage.getItem('pme_current')||'null'); if(cur && cur.role!=='admin' && !window.IS_APPROVED_SUPABASE){ alert("🔒 Tutorials Locked! Pay $8 first. Admin must approve you."); return; } }catch(e){}
   }
   window.location.href=p;
 }
 function doLogout(){try{localStorage.removeItem('pme_current');}catch(e){}window.location.href='payment.html';}
 function copyMyLink(){let t=document.getElementById('myRefLink').innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Link copied!'));else alert(t);}
 var CURRENT_USER=null;
+window.IS_APPROVED_SUPABASE=false;
 async function addComment(){
   let v=document.getElementById('comment1').value.trim();
   if(!v){alert('Write your question first');return;}
@@ -179,8 +175,7 @@ async function loadMyQuestions(){
   }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live questions."; }
 }
 function toggleTutorials(){
-  // Double-check approval before opening
-  try{ var appr=JSON.parse(localStorage.getItem('pme_approved')||'{}'); if(CURRENT_USER && !appr[CURRENT_USER.username]){ alert("🔒 Tutorials Locked! Pay $8 first."); return; } }catch(e){}
+  if(!window.IS_APPROVED_SUPABASE){ alert("🔒 Tutorials Locked! Pay $8 first."); return; }
   var s=document.getElementById('tutSection'); var b=document.getElementById('tutToggleBtn'); if(s.classList.contains('hidden')){ s.classList.remove('hidden'); b.textContent="📚 HIDE TUTORIALS - Tap To Close ▲"; showLessonByIndex(currentLessonIndex); } else { s.classList.add('hidden'); b.textContent="📚 SHOW TUTORIALS - Tap To Open ▼"; }
 }
 var ALL_LESSONS=[
@@ -208,25 +203,32 @@ function prevLesson(){ if(currentLessonIndex>0) showLessonByIndex(currentLessonI
 function completeAndNext(){ var L=ALL_LESSONS[currentLessonIndex]; var done=getCompleted(); if(done.indexOf(L.key)===-1){ done.push(L.key); saveCompleted(done); } if(currentLessonIndex < ALL_LESSONS.length-1){ showLessonByIndex(currentLessonIndex+1); } else { alert("🎉 CONGRATULATIONS! You finished ALL 14 lessons!"); showLessonByIndex(currentLessonIndex); } }
 function copyLesson(){ var txt=document.getElementById('lessonCode').textContent; if(navigator.clipboard) navigator.clipboard.writeText(txt); document.getElementById('editor').value=txt; alert('Copied! Now tap RUN CODE.'); }
 function runCode(){ document.getElementById('output').srcdoc=document.getElementById('editor').value; }
-window.onload=function(){
-  updateLiveRateUI(); fetchLiveNGNRate();
-  let current=null;try{current=JSON.parse(localStorage.getItem('pme_current')||'null');}catch(e){}
-  if(!current){window.location.href='payment.html';return;}
-  if(current.role==='admin'){window.location.href='admin.html';return;}
-  CURRENT_USER=current;
-  document.getElementById('welcomeName').innerText=current.name||'Student';
-  document.getElementById('welcomeUser').innerText=current.username||current.email||'...';
-  document.getElementById('welcomeRoad').innerText=current.road||'Road 1';
-  let approved={};try{approved=JSON.parse(localStorage.getItem('pme_approved')||'{}');}catch(e){}
-  let isApproved = approved[current.username] ? true : false;
-  let fullPaid={};try{fullPaid=JSON.parse(localStorage.getItem('pme_fullpaid')||'{}');}catch(e){}
-  let isFullPaid = fullPaid[current.username] ? true : false;
-  if(!isApproved){
-    document.getElementById('welcomeStatus').innerText="Payment Pending - Admin Will Approve - NO LINK YET";
-    document.getElementById('pendingBox').classList.remove('hidden');
-    document.getElementById('approvedBox').classList.add('hidden');
-    return;
-  }
+async function checkApprovedFromSupabase(current){
+  // NEW FIX: Check Supabase pme_members by phone, NOT phone memory
+  // This works even if student is on different phone from Admin
+  try{
+    let phone = String(current.phone||'').trim();
+    if(!phone) return false;
+    // Try exact phone, and cleaned phone
+    let {data, error} = await supabaseClient.from('pme_members').select('*').eq('phone', phone);
+    if(error) throw error;
+    if(data && data.length>0) return data[0];
+    // Try without spaces / +234 vs 0
+    let clean = phone.replace(/\D/g,'');
+    let {data: all} = await supabaseClient.from('pme_members').select('*');
+    if(all){
+      for(let m of all){
+        let mc = String(m.phone||'').replace(/\D/g,'');
+        // Match last 10 digits - 0803... vs +234803...
+        if(mc.slice(-10) === clean.slice(-10) && clean.length>=10) return m;
+        if(m.name && current.name && m.name.toLowerCase() === current.name.toLowerCase()) return m;
+      }
+    }
+    return false;
+  }catch(e){ return false; }
+}
+async function showApproved(current, memberRow){
+  window.IS_APPROVED_SUPABASE = true;
   document.getElementById('welcomeStatus').innerText="Approved ✅ - Link Is Now Active";
   document.getElementById('welcomeStatus').style.color="#00ff00";
   document.getElementById('pendingBox').classList.add('hidden');
@@ -242,6 +244,11 @@ window.onload=function(){
   let allUsers=[];try{allUsers=JSON.parse(localStorage.getItem('pme_users')||'[]');}catch(e){}
   let myPeople=allUsers.filter(u=>u.referrer && refNum && u.referrer===refNum);
   let total=myPeople.length;
+  // If memberRow has invited_count from Supabase, use it - more accurate
+  if(memberRow && typeof memberRow.invited_count === 'number'){
+    // Keep local count if bigger, else use Supabase
+    if(memberRow.invited_count > total) total = memberRow.invited_count;
+  }
   document.getElementById('countTotal').innerText=total;
   document.getElementById('countPaid').innerText=total;
   document.getElementById('countTo10').innerText=total+" / 10";
@@ -253,11 +260,14 @@ window.onload=function(){
   document.getElementById('walletAvail').innerText="$"+earn;
   if(total>=300){document.getElementById('sponsorStatus').innerText="✅ Reached 300 - You qualify for $300 Sponsorship";}
   let qualified=false;let reason="";
+  let isFullPaid = false;
+  if(memberRow && memberRow.group_name === 'Group 2') qualified = true;
+  if(memberRow && parseFloat(memberRow.money_paid||0) >= 80) qualified = true;
   if(isRoad1){
-    if(total>=10){qualified=true;} else {reason="You have "+total+" / 10 people. Invite "+(10-total)+" more to enter Group 2.";}
+    if(total>=10){qualified=true;} else if(!qualified) {reason="You have "+total+" / 10 people. Invite "+(10-total)+" more to enter Group 2.";}
     document.getElementById('completePayBtn').style.display='none';
   } else {
-    if(isFullPaid){qualified=true;} else {reason="You are Road 2. You need to complete your payment - Pay remaining $72 to enter Group 2.";document.getElementById('completePayBtn').style.display='block';}
+    if(isFullPaid || qualified){qualified=true;} else {reason="You are Road 2. You need to complete your payment - Pay remaining $72 to enter Group 2.";document.getElementById('completePayBtn').style.display='block';}
   }
   if(qualified){
     document.getElementById('group2Locked').classList.add('hidden');
@@ -273,6 +283,35 @@ window.onload=function(){
   try{let c=localStorage.getItem('tvi_currency');if(c&&RATES[c]){document.getElementById('currencySelect').value=c;}}catch(e){}changeCurrency();
   loadMyQuestions();
   showLessonByIndex(0);
+}
+function showPending(current){
+  window.IS_APPROVED_SUPABASE = false;
+  document.getElementById('welcomeStatus').innerText="Payment Pending - Admin Will Approve - NO LINK YET";
+  document.getElementById('pendingBox').classList.remove('hidden');
+  document.getElementById('approvedBox').classList.add('hidden');
+}
+window.onload=async function(){
+  updateLiveRateUI(); fetchLiveNGNRate();
+  let current=null;try{current=JSON.parse(localStorage.getItem('pme_current')||'null');}catch(e){}
+  if(!current){window.location.href='payment.html';return;}
+  if(current.role==='admin'){window.location.href='admin.html';return;}
+  CURRENT_USER=current;
+  document.getElementById('welcomeName').innerText=current.name||'Student';
+  document.getElementById('welcomeUser').innerText=current.username||current.email||'...';
+  document.getElementById('welcomeRoad').innerText=current.road||'Road 1';
+  document.getElementById('welcomeStatus').innerText="Checking approval from Supabase...";
+  // FIX: Check Supabase first - not phone memory
+  let memberRow = await checkApprovedFromSupabase(current);
+  // Fallback: old phone memory, for users approved before Supabase fix
+  let approvedLocal={};try{approvedLocal=JSON.parse(localStorage.getItem('pme_approved')||'{}');}catch(e){}
+  let isLocalApproved = approvedLocal[current.username] ? true : false;
+  if(memberRow || isLocalApproved){
+    // Save locally so next time is fast, but Supabase is truth
+    try{ let a=JSON.parse(localStorage.getItem('pme_approved')||'{}'); a[current.username]=true; localStorage.setItem('pme_approved', JSON.stringify(a)); }catch(e){}
+    showApproved(current, memberRow || null);
+  } else {
+    showPending(current);
+  }
 };
 </script>
 </body>
