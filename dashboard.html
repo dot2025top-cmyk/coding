@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard - Programming Made Easy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#111}
+a{text-decoration:none}
+.top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
+.menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:sticky;top:62px;z-index:99}
+.dropdown.show{display:block}
+.dropdown button{width:100%;text-align:left;padding:14px;border:none;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.dropdown button b{font-size:16px}.dropdown button small{color:#666;display:block}
+.dropdown button.active{background:#0a1a3f;color:#fff;border-radius:10px}.dropdown button.active small{color:#ffcc00}
+.currency-bar{background:#ffcc00;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:62px;z-index:98}
+.currency-bar b{font-size:13px}.currency-bar select{padding:10px;border:none;border-radius:10px;font-size:14px;font-weight:800;min-width:220px}
+.currency-bar span{font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:22px 16px;text-align:center}
+.hero h1{font-size:24px;line-height:1.1}.hero h1 span{color:#ffcc00}
+.hero p{margin:10px 0;font-size:14px;line-height:1.6;opacity:.95}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 8px;color:#0a1a3f}
+.card p{font-size:14px;line-height:1.7;color:#333}
+.tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.tag.blue{background:#e3f2fd;color:#0a1a3f}.tag.gold{background:#fff3cd;color:#7a5a00}
+ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
+.wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
+.wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
+.wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
+.hidden{display:none}
+.note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+.small{font-size:12px;color:#666;line-height:1.6}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dash{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px;text-align:center}
+.dash b{font-size:22px;display:block;color:#0a1a3f}.dash span{font-size:12px;color:#666}
+.dash.admin{background:#0a1a3f;color:#fff;border-color:#0a1a3f}.dash.admin b{color:#ffcc00}
+.ref-link{background:#00000022;border:1px dashed #ffcc00;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;margin:8px 0;background:#f8f9ff}
+.progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#00a651;width:0%}
+.curr-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px} .curr-table td{padding:10px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">TARGET VENTURES<br>INTERBIZ<span>My Dashboard • Programming Made Easy</span></div>
+  <button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button>
+</div>
+
+<div class="currency-bar">
+  <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
+  <select id="currencySelect" onchange="changeCurrency()">
+    <option value="USD">🇺🇸 USD - US Dollar $ - Default</option>
+    <option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option>
+    <option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option>
+    <option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option>
+    <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
+    <option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option>
+    <option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option>
+    <option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option>
+    <option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option>
+    <option value="GBP">🇬🇧 GBP - British Pound £</option>
+    <option value="EUR">🇪🇺 EUR - Euro €</option>
+    <option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option>
+    <option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option>
+    <option value="AED">🇦🇪 AED - UAE Dirham د.إ</option>
+    <option value="INR">🇮🇳 INR - Indian Rupee ₹</option>
+    <option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option>
+    <option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option>
+    <option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option>
+    <option value="AUD">🇦🇺 AUD - Australian Dollar A$</option>
+    <option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option>
+    <option value="BRL">🇧🇷 BRL - Brazilian Real R$</option>
+  </select>
+  <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
+</div>
+
+<div class="dropdown" id="dropdown">
+  <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>Go back to home</small></div><span>→</span></button>
+  <button onclick="goPage('profile.html')"><div><b>🆓 My Profile</b><small>See your FREE profile</small></div><span>→</span></button>
+  <button onclick="goPage('roads.html')"><div><b>🛣️ My Road</b><small>Road 1 or Road 2</small></div><span>→</span></button>
+  <button onclick="goPage('payment.html')"><div><b>💳 Payment</b><small>Pay $8 / Pay $72 balance</small></div><span>→</span></button>
+  <button onclick="goPage('dashboard.html')" class="active"><div><b>📈 My Dashboard</b><small>You are here</small></div><span>→</span></button>
+  <button onclick="doLogout()"><div><b>🚪 Log Out</b><small>Log out from dashboard</small></div><span>→</span></button>
+</div>
+
+<div class="hero">
+  <h1>Welcome, <span id="welcomeName">Student</span> 👋</h1>
+  <p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b> | Status: <b id="welcomeStatus" style="color:#ffcc00">Payment Pending - Admin Will Approve</b></p>
+  <p id="welcomeRef">You were invited by: ...</p>
+</div>
+
+<div class="wrap">
+  <!-- MY NUMBERS -->
+  <div class="card"><h2>📊 My Numbers - How Many People Under Me</h2>
+  <div class="dash-grid">
+    <div class="dash"><b id="countTotal">0</b><span>People Registered Under Me - Total</span></div>
+    <div class="dash"><b id="countPaid">0</b><span>People Who Have Paid Under Me</span></div>
+    <div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify - Need 10</span></div>
+    <div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300 Sponsorship - Need 300</span></div>
+  </div>
+  <p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div>
+  <p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div>
+  <p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p>
+  </div>
+
+  <!-- MY REFERRAL LINK - ROAD 1 ONLY -->
+  <div class="card" id="road1Box"><h2>🔗 My Referral Link - Road 1 Only</h2><p>Share this link. Anybody that comes through this link will be counted under you automatically.</p><div class="ref-link" id="myRefLink">...</div><button onclick="copyMyLink()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">📋 COPY MY REFERRAL LINK</button><a class="wa-btn" id="shareMyLinkBtn" href="#" target="_blank">📤 Share My Link On WhatsApp / Status</a><p class="small" style="margin-top:8px">When person clicks your link and pays, you will see him in your list below. No need to ask "Who invited you?" - System already knows.</p></div>
+  <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral</h2><p>You chose Road 2 - Full Payment. You do not have a referral link. You do not have affiliate. Just learn and get certificate.</p></div>
+
+  <!-- MY WALLET -->
+  <div class="card"><h2>💰 My Wallet & Earnings</h2>
+  <div class="dash-grid">
+    <div class="dash"><b id="walletEarn">$0</b><span>Total Referral Earnings - $2 Per Extra Person</span></div>
+    <div class="dash"><b id="walletTeam">$0</b><span>Team Bonus - $0.50 Per Team Person</span></div>
+    <div class="dash"><b id="walletTotal">$0</b><span>Total Earnings</span></div>
+    <div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance - Can Withdraw</span></div>
+  </div>
+  <table class="curr-table"><tr><td><b>Available In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="walletConv">$0</b></td></tr><tr><td><b>Minimum Withdrawal</b></td><td><b class="conv-price" data-usd="10">$10</b></td></tr><tr><td><b>$300 Sponsorship</b></td><td><b id="sponsorStatus">Not Yet - Need 300 People</b></td></tr></table>
+  <p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
+  <a class="wa-btn wa-link" data-msg="Hello, I want to withdraw from my wallet in Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20withdraw%20from%20my%20wallet%20in%20Programming%20Made%20Easy" target="_blank">💸 Request Withdrawal - WhatsApp Admin</a>
+  <p class="small" style="margin-top:8px">Withdraw to OPay, PalmPay, Bank. Admin will confirm and send money. Charges and exchange rate will be shown before withdrawal.</p>
+  </div>
+
+  <!-- MY LEARNING -->
+  <div class="card"><h2>📚 My Learning Progress</h2>
+  <p><b>Month 1:</b> Basic of HTML, CSS, JavaScript - Summary</p><div class="progress"><div id="learn1" style="width:0%"></div></div>
+  <p><b>Month 2:</b> Serious Practice - Build Projects</p><div class="progress"><div id="learn2" style="width:0%"></div></div>
+  <p><b>Month 3:</b> Become Perfect - Build For Clients</p><div class="progress"><div id="learn3" style="width:0%"></div></div>
+  <p style="margin-top:10px">Your Certificate: <b id="certStatus">Not Yet - Finish All Lessons + Pass Assessments</b></p>
+  <a class="wa-btn2" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20start%20Month%201%20learning%20in%20Programming%20Made%20Easy" target="_blank">📘 Start Month 1 Learning - WhatsApp Group</a>
+  </div>
+
+  <!-- MY PROFILE LINK -->
+  <div class="card"><h2>🆓 My FREE Profile</h2><p>Your profile you created yourself in WhatsApp Group. Share it.</p><div class="ref-link" id="myProfileLink">You created your profile in WhatsApp Group. Your link is your name link.</div><a class="wa-btn2" href="profile.html">Go To Profile Page →</a></div>
+
+  <!-- PEOPLE UNDER ME -->
+  <div class="card"><h2>👥 People Registered Under Me</h2><p>These are people who came through your link.</p><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your referral link. When someone clicks your link, registers and pays, they will appear here automatically.</p></div></div>
+
+  <div class="card"><h2>🚪 Log Out</h2><p>If you want to log out, tap below. You will need Username / Email + Password to log in again. If you forget password, use Forgot Password on Payment Page.</p><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">🚪 LOG OUT</button></div>
+</div>
+
+<div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.<br>Programming Made Easy<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
+
+<script>
+var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"}};
+var currentCurrency="USD";
+function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
+function changeCurrency(){
+  currentCurrency=document.getElementById('currencySelect').value;
+  var info=RATES[currentCurrency] || RATES.USD;
+  document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+"). 1 USD = "+info.symbol+" "+info.rate.toLocaleString()+" approx.";
+  document.querySelectorAll('.price-tag').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent="$"+usd+" ("+formatMoney(usd*info.rate, info.symbol)+")"; } });
+  document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+"  ("+"$"+usd+")"; } });
+  var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Example: $10 = "+formatMoney(10*info.rate, info.symbol)+" | $300 = "+formatMoney(300*info.rate, info.symbol)+" in "+info.name; } }
+  // Update wallet conversion separately
+  updateWalletConv();
+  try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){}
+}
+function toggleMenu(){ document.getElementById('dropdown').classList.toggle('show'); }
+function goPage(page){ window.location.href=page; }
+function doLogout(){ try{ localStorage.removeItem('pme_current'); }catch(e){} window.location.href='payment.html'; }
+function copyMyLink(){ let txt=document.getElementById('myRefLink').innerText; if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert('Referral link copied!')); else alert(txt); }
+var myEarnings=0;
+function updateWalletConv(){
+  var info=RATES[currentCurrency] || RATES.USD;
+  var el=document.getElementById('walletConv');
+  if(el){ if(currentCurrency==='USD'){ el.textContent="$"+myEarnings; el.setAttribute('data-usd', myEarnings); } else { el.textContent=formatMoney(myEarnings*info.rate, info.symbol)+" ($"+myEarnings+")"; } }
+}
+window.onload=function(){
+  let current=null;
+  try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
+  if(!current){ alert('Please log in first on Payment Page.'); window.location.href='payment.html'; return; }
+  if(current.role==='admin'){ window.location.href='admin.html'; return; }
+  document.getElementById('welcomeName').innerText=current.name || 'Student';
+  document.getElementById('welcomeUser').innerText=current.username || current.email || '...';
+  document.getElementById('welcomeRoad').innerText=current.road || 'Road 1';
+  document.getElementById('welcomeRef').innerText = current.referrer ? "You were invited by WhatsApp Number: +"+current.referrer : "You came directly - No referrer";
+  // Road check
+  let isRoad1 = (current.road || '').indexOf('Road 1') !== -1;
+  if(!isRoad1){
+    document.getElementById('road1Box').classList.add('hidden');
+    document.getElementById('road2Box').classList.remove('hidden');
+  }
+  // My referral link - Built from my phone / username - In real Supabase, this is from database
+  let myPhone = current.phone ? current.phone.replace(/\D/g,'').replace(/^0+/,'') : '';
+  // Use stored affiliate number if available, else use phone
+  let aff = '';
+  try{ aff = localStorage.getItem('tvi_aff_wa') || ''; }catch(e){}
+  let refNum = aff || myPhone;
+  let myLink = window.location.origin + window.location.pathname.replace('dashboard.html','index.html') + '?ref=' + refNum;
+  document.getElementById('myRefLink').innerText = myLink;
+  document.getElementById('shareMyLinkBtn').href='https://wa.me/?text='+encodeURIComponent('Hello! Learn Programming Made Easy by Target Ventures Interbiz. Create your FREE profile first, then pay only $8 to start. I was invited by WhatsApp Number: +'+refNum+'. Check it here: '+myLink);
+  document.getElementById('myProfileLink').innerText = window.location.origin + window.location.pathname.replace('dashboard.html','index.html') + '#profile-' + (current.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  // People under me - In real Supabase, this comes from database. Here we show demo from localStorage users who have same referrer
+  let allUsers=[];
+  try{ allUsers=JSON.parse(localStorage.getItem('pme_users')||'[]'); }catch(e){}
+  let myPeople = allUsers.filter(u=> u.referrer && refNum && u.referrer===refNum);
+  // Count
+  let total=myPeople.length;
+  let paid=total; // In demo, assume all paid. In Supabase, check payment status.
+  document.getElementById('countTotal').innerText=total;
+  document.getElementById('countPaid').innerText=paid;
+  document.getElementById('countTo10').innerText=total+" / 10";
+  document.getElementById('countTo300').innerText=total+" / 300";
+  document.getElementById('bar10').style.width=Math.min(100, total/10*100)+"%";
+  document.getElementById('bar300').style.width=Math.min(100, total/300*100)+"%";
+  if(total>=10){ document.getElementById('qualifyMsg').innerText="✅ You have qualified! You will NOT pay remaining $72. Your $8 is your only payment."; document.getElementById('welcomeStatus').innerText="Qualified - Road 1 - You Pay Only $8"; document.getElementById('welcomeStatus').style.color="#00ff00"; }
+  else { document.getElementById('qualifyMsg').innerText="You need "+(10-total)+" more people to qualify. Share your link."; }
+  if(total>=300){ document.getElementById('sponsorStatus').innerText="✅ CONGRATULATIONS! You reached 300! You qualify for $300 Sponsorship. Contact Admin."; }
+  // Earnings: $2 per extra person after 10
+  let extra=Math.max(0, total-10);
+  let earn=extra*2;
+  myEarnings=earn;
+  document.getElementById('walletEarn').innerText="$"+earn;
+  document.getElementById('walletTeam').innerText="$0";
+  document.getElementById('walletTotal').innerText="$"+earn;
+  document.getElementById('walletAvail').innerText="$"+earn;
+  // People list
+  if(myPeople.length>0){
+    let html="";
+    myPeople.forEach((p,i)=>{ html+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+p.name+"</b><br><span style='font-size:12px;color:#666'>Phone: "+p.phone+" | Road: "+p.road+" | Paid: Yes</span></p>"; });
+    document.getElementById('peopleList').innerHTML=html;
+  }
+  try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
+  changeCurrency();
+};
+</script>
+</body>
+</html>
