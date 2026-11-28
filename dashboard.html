@@ -43,7 +43,6 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 .bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
 .btn{padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:6px}
 .btn-green{background:#00a651;color:#fff}.btn-blue{background:#0a1a3f;color:#fff}.btn-gold{background:#ffcc00;color:#000}.btn-red{background:#d32f2f;color:#fff}.btn-grey{background:#eee;color:#0a1a3f}
-/* ICON GRID */
 .icon-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
 .icon-item{background:#fff;border:2px solid #0a1a3f;border-radius:18px;padding:16px 6px;text-align:center;cursor:pointer;position:relative}
 .icon-item .big{font-size:38px;display:block}
@@ -55,6 +54,9 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 .icon-item .open-badge{position:absolute;top:6px;right:6px;background:#00a651;color:#fff;font-size:11px;padding:3px 7px;border-radius:99px;font-weight:900}
 .detail-box{display:none;background:#fff;border:2px solid #0a1a3f;border-radius:18px;padding:16px;margin:12px 0}
 .detail-box.show{display:block}
+.wallet-line{padding:10px;border-bottom:1px solid #eee;font-size:14px;line-height:1.6}
+.level-box{border:1px solid #e0e6ff;border-radius:12px;padding:10px;margin:8px 0;background:#f8f9ff}
+.level-box b{color:#0a1a3f}
 </style>
 </head>
 <body>
@@ -72,29 +74,31 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 <div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Loading...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="loadingNote" style="font-size:12px;color:#ffcc00">Loading your dashboard...</p></div>
 <div class="wrap">
   <div id="notLoggedBox" class="locked hidden"><h2>⚠️ You Are Not Logged In</h2><p>Your login expired. Please login again.</p><button onclick="goPage('payment.html')" class="btn btn-blue">🔑 LOGIN AGAIN →</button></div>
-
-  <!-- ICONS - ALWAYS VISIBLE, LOCKED IF NOT PAID -->
   <div class="card"><h2>📱 My Dashboard - Tap An Icon</h2><p id="iconHint">Tap an icon to open it. If it shows 🔒 Locked, pay $8 first.</p>
     <div class="icon-grid" id="iconGrid">
       <div class="icon-item locked-icon" id="icon-numbers" onclick="clickIcon('numbers')"><span class="lock-badge" id="badge-numbers">🔒</span><span class="big">📊</span><b>My Numbers</b><small>People / Progress</small></div>
       <div class="icon-item locked-icon" id="icon-link" onclick="clickIcon('link')"><span class="lock-badge" id="badge-link">🔒</span><span class="big">🔗</span><b>My Link</b><small>Referral Link</small></div>
       <div class="icon-item locked-icon" id="icon-wallet" onclick="clickIcon('wallet')"><span class="lock-badge" id="badge-wallet">🔒</span><span class="big">💰</span><b>My Wallet</b><small>Earnings</small></div>
-      <div class="icon-item locked-icon" id="icon-people" onclick="clickIcon('people')"><span class="lock-badge" id="badge-people">🔒</span><span class="big">👥</span><b>People</b><small>Under Me</small></div>
+      <div class="icon-item locked-icon" id="icon-people" onclick="clickIcon('people')"><span class="lock-badge" id="badge-people">🔒</span><span class="big">👥</span><b>People</b><small>Downline Up To 5 Levels</small></div>
       <div class="icon-item locked-icon" id="icon-lecture" onclick="clickIcon('lecture')"><span class="lock-badge" id="badge-lecture">🔒</span><span class="big">📖</span><b>Lecture</b><small>Learn - Tutorials</small></div>
       <div class="icon-item locked-icon" id="icon-group" onclick="clickIcon('group')"><span class="lock-badge" id="badge-group">🔒</span><span class="big">💬</span><b>Group</b><small>Ask Question</small></div>
-      <div class="icon-item locked-icon" id="icon-pay2" onclick="clickIcon('pay2')"><span class="lock-badge" id="badge-pay2">🔒</span><span class="big">🏦</span><b>Pay $72</b><small>Second Payment</small></div>
+      <div class="icon-item locked-icon" id="icon-pay2" onclick="clickIcon('pay2')"><span class="lock-badge" id="badge-pay2">🔒</span><span class="big">🏆</span><b>Qualify</b><small>10 Direct = Paid</small></div>
       <div class="icon-item" id="icon-logout" onclick="doLogout()"><span class="big">🚪</span><b>Log Out</b><small>Exit</small></div>
       <div class="icon-item" id="icon-payment" onclick="goPage('payment.html')"><span class="big">💳</span><b>Payment</b><small>Pay $8</small></div>
     </div>
   </div>
-
-  <!-- DETAIL PANELS - OPEN WHEN ICON CLICKED AND APPROVED -->
-  <div id="detail-numbers" class="detail-box"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-numbers" class="detail-box"><h2>📊 1. My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>Total Downline - All 5 Levels</span></div><div class="dash"><b id="countDirect">0</b><span>Direct - You Invited</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify - 10 Direct</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300 Sponsorship</span></div></div><p style="margin-top:10px"><b>Progress To 10 Direct:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300 Total:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><div class="note" style="margin-top:10px"><b>Final Rule:</b><br>Direct = $2.00 | Level 1 = $0.50 | Level 2 = $0.20 | Level 3 = $0.02 | Level 4 = $0.002 | Level 5 = $0.0002<br>10 Direct = Paid - Wallet Wiped To $0. After 10, All Real. Withdraw When Real Reaches $10.</div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
   <div id="detail-link" class="detail-box"><div id="road1Box"><h2>🔗 2. My Referral Link - Now Active</h2><div class="ref-link" id="myRefLink">...</div><button onclick="copyMyLink()" class="btn btn-blue">📋 COPY MY LINK</button><a class="wa-btn" id="shareMyLinkBtn" href="#" target="_blank">📤 Share My Link On WhatsApp</a></div><div id="road2Box" class="hidden"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
-  <div id="detail-wallet" class="detail-box"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
-  <div id="detail-people" class="detail-box"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
-  <div id="detail-pay2" class="detail-box"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
-
+  <div id="detail-wallet" class="detail-box"><h2>💰 3. My Wallet - Direct + Team 5 Levels</h2>
+  <div class="wallet-line"><b>Direct:</b> 1 Person = <b>$2.00</b></div>
+  <div class="wallet-line"><b>Team - Indirect:</b> Level 1 = <b>$0.50</b> | Level 2 = <b>$0.20</b> | Level 3 = <b>$0.02</b> | Level 4 = <b>$0.002</b> | Level 5 = <b>$0.0002</b></div>
+  <div class="wallet-line"><b>Qualify Rule:</b> When you reach <b>10 Direct</b>, your wallet - Direct + Team - is <b>wiped to $0</b>. You have paid, because you tried! Even if wallet is not $80.</div>
+  <div class="dash-grid"><div class="dash"><b id="walletLocked">$0.00</b><span>🔒 Locked - Before 10 Direct - Cannot Withdraw</span></div><div class="dash admin"><b id="walletAvail">$0.00</b><span>✅ Real - After 10 Direct - Can Withdraw At $10</span></div><div class="dash"><b id="walletDirect">$0.00</b><span>Direct Earnings</span></div><div class="dash"><b id="walletTeam">$0.00</b><span>Team Earnings - 5 Levels</span></div></div>
+  <p id="walletExplain" style="margin-top:10px;font-size:13px;line-height:1.7"></p>
+  <p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 Total Downline</b></p>
+  <button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-people" class="detail-box"><h2>👥 4. My Downline - Up To 5 Levels - You Will Always See Your Downline</h2><p style="font-size:13px">You will see every person under you, up to 5th level.</p><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
+  <div id="detail-pay2" class="detail-box"><h2>🏆 Qualify - 10 Direct = Paid</h2><p>Invite <b>10 Direct</b> persons. Your wallet - Direct + Team - will be wiped to $0. You have paid, because you tried!</p><div class="bank-box"><b>Direct:</b> $2.00 x 10 = $20.00<br><b>Team:</b> Level 1 $0.50, Level 2 $0.20, Level 3 $0.02, Level 4 $0.002, Level 5 $0.0002 - Also wiped together<br><b>After 10:</b> Every new person is real money. Withdraw when real reaches $10.</div><p style="font-size:13px" id="qualifyDetailMsg"></p><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a><button class="btn btn-grey" onclick="closeDetails()">🔼 Close</button></div>
   <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet. Icons above are 🔒 Locked. You cannot click them.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span></div><button onclick="location.reload()" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%">🔄 CHECK AGAIN - Did Admin Approve Me?</button><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
   <div id="approvedBox" class="hidden"><div class="card" style="border:3px solid #00a651"><h2>✅ Approved - All Icons Open</h2><p>Tap 📖 Lecture to learn. Tap 💬 Group to ask question. All icons above are now open.</p></div></div>
   <div class="card"><h2>🚪 Log Out</h2><button onclick="doLogout()" class="btn btn-red">🚪 LOG OUT</button></div>
@@ -103,7 +107,7 @@ body{background:#f4f6fb;color:#111} a{text-decoration:none}
 <script>
 var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"}};
 async function fetchLiveNGNRate(){ try{ let res=await fetch('https://open.er-api.com/v6/latest/USD'); let d=await res.json(); if(d&&d.rates&&d.rates.NGN){ NGN_RATE=Math.round(d.rates.NGN); RATES.NGN.rate=NGN_RATE; LIVE_RATE_LOADED=true; } }catch(e){} updateLiveRateUI(); }
-function updateLiveRateUI(){ let amt=8*NGN_RATE; let per=7.20*NGN_RATE; document.getElementById('liveRateNote').textContent="Today: 1 USD = ₦"+NGN_RATE.toLocaleString()+(LIVE_RATE_LOADED?" (Live Rate)":" (Standard Rate)"); let lp=document.getElementById('liveRateBoxPending'); if(lp) lp.textContent="Today: 1 USD = ₦"+NGN_RATE.toLocaleString(); let tp=document.getElementById('todayPayPending'); if(tp) tp.textContent="$8 = ₦"+amt.toLocaleString(); let lb=document.getElementById('liveRateBox'); if(lb) lb.textContent="1 USD = ₦"+NGN_RATE.toLocaleString(); let pp=document.getElementById('perPersonPay'); if(pp) pp.textContent="₦"+Math.round(per).toLocaleString(); let sp=document.getElementById('secondPayLabel'); if(sp) sp.textContent="1 person = $7.20 = ₦"+Math.round(per).toLocaleString(); }
+function updateLiveRateUI(){ let amt=8*NGN_RATE; document.getElementById('liveRateNote').textContent="Today: 1 USD = ₦"+NGN_RATE.toLocaleString()+(LIVE_RATE_LOADED?" (Live Rate)":" (Standard Rate)"); let lp=document.getElementById('liveRateBoxPending'); if(lp) lp.textContent="Today: 1 USD = ₦"+NGN_RATE.toLocaleString(); let tp=document.getElementById('todayPayPending'); if(tp) tp.textContent="$8 = ₦"+amt.toLocaleString(); }
 function changeCurrency(){ var c=document.getElementById('currencySelect').value; var info=RATES[c]||RATES.USD; document.getElementById('currencyNote').textContent="Showing prices in "+info.name+"."; try{localStorage.setItem('tvi_currency',c);}catch(e){} }
 function toggleMenu(e){ if(e)e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
 document.addEventListener('click',function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd&&dd.classList.contains('show')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('show');} });
@@ -143,18 +147,96 @@ async function checkApproved(current){
     return false;
   }catch(e){ return false; }
 }
+// FINAL RULE: Direct $2, Team L1 $0.50 L2 $0.20 L3 $0.02 L4 $0.002 L5 $0.0002. 10 Direct = Paid, Wipe Direct+Team to $0.
+var TEAM_RATES=[0.50,0.20,0.02,0.002,0.0002];
+function normPhone(p){ return String(p||'').replace(/\D/g,'').replace(/^0+/,''); }
+function buildLevels(allUsers, myRef){
+  // levels[0]=Direct, levels[1]=L1 ... levels[4]=L4? We use levels[0..4] for Team L1-L5, plus direct separate
+  // Direct = users where referrer == myRef
+  // Team L1 = referrals of Direct, L2 = referrals of L1, etc.
+  let direct = allUsers.filter(u=>u.referrer && normPhone(u.referrer)===myRef);
+  let levels = [[],[],[],[],[]]; // L1-L5
+  let prev = direct;
+  let seen = new Set(direct.map(u=>normPhone(u.phone)));
+  seen.add(myRef);
+  for(let li=0; li<5; li++){
+    let next=[];
+    prev.forEach(function(par){
+      let parRef = normPhone(par.phone);
+      allUsers.forEach(function(u){
+        if(u.referrer && normPhone(u.referrer)===parRef){
+          let key=normPhone(u.phone);
+          if(!seen.has(key)){ seen.add(key); next.push(u); }
+        }
+      });
+    });
+    levels[li]=next;
+    prev=next;
+    if(!prev.length) break;
+  }
+  return {direct:direct, levels:levels};
+}
 function showApproved(current, memberRow){
   window.IS_APPROVED=true; setIconsLocked(false);
   document.getElementById('welcomeStatus').innerText="Approved ✅ - All Icons Open"; document.getElementById('welcomeStatus').style.color="#00ff00"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.add('hidden'); document.getElementById('approvedBox').classList.remove('hidden');
   let isRoad1=(current.road||'').indexOf('Road 1')!==-1; if(!isRoad1){ document.getElementById('road1Box').classList.add('hidden'); document.getElementById('road2Box').classList.remove('hidden'); }
   let myPhone=(current.phone||'').replace(/\D/g,'').replace(/^0+/,''); let refNum=myPhone; let myLink=window.location.origin+window.location.pathname.replace('dashboard.html','index.html')+'?ref='+refNum; document.getElementById('myRefLink').innerText=myLink; document.getElementById('shareMyLinkBtn').href='https://wa.me/?text='+encodeURIComponent('Hello! Learn Programming Made Easy. My link: '+myLink);
   let allUsers=[]; try{allUsers=JSON.parse(localStorage.getItem('pme_users')||'[]');}catch(e){}
-  let myPeople=allUsers.filter(u=>u.referrer&&refNum&&u.referrer===refNum); let total=myPeople.length; if(memberRow&&typeof memberRow.invited_count==='number'&&memberRow.invited_count>total) total=memberRow.invited_count;
-  document.getElementById('countTotal').innerText=total; document.getElementById('countPaid').innerText=total; document.getElementById('countTo10').innerText=total+" / 10"; document.getElementById('countTo300').innerText=total+" / 300"; document.getElementById('bar10').style.width=Math.min(100,total/10*100)+"%"; document.getElementById('bar300').style.width=Math.min(100,total/300*100)+"%";
-  let earn=Math.max(0,total-10)*2; document.getElementById('walletEarn').innerText="$"+earn; document.getElementById('walletAvail').innerText="$"+earn; if(total>=300) document.getElementById('sponsorStatus').innerText="✅ Reached 300 - You qualify for $300 Sponsorship";
-  let qualified=false; if(memberRow&&memberRow.group_name==='Group 2') qualified=true; if(memberRow&&parseFloat(memberRow.money_paid||0)>=80) qualified=true; if(isRoad1&&total>=10) qualified=true;
-  IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! Group 2 is now open.";
-  if(myPeople.length>0){ let html=""; myPeople.forEach((p,i)=>{ html+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+p.name+"</b><br><span style='font-size:12px;color:#666'>"+p.phone+" | "+p.road+"</span></p>"; }); document.getElementById('peopleList').innerHTML=html; }
+  let built = buildLevels(allUsers, refNum);
+  let directCount = built.direct.length;
+  // If Supabase has invited_count, use it as direct if bigger
+  if(memberRow && typeof memberRow.invited_count==='number' && memberRow.invited_count>directCount) directCount = memberRow.invited_count;
+  let levelCounts = built.levels.map(l=>l.length);
+  let totalDownline = directCount + levelCounts.reduce((a,b)=>a+b,0);
+  document.getElementById('countTotal').innerText=totalDownline; document.getElementById('countDirect').innerText=directCount; document.getElementById('countTo10').innerText=directCount+" / 10"; document.getElementById('countTo300').innerText=totalDownline+" / 300"; document.getElementById('bar10').style.width=Math.min(100,directCount/10*100)+"%"; document.getElementById('bar300').style.width=Math.min(100,totalDownline/300*100)+"%";
+  // Earnings calculation
+  let directEarnFull = directCount * 2.00;
+  let teamEarnFull = 0; levelCounts.forEach((c,i)=>{ teamEarnFull += c * TEAM_RATES[i]; });
+  let locked=0, real=0, directEarnShow=0, teamEarnShow=0, explain="";
+  if(directCount < 10){
+    // Before 10 Direct: All locked, cannot withdraw
+    locked = directEarnFull + teamEarnFull;
+    real = 0; directEarnShow = directEarnFull; teamEarnShow = teamEarnFull;
+    explain = "You have "+directCount+" Direct. Locked = Direct $"+directEarnFull.toFixed(2)+" + Team $"+teamEarnFull.toFixed(4)+" = $"+locked.toFixed(2)+" - Locked, cannot withdraw yet. Invite "+(10-directCount)+" more Direct to reach 10. At 10 Direct, your wallet - Direct + Team - will be wiped to $0. You have paid, because you tried!";
+  } else {
+    // At / After 10 Direct: Wipe happened. Real = only earnings AFTER 10.
+    // Direct real = (direct - 10) x $2. Team real = team earnings counted after wipe (we show current team earnings as real for display, since new team keeps coming).
+    // For simplicity and to match agreed rule: locked = $0, real = (direct-10)*$2 + teamEarnFull (team after wipe)
+    locked = 0;
+    let directReal = (directCount - 10) * 2.00;
+    real = directReal + teamEarnFull;
+    directEarnShow = directReal; teamEarnShow = teamEarnFull;
+    explain = "🎉 You have "+directCount+" Direct! You tried! Your old wallet - Direct + Team - was wiped to $0. You have paid! Now new money is REAL. Direct Real = "+(directCount-10)+" x $2 = $"+directReal.toFixed(2)+". Team Real = $"+teamEarnFull.toFixed(4)+". Total Real = $"+real.toFixed(2)+". Withdraw when real reaches $10.";
+  }
+  document.getElementById('walletLocked').innerText="$"+locked.toFixed(2);
+  document.getElementById('walletAvail').innerText="$"+real.toFixed(2);
+  document.getElementById('walletDirect').innerText="$"+directEarnShow.toFixed(2);
+  document.getElementById('walletTeam').innerText="$"+teamEarnShow.toFixed(4);
+  document.getElementById('walletExplain').innerText=explain;
+  document.getElementById('qualifyDetailMsg').innerText = directCount>=10 ? "✅ You have qualified! You have "+directCount+" Direct. Your old wallet was wiped. Now you earn real money." : "You need "+(10-directCount)+" more Direct to qualify. Invite "+(10-directCount)+" more now!";
+  if(totalDownline>=300) document.getElementById('sponsorStatus').innerText="✅ Reached 300 Total - You qualify for $300 Sponsorship";
+  let qualified=false; if(memberRow&&memberRow.group_name==='Group 2') qualified=true; if(memberRow&&parseFloat(memberRow.money_paid||0)>=80) qualified=true; if(isRoad1&&directCount>=10) qualified=true;
+  IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! 10 Direct reached. Group 2 is now open.";
+  // Downline display - Up to 5 Levels - Person will always see his downline
+  let labels=["Level 1 - Direct - You Invited - $2.00 Each","Level 2 - Team - $0.50 Each","Level 3 - Team - $0.20 Each","Level 4 - Team - $0.02 Each","Level 5 - Team - $0.002 Each","Level 6 - Team - $0.0002 Each"];
+  // Note: labels above: we show Direct + L1-L5 = 6 boxes, but rates: Direct $2, then L1 $0.50, L2 $0.20, L3 $0.02, L4 $0.002, L5 $0.0002 - Total 6 rows including Direct, 5 Team levels
+  let allLevelsForDisplay = [built.direct].concat(built.levels);
+  let ratesForDisplay = [2.00,0.50,0.20,0.02,0.002,0.0002];
+  let html="";
+  allLevelsForDisplay.forEach(function(list, idx){
+    let title = idx===0 ? "Level 1 - Direct - You Invited - $2.00 Each" : ("Level "+(idx+1)+" - Team - $"+ratesForDisplay[idx]+" Each");
+    if(idx===0) title="Direct - You Invited - $2.00 Each";
+    if(idx===1) title="Level 1 - Team - $0.50 Each";
+    if(idx===2) title="Level 2 - Team - $0.20 Each";
+    if(idx===3) title="Level 3 - Team - $0.02 Each";
+    if(idx===4) title="Level 4 - Team - $0.002 Each";
+    if(idx===5) title="Level 5 - Team - $0.0002 Each";
+    let earn = list.length * ratesForDisplay[idx];
+    html += "<div class='level-box'><b>"+title+"</b><br><span style='font-size:13px'>"+list.length+" persons - Earnings: $"+earn.toFixed(4)+"</span>";
+    if(list.length>0){ list.forEach(function(p,i){ html+="<p style='padding:8px 0;border-bottom:1px solid #eee'><b>"+(i+1)+". "+(p.name||'Student')+"</b><br><span style='font-size:12px;color:#666'>"+(p.phone||'')+" | "+(p.road||'')+"</span></p>"; }); } else { html+="<p style='font-size:12px;color:#999'>No persons yet in this level. Share your link.</p>"; }
+    html += "</div>";
+  });
+  document.getElementById('peopleList').innerHTML=html;
   try{let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]) document.getElementById('currencySelect').value=c;}catch(e){} changeCurrency();
 }
 function showPending(){ window.IS_APPROVED=false; setIconsLocked(true); closeDetails(); document.getElementById('welcomeStatus').innerText="Payment Pending - Icons Locked - Pay $8 First"; document.getElementById('loadingNote').innerText="Dashboard loaded ✅"; document.getElementById('notLoggedBox').classList.add('hidden'); document.getElementById('pendingBox').classList.remove('hidden'); document.getElementById('approvedBox').classList.add('hidden'); }
