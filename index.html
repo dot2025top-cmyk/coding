@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Programming Made Easy - Target Ventures Interbiz</title>
-<!-- SUPABASE LINK - FIXED - Link Homepage To Supabase - Do Not Remove -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
@@ -52,17 +51,15 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
 .dash{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px}
 .dash span{font-size:28px}.dash b{display:block;margin:6px 0;font-size:15px}.dash ul{list-style:none;font-size:13px;line-height:1.6;color:#333}.dash ul li:before{content:"✓ ";color:#00a651;font-weight:900}
 .dash.admin{background:#0a1a3f;color:#fff;border-color:#0a1a3f}.dash.admin ul{color:#ddd}.dash.admin ul li:before{color:#ffcc00}
+.earn-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.earn-table td{padding:10px;border-bottom:1px solid #eee}
 </style>
 </head>
 <body>
-
 <div class="top">
   <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy • Learn • Build • Earn</span></div>
   <button class="menu-btn" onclick="toggleMenu(event)">☰ MENU ▼</button>
 </div>
-
 <div class="ref-banner" id="refBanner">✅ You were invited by WhatsApp Number: <b id="refBannerNumber"></b> - We already know who invited you.</div>
-
 <div class="currency-bar">
   <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
   <select id="currencySelect" onchange="changeCurrency()">
@@ -83,16 +80,14 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   </select>
   <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
 </div>
-
 <div class="dropdown" id="dropdown">
   <button onclick="goPage('index.html')" class="active"><div><b>🏠 Home Page</b><small>See everything at a glance</small></div><span>→</span></button>
-  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Go to Creation Page - Edit, Copy, Launch on Vercel</small></div><span>→</span></button>
-  <button onclick="goPage('profiles-comments.html')"><div><b>👥 See People's Profiles & Comments</b><small>See what people are saying - Approved by Admin</small></div><span>→</span></button>
+  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Go to Creation Page</small></div><span>→</span></button>
+  <button onclick="goPage('profiles-comments.html')"><div><b>👥 See People's Profiles & Comments</b><small>See what people are saying</small></div><span>→</span></button>
   <button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads - Choose Your Road</b><small>Road 1: $8 + Invite 10 / Road 2: $80</small></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment - Pay $8</b><small>After you create profile, pay here</small></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
 </div>
-
 <div class="hero">
   <div><span class="badge">✦ Learn • Build • Create • Earn - No Experience Needed</span></div>
   <h1>PROGRAMMING MADE EASY<br><span>By TARGET VENTURES INTERBIZ</span></h1>
@@ -103,38 +98,41 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   <a class="hero-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & THEIR COMMENTS</a>
   <a class="hero-btn3 wa-link" data-msg="Hello, I want to create my FREE profile for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20create%20my%20FREE%20profile%20for%20Programming%20Made%20Easy" target="_blank">💬 Chat On WhatsApp</a>
 </div>
-
 <div class="wrap">
-  <div class="card"><h2>💱 Price In Your Currency - Check Here</h2><p>Choose your currency on top. Here is what you will pay:</p>
+  <div class="card"><h2>💱 Price In Your Currency</h2>
   <table class="curr-table">
     <tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr>
     <tr><td><b>Start Today - Pay Only</b></td><td><b class="conv-price" data-usd="8">$8</b></td></tr>
-    <tr><td><b>Remaining Balance If You Do Not Refer</b></td><td><b class="conv-price" data-usd="72">$72</b></td></tr>
-    <tr><td><b>Referral Earning Per Extra Person - Road 1 Only</b></td><td><b class="conv-price" data-usd="2">$2</b></td></tr>
-    <tr><td><b>Sponsorship Reward - Road 1 Only - 300 People</b></td><td><b class="conv-price" data-usd="300">$300</b></td></tr>
+    <tr><td><b>Direct Earning Per Extra Person - Road 1 Only</b></td><td><b class="conv-price" data-usd="2">$2</b></td></tr>
+    <tr><td><b>Sponsorship - Road 1 Only - 300 People</b></td><td><b class="conv-price" data-usd="300">$300</b></td></tr>
   </table>
   <p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
-  <p class="small" style="margin-top:6px">Rates are approximate for guidance only. Final amount will be confirmed on WhatsApp at time of payment.</p></div>
-
-  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>We do not want you to pay for what you have not seen. First, create your own profile website <b>for free</b>.</p><ul class="check"><li><b>Click CREATE MY FREE PROFILE NOW</b> above. It will take you to Creation Page.</li><li><b>In Creation Page,</b> put your picture, your name, your WhatsApp. Copy your code.</li><li><b>Paste code in GitHub,</b> launch on Vercel. You will get your Vercel link.</li><li><b>After that,</b> go to <b>See People's Profiles & Comments</b> page to send your profile. Admin must approve it before it will show.</li></ul><p style="margin-top:10px"><b>After you see your profile online, you will know we are real. Then you pay $8 to start learning.</b></p><a class="wa-btn" style="background:#00a651" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW →</a><a class="wa-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & COMMENTS →</a><p id="homeApprovedCount" style="text-align:center;margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:800"></p></div>
-
+  <p class="small" style="margin-top:6px">Rates are approximate. Final amount will be confirmed on WhatsApp.</p></div>
+  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>Create your profile website <b>for free</b>. See it online, then pay $8 to start learning.</p><ul class="check"><li><b>Click CREATE MY FREE PROFILE NOW</b> above.</li><li>Put your picture, name, WhatsApp. Copy your code.</li><li>Paste in GitHub, launch on Vercel. You will get your link.</li><li>Go to <b>See People's Profiles & Comments</b> to send your profile. Admin must approve it.</li></ul><a class="wa-btn" style="background:#00a651" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW →</a><a class="wa-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & COMMENTS →</a><p id="homeApprovedCount" style="text-align:center;margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:800"></p></div>
   <div class="card"><h2>What You Will Learn - 3 Months</h2>
     <div class="dash-grid">
-      <div class="dash"><span>📘</span><b>MONTH 1 - Basic Summary</b><ul><li>Basic of HTML</li><li>Basic of CSS</li><li>Basic of JavaScript</li><li>Create your profile</li></ul></div>
-      <div class="dash"><span>📗</span><b>MONTH 2 - Serious Practice</b><ul><li>Build real projects</li><li>Practice every day</li><li>Fix errors with guide</li></ul></div>
-      <div class="dash"><span>📙</span><b>MONTH 3 - Become Perfect</b><ul><li>Build websites for clients</li><li>Final project</li><li>Certificate</li></ul></div>
-      <div class="dash admin"><span>🏆</span><b>$300 SPONSORSHIP - Road 1 Only</b><ul><li>Invite 300 people in 3 months</li><li>Get $300 to start business</li><li>Buy laptop / data / office</li></ul></div>
+      <div class="dash"><span>📘</span><b>MONTH 1 - Basic</b><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Create your profile</li></ul></div>
+      <div class="dash"><span>📗</span><b>MONTH 2 - Practice</b><ul><li>Build real projects</li><li>Practice every day</li></ul></div>
+      <div class="dash"><span>📙</span><b>MONTH 3 - Perfect</b><ul><li>Build websites for clients</li><li>Final project</li><li>Certificate</li></ul></div>
+      <div class="dash admin"><span>🏆</span><b>$300 SPONSORSHIP - Road 1 Only</b><ul><li>Invite 300 people in 3 months</li><li>Get $300 to start business</li></ul></div>
     </div>
   </div>
-
-  <div class="card"><h2>Choose Your Road First</h2><p><b>Road 1:</b> Pay only <b><span class="price-tag" data-usd="8">$8</span></b> + Invite 10 people. Affiliate will be created for you. Earn <span class="price-tag" data-usd="2">$2</span> per extra person. 300 people in 3 months = <span class="price-tag" data-usd="300">$300</span> Sponsorship.</p><p style="margin-top:8px"><b>Road 2:</b> Pay <b><span class="price-tag" data-usd="80">$80</span></b> total. No referral. No affiliate. No sponsorship.</p><a class="wa-btn2" href="roads.html">🛣️ See Two Roads →</a></div>
-
-  <div class="card"><h2>How It Works - 3 Steps</h2><ul class="check"><li><b>Step 1:</b> Create FREE Profile - Go to Creation Page, edit, copy, paste in GitHub, launch on Vercel.</li><li><b>Step 2:</b> Go to Profiles & Comments page, send your profile. Admin will approve. Then go to Payment Page, pay $8, register.</li><li><b>Step 3:</b> See your Dashboard - How many people registered under you, your earnings, your learning progress.</li></ul></div>
+  <div class="card"><h2>Choose Your Road</h2><p><b>Road 1:</b> Pay <b><span class="price-tag" data-usd="8">$8</span></b> + Invite 10 Direct. Earn <span class="price-tag" data-usd="2">$2</span> per extra Direct + Team Bonus up to 5 Levels. 300 people = <span class="price-tag" data-usd="300">$300</span> Sponsorship.</p><p style="margin-top:8px"><b>Road 2:</b> Pay <b><span class="price-tag" data-usd="80">$80</span></b> total. No referral. No affiliate. No sponsorship.</p><a class="wa-btn2" href="roads.html">🛣️ See Two Roads →</a></div>
+  <div class="card"><h2>💰 How You Earn - Road 1 Only</h2><p>Invite 10 Direct to qualify. Before 10, money is locked. At 10 Direct, wallet is wiped to $0 - You have paid, because you tried! After 10, all money is real. Withdraw when real reaches $10.</p>
+  <table class="earn-table">
+    <tr><td><b>Direct - You Invite</b></td><td><b>$2.00 per person</b></td></tr>
+    <tr><td><b>Level 1 - Team</b></td><td><b>$0.50 per person</b></td></tr>
+    <tr><td><b>Level 2 - Team</b></td><td><b>$0.20 per person</b></td></tr>
+    <tr><td><b>Level 3 - Team</b></td><td><b>$0.02 per person</b></td></tr>
+    <tr><td><b>Level 4 - Team</b></td><td><b>$0.002 per person</b></td></tr>
+    <tr><td><b>Level 5 - Team</b></td><td><b>$0.0002 per person</b></td></tr>
+  </table>
+  <p style="margin-top:10px"><b>Example:</b> 20 Direct = (20 - 10) x $2 = <b>$20 Real</b>. You will always see your downline up to 5th level in Dashboard.</p>
+  <div class="note"><b>300 People = Sponsorship:</b> When your total downline reaches 300, you get $300 Sponsorship.</div></div>
+  <div class="card"><h2>How It Works - 3 Steps</h2><ul class="check"><li><b>Step 1:</b> Create FREE Profile.</li><li><b>Step 2:</b> Send profile for approval. Then pay $8 on Payment Page.</li><li><b>Step 3:</b> See Dashboard - Your people, downline up to 5 levels, and earnings.</li></ul></div>
 </div>
-
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.<br>Programming Made Easy<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
 <a class="wa wa-link" data-msg="Hello Target Ventures Interbiz, I want Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%20Target%20Ventures%20Interbiz%2C%20I%20want%20Programming%20Made%20Easy" target="_blank">💬 WhatsApp Us</a>
-
 <script>
 var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"}};
 var currentCurrency="USD";
@@ -164,7 +162,6 @@ function applyReferrer(){
 function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
 document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd && dd.classList.contains('show') && !dd.contains(e.target) && !btn.contains(e.target)){ dd.classList.remove('show'); } });
 function goPage(page){ var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
-// FIXED - Check Supabase connection and show approved profiles count on homepage - Does not remove anything
 async function checkSupabaseOnHome(){
   try{
     let {data, error} = await supabaseClient.from('pme_profiles').select('id').eq('status','approved');
