@@ -96,7 +96,7 @@ iframe{width:100%;height:250px;border:1px solid #ddd;border-radius:10px;backgrou
     <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2.</p></div>
     <div class="card"><h2>💰 3. My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p></div>
     <div class="card"><h2>👥 4. People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
-    <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Groups - One Group Per Subject</h2><p>Lessons on top. Group chat below.</p><p style="font-size:13px"><b>Group 1:</b> HTML, CSS, JavaScript - Open now.</p><p style="font-size:13px"><b>Group 2:</b> Python, SQL, PHP, Java, C++ - Opens after you qualify.</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
+    <div class="card" style="border:3px solid #00a651"><h2>📚 5. My Groups - One Group Per Subject</h2><p>Lessons on top. Group chat below.</p><p style="font-size:13px"><b>Group 1:</b> HTML, CSS, JavaScript - Open now.</p><p style="font-size:13px"><b>Group 2:</b> Python, SQL, PHP, Java, C++ - Open now.</p><p id="subjectProgress" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p></div>
     <div id="subjectsList"></div>
     <div class="card"><h2>🏦 6. Pay Second Payment - To Open Group 2</h2><p>Complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today:</b> <span id="liveRateBox">1 USD = ₦1,520</span> | <b>1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page →</a></div>
   </div>
@@ -115,7 +115,7 @@ function doLogout(){ try{localStorage.removeItem('pme_current');}catch(e){} wind
 function copyMyLink(){ let t=document.getElementById('myRefLink').innerText; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Link copied!')); else alert(t); }
 var CURRENT_USER=null; window.IS_APPROVED=false; var IS_QUALIFIED=false;
 var SUBJECTS=[
-{key:"html",name:"HTML Group",emoji:"🧱",group:"Group 1 - Beginner",desc:"Complete HTML - From zero to building full pages",lessons:[
+{key:"html",name:"HTML Group",emoji:"🧱",group:"Group 1",desc:"Complete HTML - From zero to building full pages",lessons:[
 {title:"1. What is HTML? - Bones of Website",explain:"HTML is the bones. Without it, no website.",code:"<h1>Hello, My Name Is David</h1>\n<p>I am learning programming.</p>\n<button onclick=\"alert('Hello!')\">Click Me</button>"},
 {title:"2. Headings, Paragraphs & Text",explain:"h1 to h6, p, b, i. How to write text.",code:"<h1>Big Title</h1>\n<h2>Small Title</h2>\n<p>This is a <b>bold</b> paragraph.</p>"},
 {title:"3. Links & Images",explain:"a tag for links, img tag for pictures.",code:"<a href=\"https://google.com\">Go to Google</a>\n<img src=\"https://via.placeholder.com/200\" width=\"200\">"},
@@ -125,7 +125,7 @@ var SUBJECTS=[
 {title:"7. Div, Span & Layout",explain:"div = box. How to arrange page.",code:"<div style=\"background:yellow;padding:12px;\">\n<h2>Box 1</h2><p>Inside box</p>\n</div>"},
 {title:"8. Final HTML Project - My First Website",explain:"Combine all HTML. Build your full page.",code:"<h1 style=\"text-align:center;\">My First Website</h1>\n<p>I finished HTML!</p>\n<button onclick=\"alert('I did it!')\">I FINISHED HTML</button>"}
 ]},
-{key:"css",name:"CSS Group",emoji:"🎨",group:"Group 1 - Beginner",desc:"Complete CSS - Make it beautiful",lessons:[
+{key:"css",name:"CSS Group",emoji:"🎨",group:"Group 1",desc:"Complete CSS - Make it beautiful",lessons:[
 {title:"1. What is CSS? - Beauty of Website",explain:"CSS = colour, size, beauty.",code:"<h1 style=\"color:red;\">I Am Red</h1>\n<p style=\"color:blue;\">I Am Blue</p>"},
 {title:"2. Colors, Background & Text",explain:"color, background, text-align.",code:"<h1 style=\"background:yellow;color:black;text-align:center;\">Yellow Box</h1>"},
 {title:"3. Boxes - Padding, Margin, Border",explain:"padding = inside space, margin = outside space.",code:"<div style=\"background:lightblue;padding:20px;margin:20px;border:3px solid black;\">Box</div>"},
@@ -134,7 +134,7 @@ var SUBJECTS=[
 {title:"6. Buttons, Cards & Shadows",explain:"How to make beautiful button and card.",code:"<button style=\"background:#0a1a3f;color:white;padding:14px;border-radius:12px;border:none;\">CLICK ME</button>"},
 {title:"7. Final CSS Project - Beautiful Page",explain:"Combine all CSS.",code:"<div style=\"background:#0a1a3f;color:white;padding:20px;text-align:center;border-radius:14px;\"><h2>My Beautiful Page</h2><p>I finished CSS!</p></div>"}
 ]},
-{key:"js",name:"JavaScript Group",emoji:"⚡",group:"Group 1 - Beginner",desc:"Complete JavaScript - Make it work",lessons:[
+{key:"js",name:"JavaScript Group",emoji:"⚡",group:"Group 1",desc:"Complete JavaScript - Make it work",lessons:[
 {title:"1. What is JavaScript? - Brain",explain:"JS = brain. Makes page talk.",code:"<h1 id=\"t\">Hello</h1>\n<button onclick=\"document.getElementById('t').innerText='You Clicked Me!'\">Click Me</button>"},
 {title:"2. Variables - Save Name, Number",explain:"let name = David. Save things.",code:"<button onclick=\"let n=prompt('Your name?'); alert('Hello '+n)\">Tell Me Your Name</button>"},
 {title:"3. If / Else - Check Condition",explain:"If money >= 8, approve. Else pending.",code:"<button onclick=\"let a=prompt('How much did you pay?'); if(a>=8) alert('Approved'); else alert('Pending');\">Check Payment</button>"},
@@ -144,7 +144,7 @@ var SUBJECTS=[
 {title:"7. To-Do List Project",explain:"Add task, show list.",code:"<input id=\"task\" placeholder=\"Task\"><button onclick=\"alert('Task added: '+document.getElementById('task').value)\">Add Task</button>"},
 {title:"8. Final JS Project - Login Check",explain:"Combine all JS.",code:"<input id=\"u\" placeholder=\"Username\"><button onclick=\"if(document.getElementById('u').value=='') alert('Type username'); else alert('Welcome '+document.getElementById('u').value)\">LOGIN</button>"}
 ]},
-{key:"python",name:"Python Group",emoji:"🐍",group:"Group 2 - Advanced",desc:"Complete Python - Easiest language",lessons:[
+{key:"python",name:"Python Group",emoji:"🐍",group:"Group 2",desc:"Complete Python - Easiest language",lessons:[
 {title:"1. What is Python? - print()",explain:"print() shows text.",code:"# Python\nprint(\"Hello, David\")\nprint(8 * 1520)"},
 {title:"2. Variables & Numbers",explain:"name = David, money = 8*1520",code:"# Python\nname = \"David\"\nmoney = 8 * 1520\nprint(name)\nprint(money)"},
 {title:"3. If / Else in Python",explain:"Check payment.",code:"# Python\npaid = 8\nif paid >= 8:\n    print(\"Approved\")\nelse:\n    print(\"Pending\")"},
@@ -153,7 +153,7 @@ var SUBJECTS=[
 {title:"6. Calculator in Python",explain:"Build calculator.",code:"# Python\na = 8\nb = 1520\nprint(\"Total:\", a * b)"},
 {title:"7. Final Python Project - Payment Checker",explain:"Check all students.",code:"# Python\nstudents = [\"Peter\", \"Mike\", \"Promise\"]\nfor s in students:\n    print(s, \"- Paid $8\")"}
 ]},
-{key:"sql",name:"SQL Group",emoji:"🗄️",group:"Group 2 - Advanced",desc:"Complete SQL - Save data",lessons:[
+{key:"sql",name:"SQL Group",emoji:"🗄️",group:"Group 2",desc:"Complete SQL - Save data",lessons:[
 {title:"1. What is SQL? - Save Data",explain:"SQL saves in tables.",code:"SELECT * FROM pme_members;"},
 {title:"2. SELECT - See Data",explain:"See all members.",code:"SELECT name, phone FROM pme_members;"},
 {title:"3. INSERT - Add New Person",explain:"Add new member.",code:"INSERT INTO pme_members (name, phone) VALUES ('David', '0803...');"},
@@ -161,21 +161,21 @@ var SUBJECTS=[
 {title:"5. WHERE - Find One Person",explain:"Find Peter only.",code:"SELECT * FROM pme_members WHERE name='Peter';"},
 {title:"6. Final SQL - Count Money",explain:"Count total money.",code:"SELECT COUNT(*) FROM pme_members;"}
 ]},
-{key:"php",name:"PHP Group",emoji:"🐘",group:"Group 2 - Advanced",desc:"Complete PHP - Server language",lessons:[
+{key:"php",name:"PHP Group",emoji:"🐘",group:"Group 2",desc:"Complete PHP - Server language",lessons:[
 {title:"1. What is PHP? - Server",explain:"PHP runs on server.",code:"<?php\necho \"Hello David\";\n?>"},
 {title:"2. Echo & Variables",explain:"echo shows text.",code:"<?php\n$name = \"David\";\necho \"Hello \" . $name;\n?>"},
 {title:"3. If in PHP",explain:"Check payment.",code:"<?php\n$paid = 8;\nif($paid >= 8) echo \"Approved\";\nelse echo \"Pending\";\n?>"},
 {title:"4. Forms in PHP",explain:"Get name from form.",code:"<?php\n// Get name from form\n// $_POST['name']\necho \"Form received\";\n?>"},
 {title:"5. Final PHP Project",explain:"Payment checker.",code:"<?php\n$amount = 8 * 1520;\necho \"You pay N\" . $amount;\n?>"}
 ]},
-{key:"java",name:"Java Group",emoji:"☕",group:"Group 2 - Advanced",desc:"Complete Java - Android apps",lessons:[
+{key:"java",name:"Java Group",emoji:"☕",group:"Group 2",desc:"Complete Java - Android apps",lessons:[
 {title:"1. What is Java?",explain:"Java builds Android apps.",code:"// Java\nSystem.out.println(\"Hello David\");"},
 {title:"2. Variables in Java",explain:"Save name.",code:"// Java\nString name = \"David\";\nSystem.out.println(name);"},
 {title:"3. If in Java",explain:"Check payment.",code:"// Java\nint paid = 8;\nif(paid >= 8) System.out.println(\"Approved\");"},
 {title:"4. Loop in Java",explain:"Repeat.",code:"// Java\nfor(int i=1; i<=5; i++) System.out.println(\"Lesson \" + i);"},
 {title:"5. Final Java Project",explain:"Payment checker.",code:"// Java\nSystem.out.println(\"Total: \" + (8*1520));"}
 ]},
-{key:"cpp",name:"C++ Group",emoji:"💻",group:"Group 2 - Advanced",desc:"Complete C++ - Fast language",lessons:[
+{key:"cpp",name:"C++ Group",emoji:"💻",group:"Group 2",desc:"Complete C++ - Fast language",lessons:[
 {title:"1. What is C++?",explain:"C++ is fast. Games, banks.",code:"// C++\ncout << \"Hello David\" << endl;"},
 {title:"2. Variables in C++",explain:"Save number.",code:"// C++\nint money = 8 * 1520;\ncout << money << endl;"},
 {title:"3. If in C++",explain:"Check payment.",code:"// C++\nint paid = 8;\nif(paid >= 8) cout << \"Approved\";"},
@@ -195,12 +195,12 @@ function renderSubjects(){
   SUBJECTS.forEach(function(S){ totalLessons+=S.lessons.length; S.lessons.forEach(function(L,idx){ if(done.indexOf(S.key+"_"+idx)!==-1) doneCount++; }); });
   let sp=document.getElementById('subjectProgress'); if(sp) sp.textContent="You finished "+doneCount+" / "+totalLessons+" lessons - "+Math.round(doneCount/totalLessons*100)+"%";
   SUBJECTS.forEach(function(S){
-    let isGroup2 = S.group.indexOf('Group 2')!==-1; let isLocked = isGroup2 && !IS_QUALIFIED;
-    let div=document.createElement('div'); div.className='subject-card'+(isLocked?' locked-sub':'');
+    let isLocked = false;
+    let div=document.createElement('div'); div.className='subject-card';
     let doneInSubject=S.lessons.filter((L,i)=>done.indexOf(S.key+"_"+i)!==-1).length;
-    div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+(isLocked?" - 🔒 Locked":" - ✅ Open")+"</p>"+(isLocked?"<div class='note'>🔒 Locked. To open: Invite 10 people who pay OR pay remaining $72 to reach $80.</div><button class='btn btn-blue' onclick=\"goPage('payment.html')\">💳 Complete $72 To Open Group 2 →</button>":"<button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - Lessons + Group Chat ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>");
+    div.innerHTML="<div class='subject-head'><h3>"+S.emoji+" "+S.name+"</h3><span>"+doneInSubject+" / "+S.lessons.length+" done</span></div><p>"+S.desc+"</p><p style='font-size:12px;color:#666'>"+S.group+" - ✅ Open</p><button class='btn btn-blue' onclick=\"toggleSubject('"+S.key+"')\">"+(OPEN_SUBJECT===S.key?"🔼 HIDE "+S.name+" ▲":"📚 OPEN "+S.name+" - Lessons + Group Chat ▼")+"</button><div id='sub_"+S.key+"' class='"+(OPEN_SUBJECT===S.key?"":"hidden")+"'></div>";
     wrap.appendChild(div);
-    if(!isLocked && OPEN_SUBJECT===S.key){ renderSubjectContent(S); }
+    if(OPEN_SUBJECT===S.key){ renderSubjectContent(S); }
   });
 }
 function toggleSubject(key){ if(OPEN_SUBJECT===key) OPEN_SUBJECT=null; else OPEN_SUBJECT=key; renderSubjects(); if(OPEN_SUBJECT) setTimeout(()=>{ let el=document.getElementById('sub_'+key); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },100); }
@@ -256,7 +256,6 @@ function renderChatMsgs(subjectKey){
 }
 function addChatMsg(subjectKey, obj){
   let arr=getChat(subjectKey);
-  if(obj.mediaType && obj.mediaType!=='audio' && obj.media && obj.media.length>2000000){ obj.media=""; obj.text=(obj.text||"")+" [File too big to save - but shown now]"; }
   arr.push(obj); if(arr.length>50) arr=arr.slice(-50); saveChat(subjectKey, arr); renderChatMsgs(subjectKey);
 }
 function sendChat(subjectKey){
@@ -332,7 +331,7 @@ function showApproved(current, memberRow){
   document.getElementById('countTotal').innerText=total; document.getElementById('countPaid').innerText=total; document.getElementById('countTo10').innerText=total+" / 10"; document.getElementById('countTo300').innerText=total+" / 300"; document.getElementById('bar10').style.width=Math.min(100,total/10*100)+"%"; document.getElementById('bar300').style.width=Math.min(100,total/300*100)+"%";
   let earn=Math.max(0,total-10)*2; document.getElementById('walletEarn').innerText="$"+earn; document.getElementById('walletAvail').innerText="$"+earn; if(total>=300) document.getElementById('sponsorStatus').innerText="✅ Reached 300 - You qualify for $300 Sponsorship";
   let qualified=false; if(memberRow&&memberRow.group_name==='Group 2') qualified=true; if(memberRow&&parseFloat(memberRow.money_paid||0)>=80) qualified=true; if(isRoad1&&total>=10) qualified=true;
-  IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! Group 2 subjects are now open.";
+  IS_QUALIFIED=qualified; if(qualified) document.getElementById('qualifyMsg').innerText="✅ You have qualified! Group 2 is now open.";
   if(myPeople.length>0){ let html=""; myPeople.forEach((p,i)=>{ html+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+p.name+"</b><br><span style='font-size:12px;color:#666'>"+p.phone+" | "+p.road+"</span></p>"; }); document.getElementById('peopleList').innerHTML=html; }
   try{let c=localStorage.getItem('tvi_currency'); if(c&&RATES[c]) document.getElementById('currencySelect').value=c;}catch(e){} changeCurrency(); renderSubjects();
 }
