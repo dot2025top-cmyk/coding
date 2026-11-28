@@ -118,6 +118,18 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 
   <div class="card" style="border:2px solid #ffcc00"><h2>❓ Answer Questions - From Supabase</h2><p>Questions people asked in Create Profile and Profiles & Comments pages. Type your answer, click <b>SAVE ANSWER & APPROVE</b>. Everybody will see question + answer.</p><div id="pendingQuestions"><p style="font-size:13px;color:#666">Loading pending questions...</p></div></div>
 
+  <!-- NEW - GROUP 1 / GROUP 2 - Added, nothing removed -->
+  <div class="card" style="border:2px solid #0a1a3f"><h2>👥 Group 1 / Group 2 - Members - From Supabase</h2>
+  <p><b>Rule:</b> Everybody starts in <b>Group 1</b> after paying $8. To move to <b>Group 2</b>, bring 10 persons OR complete money. 1 person = $7.20. Example: 9 persons + $7.20 = Move to Group 2. If not complete, stays in Group 1 even 5 years.</p>
+  <div class="note"><b>Group 1:</b> <b id="group1Count">0</b> members &nbsp; | &nbsp; <b>Group 2:</b> <b id="group2Count">0</b> members</div>
+  <label>Add New Member To Group 1 - After Payment $8 Approved</label>
+  <input id="newMemberName" placeholder="Type member full name">
+  <input id="newMemberPhone" placeholder="Type member phone / WhatsApp">
+  <button class="btn-small btn-green" onclick="addMember()" style="padding:12px;width:100%">➕ ADD TO GROUP 1 - $8 PAID</button>
+  <div id="membersList"><p style="font-size:13px;color:#666">Loading members...</p></div>
+  <button class="btn-small btn-blue" onclick="loadMembers()">🔄 REFRESH MEMBERS</button>
+  </div>
+
   <div class="card"><h2>📊 Admin Numbers - Today</h2>
   <div class="dash-grid">
     <div class="dash"><b id="totalStudents">0</b><span>Total Students Registered</span></div>
@@ -281,6 +293,70 @@ async function approveComment(id){ await supabaseClient.from('pme_comments').upd
 async function rejectComment(id){ if(!confirm("Reject this comment?")) return; await supabaseClient.from('pme_comments').update({status:'rejected'}).eq('id',id); alert("❌ Comment Rejected."); loadSupabasePending(); }
 async function answerQuestion(id){ var ans=document.getElementById('ans_'+id).value.trim(); if(!ans){ alert("Type your answer first."); return; } await supabaseClient.from('pme_questions').update({answer:ans, status:'approved'}).eq('id',id); alert("✅ Answer Saved & Approved! Everybody will see question + answer."); loadSupabasePending(); }
 async function rejectQuestion(id){ if(!confirm("Reject this question?")) return; await supabaseClient.from('pme_questions').update({status:'rejected'}).eq('id',id); alert("❌ Question Rejected."); loadSupabasePending(); }
+// NEW - GROUP 1 / GROUP 2 FUNCTIONS - Invite + Money Mix
+async function loadMembers(){
+  try{
+    let {data:members, error} = await supabaseClient.from('pme_members').select('*').order('created_at',{ascending:false});
+    if(error) throw error;
+    let div=document.getElementById('membersList');
+    let g1=(members||[]).filter(m=>m.group_name==='Group 1').length;
+    let g2=(members||[]).filter(m=>m.group_name==='Group 2').length;
+    document.getElementById('group1Count').innerText=g1;
+    document.getElementById('group2Count').innerText=g2;
+    if(!members || members.length===0){ div.innerHTML="<p style='font-size:13px;color:#666'>No members yet. Add member after he pays $8.</p>"; return; }
+    div.innerHTML="";
+    members.forEach(m=>{
+      let d=document.createElement('div'); d.className='pending-item';
+      let badge = m.group_name==='Group 2' ? "<span class='tag'>✅ GROUP 2</span>" : "<span class='tag blue'>GROUP 1</span>";
+      let canMove = (m.invited_count>=10) || (parseFloat(m.money_paid)>=80) || ((m.invited_count*7.2 + parseFloat(m.money_paid) - 8) >= 72);
+      d.innerHTML="<b>"+m.name+"</b> "+badge+"<br><span style='font-size:12px;color:#666'>Phone: "+(m.phone||"")+" | Joined: "+new Date(m.joined_date||m.created_at).toLocaleDateString()+"</span><br><span style='font-size:13px'>Invited: <b>"+m.invited_count+" / 10</b> | Money Paid: <b>$"+parseFloat(m.money_paid||0).toFixed(2)+"</b><br>Remaining Persons: <b>"+m.remaining_persons+"</b> | Remaining Money to Complete: <b>$"+parseFloat(m.remaining_money||0).toFixed(2)+"</b></span><br><div style='margin-top:8px'><button class='btn-small btn-blue' onclick=\"addInvite("+m.id+","+m.invited_count+","+m.money_paid+")\">➕ +1 INVITE</button> <button class='btn-small btn-gold' onclick=\"addPayment("+m.id+",'"+m.name+"',"+m.phone+")\">💰 ADD PAYMENT</button> "+(canMove?"<button class='btn-small btn-green' onclick=\"moveToGroup2("+m.id+")\">🚀 MOVE TO GROUP 2</button>":"<span style='font-size:12px;color:#666'>⏳ Not yet qualified - Stays in Group 1</span>")+"</div>";
+      div.appendChild(d);
+    });
+  }catch(e){ document.getElementById('membersList').innerHTML="<p style='font-size:13px;color:red'>Could not load members: "+e.message+"</p>"; }
+}
+async function addMember(){
+  let name=document.getElementById('newMemberName').value.trim();
+  let phone=document.getElementById('newMemberPhone').value.trim();
+  if(!name){ alert("Type member name first."); return; }
+  let {error}=await supabaseClient.from('pme_members').insert([{name:name, phone:phone, group_name:'Group 1', invited_count:0, money_paid:8, remaining_persons:10, remaining_money:72, status:'active'}]);
+  if(error){ alert("Error: "+error.message); return; }
+  await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:8, payment_type:'entry', status:'approved'}]);
+  alert("✅ "+name+" added to Group 1. Paid $8.");
+  document.getElementById('newMemberName').value=""; document.getElementById('newMemberPhone').value="";
+  loadMembers();
+}
+async function addInvite(id, currentInvited, currentMoney){
+  let newInvited = currentInvited + 1;
+  let remainingPersons = Math.max(0, 10 - newInvited);
+  let remainingMoney = Math.max(0, 72 - (newInvited*7.2) - (parseFloat(currentMoney)-8));
+  // If money already covers some, adjust: remaining = 72 - invited*7.2 - (money-8)
+  await supabaseClient.from('pme_members').update({invited_count:newInvited, remaining_persons:remainingPersons, remaining_money:remainingMoney}).eq('id',id);
+  alert("✅ +1 Invite added. Now "+newInvited+" / 10. Remaining: "+remainingPersons+" persons or $"+remainingMoney.toFixed(2));
+  loadMembers();
+}
+async function addPayment(id, name, phone){
+  let amtStr=prompt("How much did "+name+" pay now? Example: 7.20 for 1 person, 57.60 for 8 persons, 72 for full.");
+  if(!amtStr) return;
+  let amt=parseFloat(amtStr); if(isNaN(amt)||amt<=0){ alert("Type correct amount."); return; }
+  let {data:cur}=await supabaseClient.from('pme_members').select('*').eq('id',id).single();
+  if(!cur) return;
+  let newMoney = parseFloat(cur.money_paid||0) + amt;
+  let invitedValue = (cur.invited_count||0)*7.2;
+  let extraMoney = newMoney - 8;
+  let totalValue = invitedValue + extraMoney;
+  let remainingMoney = Math.max(0, 72 - totalValue);
+  let remainingPersons = Math.max(0, Math.ceil(remainingMoney/7.2));
+  await supabaseClient.from('pme_members').update({money_paid:newMoney, remaining_money:remainingMoney, remaining_persons:remainingPersons}).eq('id',id);
+  await supabaseClient.from('pme_payments').insert([{name:name, phone:phone, amount:amt, payment_type:'topup', status:'approved'}]);
+  alert("✅ Payment $"+amt.toFixed(2)+" added. Total paid: $"+newMoney.toFixed(2)+". Remaining to complete: $"+remainingMoney.toFixed(2)+" ("+remainingPersons+" persons).");
+  loadMembers();
+}
+async function moveToGroup2(id){
+  if(!confirm("Move this member to Group 2? Make sure he has 10 persons OR completed money.")) return;
+  await supabaseClient.from('pme_members').update({group_name:'Group 2', moved_to_group2_date:new Date().toISOString(), remaining_persons:0, remaining_money:0}).eq('id',id);
+  alert("🚀 Moved to Group 2! Congratulations!");
+  loadMembers();
+}
 window.onload=function(){
   let current=null;
   try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
@@ -292,7 +368,7 @@ window.onload=function(){
   document.getElementById('adminName').innerText=current.name || 'Founder';
   document.getElementById('adminUser').innerText=current.username || current.email || 'founder';
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
-  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending();
+  renderStudents(); renderNumbers(); changeCurrency(); loadSupabasePending(); loadMembers();
 };
 </script>
 </body>
