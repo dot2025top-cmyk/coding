@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Two Roads - Programming Made Easy</title>
+<!-- SUPABASE LINK - FIXED -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f4f6fb;color:#111}
@@ -92,34 +99,32 @@ label{font-size:13px;font-weight:800;color:#0a1a3f}
 
 <div class="dropdown" id="dropdown">
   <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>See everything at a glance</small></div><span>→</span></button>
-  <button onclick="goPage('profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Do NOT pay first. Join WhatsApp Group.</small></div><span>→</span></button>
+  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Go to Creation Page - Edit, Copy, Launch on Vercel</small></div><span>→</span></button>
+  <button onclick="goPage('profiles-comments.html')"><div><b>👥 See People's Profiles & Comments</b><small>See what people are saying - Approved by Admin</small></div><span>→</span></button>
   <button onclick="goPage('roads.html')" class="active"><div><b>🛣️ Two Roads - Choose Your Road</b><small>Road 1: $8 + Invite 10 / Road 2: $80</small></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment - Pay $8</b><small>After you create profile, pay here</small></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
-  <button onclick="goPage('admin.html')"><div><b>🛠️ Admin Dashboard</b><small>For Admin Only</small></div><span>→</span></button>
 </div>
 
 <div class="hero">
   <div><span class="badge">✦ CHOOSE YOUR ROAD - AFTER YOU CREATE PROFILE</span></div>
   <h1>TWO ROADS<br><span>Choose One Road</span></h1>
   <p>You have already created your FREE profile. Now choose your road. Road 1 is for people who want to invite people. Road 2 is for people who do not want to invite people.</p>
+  <p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p>
 </div>
 
 <div class="wrap">
   <div class="card"><h2>💱 Price In Your Currency</h2><table class="curr-table"><tr><td><b>Normal Price</b></td><td><b class="conv-price" data-usd="80">$80</b></td></tr><tr><td><b>Start - Road 1 & Road 2</b></td><td><b class="conv-price" data-usd="8">$8</b></td></tr><tr><td><b>Remaining - Road 2 Only</b></td><td><b class="conv-price" data-usd="72">$72</b></td></tr><tr><td><b>Sponsorship - Road 1 Only - 300 People</b></td><td><b class="conv-price" data-usd="300">$300</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p></div>
 
-  <!-- ROAD 1 -->
   <div class="card" style="border:2px solid #00a651"><span class="tag">ROAD 1 - REFERRAL ROAD - AFFILIATE IS HERE ONLY</span><h2 style="margin-top:10px">Pay Only <span class="price-tag" data-usd="8">$8</span></h2>
   <ul class="check"><li>Pay <span class="price-tag" data-usd="8">$8</span> to start</li><li>Invite 10 people in Month 1 who pay <span class="price-tag" data-usd="8">$8</span></li><li>You will NOT pay the remaining <span class="price-tag" data-usd="72">$72</span> again</li><li>Learn basic of HTML, CSS, JavaScript in Month 1</li><li>Serious practice in Month 2 and Month 3</li><li>Become a perfect programmer</li><li>If you reach <b>300 people in 3 months</b>, you will get <b><span class="price-tag" data-usd="300">$300</span> Sponsorship</b> to start your business</li></ul>
 
-  <!-- AFFILIATE ONLY FOR ROAD 1 -->
   <div class="aff-box"><h2>💰 AFFILIATE - ONLY FOR ROAD 1 PEOPLE</h2><p>If you choose Road 1, we will create affiliate for you. Affiliate is NOT for Road 2 people.</p><p style="margin-top:8px"><b>How it works:</b> Once you choose Road 1, we will create your affiliate link with your WhatsApp number. You will share it. Anybody that comes through your link, we will put them in your WhatsApp Group under you.</p><p style="margin-top:8px"><b>Earnings:</b> First 10 = You qualify. After 10, you earn <b><span class="price-tag" data-usd="2">$2</span> for every extra person</b>.</p><div class="tier"><div><b>20 People</b><span>Total</span><br><b style="color:#0a1a3f"><span class="price-tag" data-usd="20">$20</span></b></div><div><b>50 People</b><span>Total</span><br><b style="color:#0a1a3f"><span class="price-tag" data-usd="80">$80</span></b></div><div><b>100 People</b><span>Total</span><br><b style="color:#0a1a3f"><span class="price-tag" data-usd="180">$180</span></b></div></div><div class="tier"><div><b>300 People</b><span>Total</span><br><b style="color:#0a1a3f"><span class="price-tag" data-usd="580">$580</span> + <span class="price-tag" data-usd="300">$300</span> Sponsorship = <span class="price-tag" data-usd="880">$880</span></b></div><div><b>Team Bonus</b><span>Extra</span><br><b style="color:#0a1a3f">$0.50 per team person</b></div><div><b>Minimum Withdrawal</b><span>Wallet</span><br><b style="color:#0a1a3f"><span class="price-tag" data-usd="10">$10</span></b></div></div><p><b>Team Bonus:</b> $0.50 for each person invited by your direct referrals, up to 2 levels. Team bonus is separate from $2 direct reward.</p></div>
 
   <div class="card"><h2>✍️ I Want Road 1 - Create Affiliate For Me</h2><p>Tap SUBMIT below. We will create your affiliate link for you and add you to your WhatsApp Group.</p><label>Your WhatsApp Number - Choose Country Code + Your Number</label><div class="flex-row"><select id="countryCode"><option value="234">🇳🇬 Nigeria +234</option><option value="233">🇬🇭 Ghana +233</option><option value="254">🇰🇪 Kenya +254</option><option value="255">🇹🇿 Tanzania +255</option><option value="256">🇺🇬 Uganda +256</option><option value="27">🇿🇦 South Africa +27</option><option value="237">🇨🇲 Cameroon +237</option><option value="1">🇺🇸 USA / Canada +1</option><option value="44">🇬🇧 UK +44</option><option value="91">🇮🇳 India +91</option><option value="92">🇵🇰 Pakistan +92</option></select><input id="waNumber" placeholder="8166560012 - Without 0, without +" inputmode="numeric"></div><p class="small">Example: Nigeria +234, then type 8166560012 (remove first 0).</p><p style="margin-top:6px">Your Full WhatsApp Number: <b id="fullNumberPreview" style="color:#0a7a3a">+234 ...</b></p><button class="wa-btn" onclick="createAffiliate()">✅ SUBMIT - CREATE AFFILIATE FOR ME - ROAD 1 →</button><div id="affResult" style="display:none;margin-top:14px;background:#e8f5e9;padding:14px;border-radius:12px"><b>🎉 Your Road 1 Affiliate Link Is Ready!</b><p style="margin-top:8px">Your WhatsApp Number: <b id="affPhoneOut"></b></p><div class="ref-link" id="refLink"></div><button onclick="copyRef()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">📋 COPY MY LINK</button><a class="wa-btn" id="shareWaBtn" href="#" target="_blank">📤 Share My Link On WhatsApp / Status</a><p style="text-align:center;margin:12px 0;font-weight:900">--- NEXT STEP - TAP THIS BUTTON ---</p><a id="joinAffiliateBtn" href="#" target="_blank" style="display:block;text-align:center;background:#ffcc00;color:#000;padding:18px;border-radius:12px;font-weight:900;font-size:16px;line-height:1.4">🙋‍♂️ PLEASE ADD ME<br>I WANT ROAD 1<br>CREATE AFFILIATE + WHATSAPP GROUP FOR ME</a><a class="wa-btn2" href="payment.html">I Have My Link - Go To Payment →</a></div></div>
   <a class="wa-btn wa-link" data-msg="Hello, I want Road 1 - Pay Only $8 - Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20Road%201%20-%20Pay%20Only%20%248%20-%20Programming%20Made%20Easy" target="_blank">💬 I Want Road 1 - Pay $8 - WhatsApp</a>
   </div>
 
-  <!-- ROAD 2 -->
   <div class="card" style="border:2px solid #e67e22"><span class="tag gold">ROAD 2 - FULL PAYMENT ROAD - NO AFFILIATE</span><h2 style="margin-top:10px">Pay <span class="price-tag" data-usd="80">$80</span> Total</h2><ul class="check"><li>Pay <span class="price-tag" data-usd="8">$8</span> to start</li><li>You do not want to refer people</li><li>In Month 2, pay remaining <span class="price-tag" data-usd="72">$72</span></li><li>Total = <span class="price-tag" data-usd="80">$80</span></li><li>Learn for 3 months: Month 1 Basic, Month 2 Practice, Month 3 Become Perfect</li><li>No affiliate. No sponsorship. Just learn and get certificate.</li></ul><a class="wa-btn wa-link" data-msg="Hello, I want Road 2 - Full Payment - $80 total for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20Road%202%20-%20Full%20Payment%20-%20%2480%20total%20for%20Programming%20Made%20Easy" target="_blank">💬 I Want Road 2 - Pay $80 Total - WhatsApp</a><a class="wa-btn2" href="payment.html">Go To Payment →</a></div>
 
   <div class="card"><h2>📊 Compare Two Roads</h2><table><tr><th>Item</th><th>Road 1</th><th>Road 2</th></tr><tr><td>Start Payment</td><td>$8</td><td>$8</td></tr><tr><td>Month 2 Payment</td><td>$0 - You invited 10</td><td>$72</td></tr><tr><td>Total</td><td>$8</td><td>$80</td></tr><tr><td>Affiliate</td><td>Yes - We create for you</td><td>No</td></tr><tr><td>Sponsorship $300</td><td>Yes - If 300 people in 3 months</td><td>No</td></tr><tr><td>Certificate</td><td>Yes - If you pass</td><td>Yes - If you pass</td></tr></table></div>
@@ -165,7 +170,7 @@ function updatePreview(){
 }
 document.getElementById('countryCode').addEventListener('change', updatePreview);
 document.getElementById('waNumber').addEventListener('input', updatePreview);
-function createAffiliate(){
+async function createAffiliate(){
   let code=document.getElementById('countryCode').value;
   let raw=document.getElementById('waNumber').value.replace(/\D/g,'').replace(/^0+/,'');
   if(!raw || raw.length < 7){ alert('Please type your WhatsApp number. Example: If you are Nigeria, choose +234, then type 8166560012 (without 0)'); return; }
@@ -179,6 +184,11 @@ function createAffiliate(){
   document.getElementById('shareWaBtn').href='https://wa.me/?text='+encodeURIComponent('Hello! Learn Programming Made Easy by Target Ventures Interbiz. Create your FREE profile first, then pay only $8 to start. I was invited by WhatsApp Number: '+fullWithPlus+'. Check it here: '+link);
   document.getElementById('joinAffiliateBtn').href='https://wa.me/2348166560012?text='+encodeURIComponent('Hello Target Ventures Interbiz, PLEASE ADD ME. I WANT ROAD 1 FOR PROGRAMMING MADE EASY. CREATE AFFILIATE + WHATSAPP GROUP FOR ME. My WhatsApp Number is '+fullWithPlus+'. My Affiliate Link is '+link+'. Please create a WhatsApp Group for me.');
   try{ localStorage.setItem('tvi_aff_wa', fullNumber); }catch(e){}
+  // FIXED - Also save Road 1 choice to Supabase - Will not break if fails
+  try{
+    await supabaseClient.from('pme_profiles').insert([{name:'Road 1 - '+fullWithPlus, link:link, comment:'Chose Road 1 - Affiliate created - Phone: '+fullWithPlus, status:'pending'}]);
+    document.getElementById('supaStatus').innerText="✅ Connected to Supabase - Road 1 saved";
+  }catch(e){ /* Keep local, do not break */ }
   alert('Your Road 1 Affiliate Link is ready! Your link uses your WhatsApp Number: '+fullWithPlus);
 }
 function copyRef(){
@@ -193,7 +203,8 @@ window.onload=function(){
   try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
   updatePreview(); changeCurrency();
   if(referrerNumber) applyReferrer();
+  try{ supabaseClient.from('pme_profiles').select('id').limit(1).then(()=>{ document.getElementById('supaStatus').innerText="✅ Connected to Supabase"; }).catch(()=>{ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate."; }); }catch(e){}
 };
 </script>
 </body>
-                                                                                                                                                                                </html>
+</html>
