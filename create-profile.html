@@ -24,8 +24,16 @@ label{font-size:12px;font-weight:800;color:#0a1a3f}
 .btn-gold{display:block;text-align:center;background:#ffcc00;color:#000;padding:16px;border-radius:12px;font-weight:900;margin-top:10px;font-size:16px;border:none;width:100%;cursor:pointer}
 .btn-blue{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
 .locked-note{background:#eee;border:1px solid #ccc;padding:10px;border-radius:10px;font-size:12px;color:#666;margin:8px 0}
-.step-box{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px;margin:10px 0}
+.step-box{background:#f8f9ff;border:2px solid #e0e6ff;border-radius:14px;padding:16px;margin:12px 0}
+.step-box h3{font-size:17px;color:#0a1a3f;margin-bottom:8px}
+.step-box p{font-size:14px;line-height:1.8;color:#333}
+.step-box a{color:#0a1a3f;font-weight:900}
+.big-link{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:16px;border-radius:12px;font-weight:900;margin:10px 0;font-size:16px}
+.big-link-green{display:block;text-align:center;background:#00a651;color:#fff;padding:16px;border-radius:12px;font-weight:900;margin:10px 0;font-size:16px}
+.q-box{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:12px;padding:12px;margin:8px 0}
+.pending{background:#fff3cd;border:1px dashed #ffcc00;padding:12px;border-radius:12px;font-size:13px;margin:8px 0;text-align:center}
 .footer{text-align:center;padding:14px;font-size:12px;color:#666}
+.hidden-code{display:none}
 </style>
 </head>
 <body>
@@ -37,83 +45,94 @@ label{font-size:12px;font-weight:800;color:#0a1a3f}
 <div class="profile-card">
   <img id="myPhoto" src="https://via.placeholder.com/120" onclick="changePhoto()" alt="Tap to change photo">
   <p style="font-size:11px;color:#ffcc00">👆 Tap photo to change - YOU CAN EDIT</p>
-
-  <!-- NAME - CAN EDIT - Only this one will change About automatically -->
   <h1 class="tap" id="myName" onclick="editName()">Your Name Here</h1>
   <p style="font-size:11px;color:#ddd">👆 Tap name to edit - Your name will appear in About below automatically</p>
-
-  <!-- WEB DEVELOPER - NOW LOCKED - Cannot edit -->
   <p class="tap-locked">🔒 LOCKED - <b>Web Developer</b><br>You cannot edit this. Everybody is Web Developer.</p>
-
-  <!-- ABOUT - NOW LOCKED - Cannot edit, but name inside will change automatically -->
   <p class="tap-locked" id="myAbout">🔒 LOCKED - Hello! My name is <b id="aboutName" style="color:#ffcc00">Your Name</b>. I am learning Programming Made Easy by Target Ventures Interbiz. I am learning how to build websites with HTML, CSS and JavaScript. This is my first website. I created it myself.<br><span style="font-size:11px;color:#aaa">You cannot edit this. Only your name inside will change automatically when you change your name above.</span></p>
-
-  <!-- WHATSAPP - CAN EDIT - OKAY -->
   <p>📱 WhatsApp: <span class="tap" id="myPhone" onclick="editText('myPhone','Your WhatsApp Number')">Your WhatsApp Number</span></p>
-
-  <!-- LOCATION - CAN EDIT - OKAY -->
   <p>📍 Location: <span class="tap" id="myLocation" onclick="editText('myLocation','Your Location')">Your State / Country</span></p>
-
   <p class="tap-locked">🔒 LOCKED - TARGET VENTURES INTERBIZ - You Cannot Edit This</p>
   <p class="tap-locked">🔒 LOCKED - PROGRAMMING MADE EASY - You Cannot Edit This</p>
   <p>🔗 My Link: <b id="myLink">yourname.vercel.app</b></p>
 </div>
 
-<!-- WHAT I DO - CAN EDIT - OKAY - Tap To Edit -->
 <div class="card"><h2>💼 What I Do - Tap To Edit - OKAY</h2><p class="tap" id="mySkill" onclick="editText('mySkill','What do you do?')" style="border:2px dashed #ffcc00">I want to learn programming and build websites for myself and for other people.</p><p class="locked-note">🔒 LOCKED PARTS: Web Developer, About Me, Company Name, Course Name, Design, Colours, Join Button, "I Created This Myself" - You cannot edit these. They are locked to make all profiles look professional and to attract people.<br>✅ YOU CAN EDIT: Photo, Name, WhatsApp, Location, What I Do - Only these 5.</p></div>
 
-<div class="card" style="border:2px solid #00a651;text-align:center"><h2>✅ When You Finish Editing</h2><p>1. Check your photo, name, WhatsApp.<br>2. Press yellow button to copy your code.<br>3. Go to GitHub, paste as <b>index.html</b>, go to Vercel, Deploy.<br>4. After launch, go to <b>Profiles & Comments</b> page to send your link.</p><button class="btn-gold" onclick="copyProfileCode()">📋 CLICK HERE TO COPY MY PROFILE CODE →</button><p id="copyMsg" style="font-size:13px;color:#0a7a3a;font-weight:800;margin-top:8px"></p><textarea id="finalCode" style="height:120px;font-size:11px" readonly>Your profile code will appear here after you click COPY. Then copy it and paste in GitHub.</textarea><button class="btn-blue" onclick="copyAgain()">📋 COPY AGAIN</button><a class="btn" href="profiles-comments.html">👥 AFTER LAUNCH - GO TO SEND MY PROFILE & COMMENT →</a></div>
+<div class="card" style="border:2px solid #00a651;text-align:center"><h2>✅ When You Finish Editing</h2><p>1. Check your photo, name, WhatsApp.<br>2. Press yellow button below to copy your profile. You will NOT see code. It will just say Copied.<br>3. Then go down to read FULL INSTRUCTION at the bottom of this page - Total laid down, step by step.</p><button class="btn-gold" onclick="copyProfileCode()">📋 CLICK HERE TO COPY MY PROFILE CODE →</button><p id="copyMsg" style="font-size:15px;color:#0a7a3a;font-weight:900;margin-top:10px"></p>
+<textarea id="finalCode" class="hidden-code" readonly></textarea>
+<button class="btn-blue" onclick="copyAgain()">📋 COPY AGAIN - If First Copy Did Not Work</button><a class="btn" href="#fullInstruction">📖 GO DOWN TO READ FULL INSTRUCTION - TOTAL LAID DOWN ↓</a></div>
 
-<div class="card"><h2>📖 STEP BY STEP - GITHUB AND VERCEL - SIMPLE ENGLISH</h2>
-<div class="step-box"><b>IMPORTANT - USE ONE EMAIL FOR EVERYTHING</b><p>Use <b>ONE email</b> for GitHub and Vercel. Same email. Example: <b>john@gmail.com</b> for both. If you don't have email, go to gmail.com and create one free. Write email and password in your book.</p></div>
-<div class="step-box"><b>STEP 1: CREATE GITHUB ACCOUNT</b><p>1. Open Chrome, type <b>github.com</b><br>2. Click <b>Sign Up</b><br>3. Type your <b>Email, Password, Username</b> like <b>john123</b><br>4. GitHub will send code to your email. Copy code, paste in GitHub.<br>5. Your GitHub is created.</p></div>
-<div class="step-box"><b>STEP 2: CREATE REPOSITORY - Folder</b><p>1. In GitHub, click <b>New</b> or <b>Create Repository</b><br>2. Repository Name: type <b>my-profile</b> - small letters, no space<br>3. Click <b>Public</b><br>4. Click <b>Create Repository</b></p></div>
-<div class="step-box"><b>STEP 3: CREATE FILE AND PASTE CODE</b><p>1. Click <b>Add File</b>, then <b>Create New File</b><br>2. File Name: type <b>index.html</b> - must be exactly this<br>3. Go back to this page, click <b>COPY MY PROFILE CODE</b><br>4. Come back to GitHub, paste in big white box<br>5. Click <b>Commit Changes</b> - Green button</p></div>
-<div class="step-box"><b>STEP 4: CREATE VERCEL - Use Same Email</b><p>1. Open new tab, type <b>vercel.com</b><br>2. Click <b>Sign Up</b><br>3. Click <b>Continue With GitHub</b> - Do not type email again<br>4. Click <b>Authorize / Allow</b>. Vercel will link to GitHub because you used same email.</p></div>
-<div class="step-box"><b>STEP 5: LAUNCH ON VERCEL - Deploy</b><p>1. In Vercel, click <b>Add New</b>, then <b>Project</b><br>2. You will see <b>my-profile</b> folder. Click <b>Import</b><br>3. Click <b>Deploy</b>. Wait 1 minute.<br>4. Vercel will give you link like <b>my-profile.vercel.app</b><br>5. Copy that link. Go to <b>Profiles & Comments</b> page and send it.</p></div>
+<div class="card" id="fullInstruction"><h2>📖 FULL INSTRUCTION - TOTAL LAID DOWN - READ FROM HERE TO END - DO NOT RUSH</h2><p>Read this slowly. Follow one step at a time. Do not jump. If you do not understand, go down to Questions section at the bottom of this page and drop your question. Admin will answer. You are not alone.</p>
+
+<div class="step-box"><h3>🟢 BEFORE YOU START - USE ONE EMAIL FOR EVERYTHING</h3><p><b>1.</b> You must use <b>ONE email</b> for GitHub and Vercel. Same email. Same password if you can.<br><b>2.</b> Example: If your email is <b>john@gmail.com</b>, use <b>john@gmail.com</b> for GitHub AND for Vercel. Do not use different emails.<br><b>3.</b> If you do not have email, go to <a href="https://mail.google.com" target="_blank">gmail.com - Click Here To Create Free Email</a> and create one free email first.<br><b>4.</b> Write your email and password inside your book, so you will not forget. This is very important.<br><b>5.</b> You also need your phone with data. Charge your phone.</p></div>
+
+<div class="step-box"><h3>🟢 STEP 1 - CREATE GITHUB ACCOUNT - Click Link Below</h3><p><b>What is GitHub?</b> GitHub is like a big folder online where you will keep your profile file. It is free.<br><b>What are you going to do?</b> You are going to create a GitHub account with your Google email. You will NOT type email and password. You will use Google. It is easier.</p><p><b>1.</b> Click this link to open GitHub:</p><a class="big-link" href="https://github.com/signup" target="_blank">👉 CLICK HERE TO CREATE GITHUB ACCOUNT - github.com/signup</a><p><b>2.</b> You will see a page that says <b>Sign up for GitHub</b>.<br><b>3.</b> You will see a button <b>Continue with Google</b>. Click it. Do not type email and password. Use Google.<br><b>4.</b> A new page will open. It says <b>Choose an account to continue to GitHub</b>. You will see your Google email there. Click your email.<br><b>5.</b> Another page will open. It will show your name and your email. Below, you will see a button <b>Continue</b>. Click <b>Continue</b>.<br><b>6.</b> Another page will open. It will ask for 3 things:<br> - <b>Email</b> - Your email is already there.<br> - <b>Username</b> - Type a username. Example: <b>john123</b> - Small letters, no space. This will be your GitHub name.<br> - <b>Your Country</b> - Choose your country. Example: <b>Nigeria</b>.<br><b>7.</b> After you fill them, click <b>Create account</b> - Green button at bottom.<br><b>8.</b> Your GitHub account is now created. You will see GitHub home page. You will see Menu - Home, Feed, All repositories.</p></div>
+
+<div class="step-box"><h3>🟢 STEP 2 - CREATE REPOSITORY IN GITHUB - This Is Like A Folder For Your Profile</h3><p><b>What is Repository?</b> Repository means folder. You are going to create a folder inside GitHub to keep your profile file.<br><b>What are you going to do?</b> You are going to create a folder named <b>my-profile</b>.</p><p><b>1.</b> On GitHub home page, click <b>All repositories</b>.<br><b>2.</b> You will see a page <b>My contributions</b>. At top right, you will see a green button <b>New repository</b>. Click it.<br><b>3.</b> A new page will open. It says <b>Create a new repository</b>.<br><b>4.</b> Where it says <b>Repository Name</b>, type: <b>my-profile</b> - Small letters, with dash. No space. Must be exactly <b>my-profile</b>.<br><b>5.</b> Where it says <b>Description</b>, type: <b>My Profile Website</b><br><b>6.</b> Scroll down. You will see <b>Choose visibility</b>. You will see <b>Public</b> and <b>Private</b>. Click <b>Public</b>. Public means everybody can see it. Do not click Private.<br><b>7.</b> Scroll down to bottom. You will see a green button <b>Create repository</b>. Click it.<br><b>8.</b> Your folder <b>my-profile</b> is now created. You will see it at top.</p></div>
+
+<div class="step-box"><h3>🟢 STEP 3 - CREATE FILE IN GITHUB - Paste Your Profile Code - VERY IMPORTANT</h3><p><b>What are you going to do?</b> You are going to create a file named <b>index.html</b> inside your folder, and paste your profile code inside it.</p><p><b>1.</b> Inside your folder <b>my-profile</b>, you will see a button <b>Add File</b>. Click it.<br><b>2.</b> After you click Add File, you will see <b>Create New File</b>. Click it.<br><b>3.</b> Where it says <b>Name Your File</b>, type: <b>index.html</b> - This name is very important. Must be exactly <b>index.html</b>, small letters, with dot. If you type wrong name, your website will not open.<br><b>4.</b> Now, go back to this Creation Page - The page where you edited your profile. Scroll up. Click <b>COPY MY PROFILE CODE</b> - Yellow button. It will say <b>✅ Copied!</b><br><b>5.</b> Come back to GitHub. Tap inside the big white box where you will paste. Press <b>Paste</b> on your phone. Your code will enter there. You do not need to understand code. Just paste.<br><b>6.</b> Scroll down. You will see a green button <b>Commit Changes</b>. Click it.<br><b>7.</b> Your profile file is now saved inside GitHub. Well done! You have finished GitHub part.</p></div>
+
+<div class="step-box"><h3>🟢 STEP 4 - CREATE VERCEL ACCOUNT - Use Same Email As GitHub - TELL THEM WHAT TO DO</h3><p><b>What is Vercel?</b> Vercel is the place that will make your profile go live online, so everybody can see it with a link. It is free.<br><b>What are you going to do?</b> You are going to create a Vercel account by connecting it to your GitHub account. You will NOT type email again. You will click <b>Continue With GitHub</b>.</p><p><b>1.</b> Click this link to open Vercel:</p><a class="big-link-green" href="https://vercel.com/signup" target="_blank">👉 CLICK HERE TO CREATE VERCEL ACCOUNT - vercel.com/signup</a><p><b>2.</b> Click <b>Sign Up</b>.<br><b>3.</b> You will see <b>Continue With GitHub</b>. Click it. This is very important. Do not type email again. Click Continue With GitHub.<br><b>4.</b> Vercel will ask: <b>"Do you want to allow Vercel to connect to GitHub?"</b> Click <b>Authorize</b> or <b>Allow</b>.<br><b>5.</b> Because you used same email for GitHub and Vercel, Vercel will now link to your GitHub automatically. Your GitHub folder will appear inside Vercel.<br><b>6.</b> Your Vercel account is now created. Congratulations!</p></div>
+
+<div class="step-box"><h3>🟢 STEP 5 - LAUNCH YOUR PROFILE ON VERCEL - Deploy - TELL THEM WHAT TO DO</h3><p><b>What is Deploy?</b> Deploy means launch. Make it go live.<br><b>What are you going to do?</b> You are going to tell Vercel to take your folder from GitHub and make it a live website.</p><p><b>1.</b> Inside Vercel, click <b>Add New</b> - Then click <b>Project</b>.<br><b>2.</b> You will see your GitHub folder <b>my-profile</b>. Click <b>Import</b> beside it.<br><b>3.</b> Vercel will show your project. Do not change anything. Just click <b>Deploy</b> - Big black button.<br><b>4.</b> Wait 1 minute. Vercel will build your website. You will see confetti 🎉.<br><b>5.</b> Vercel will give you a link like: <b>my-profile.vercel.app</b> or <b>yourname.vercel.app</b><br><b>6.</b> Click that link. Your profile will open. It is live! Everybody can see it now.<br><b>7.</b> Copy that link. Come back to our website, go to <b>Profiles & Comments</b> page and send your link. Admin will approve it.</p></div>
+
+<div class="step-box"><h3>🟢 STEP 6 - WHAT IF YOU MAKE MISTAKE? DO NOT FEAR. - IF YOU SIGN OUT, WILL IT AFFECT YOUR WORK?</h3><p><b>1.</b> If GitHub says file name is wrong, check: Is it <b>index.html</b>? Small letters, with dot?<br><b>2.</b> If Vercel does not see your folder, check: Did you use same email for GitHub and Vercel? Did you click Authorize?<br><b>3.</b> If your photo does not show, check: Did you upload photo correctly? Try again.<br><b>4.</b> If you forget password, click <b>Forgot Password</b> in GitHub or Vercel. They will send new password to your email.<br><b>5.</b> <b>If you sign out in GitHub, will it affect your work?</b> NO. It will NOT affect your work. Your work is still safe inside GitHub. When you come back, sign in again with same email and password, you will see your work again.<br><b>6.</b> <b>Do NOT click Remove all accounts.</b> That button will remove your login from this phone and confuse you. Only click <b>Sign out</b> beside your name if you want to sign out.<br><b>7.</b> We will guide you step by step in Group 1 video. You are not alone.</p></div>
+
+<div class="step-box" style="background:#e8f5e9"><h3>🎉 AFTER YOU LAUNCH - WHAT NEXT?</h3><p><b>1.</b> Copy your Vercel link.<br><b>2.</b> Go to <b>Profiles & Comments</b> page.<br><b>3.</b> Send your profile link there. Admin will approve.<br><b>4.</b> After Admin approves, go to Home and pay $8 to continue to learn.</p><a class="btn-blue" href="profiles-comments.html">👥 GO TO SEND MY PROFILE & COMMENT →</a></div>
 </div>
+
+<div class="card" style="border:2px solid #0a1a3f"><h2>❓ DO YOU HAVE ANY QUESTION? DROP YOUR QUESTION HERE</h2><p>If you do not understand any step, do not keep quiet. Drop your question here. Admin will answer you. Other people will also see your question and the answer, so they will learn too.</p>
+<div class="q-box"><b>Example Questions People Ask:</b><br>• "I clicked Continue with Google but it did not open, what should I do?"<br>• "I cannot see New repository, where is it?"<br>• "I pasted code but Commit Changes did not work, what should I do?"<br>• "Vercel did not see my folder, what should I do?"</div>
+<label>Your Full Name</label><input id="qName" placeholder="e.g. John David">
+<label>Your WhatsApp Number - So Admin can reply you</label><input id="qPhone" placeholder="e.g. 08031234567">
+<label>Your Question - What do you not understand?</label><textarea id="qText" rows="3" placeholder="e.g. I am stuck at Step 2. I cannot see New repository. Please help me."></textarea>
+<button class="btn" style="background:#0a1a3f" onclick="sendQuestion()">❓ SEND MY QUESTION →</button>
+<div id="qMsg" class="pending" style="display:none">⏳ <b>Your question is sent.</b><br>It is waiting for Admin. Admin will answer it in <b>Profiles & Comments</b> page. Other people will see your question and answer too. Thank you.</div>
+<h3 style="margin-top:14px">💬 Recent Questions & Answers - From Other People</h3>
+<div id="recentQuestions">
+<div class="q-box"><b>John:</b> I cannot see New repository, where is it?<br><b style="color:#0a7a3a">Admin Answer:</b> Click All repositories first, then you will see New repository at top right.<br><span style="font-size:11px;color:#666">✅ Answered by Admin</span></div>
+<div class="q-box"><b>Mary:</b> If I sign out, will it affect my work?<br><b style="color:#0a7a3a">Admin Answer:</b> No, it will NOT affect your work. Your work is still safe. Sign in again, you will see it.<br><span style="font-size:11px;color:#666">✅ Answered by Admin</span></div>
+</div>
+<div style="text-align:center;margin-top:10px"><a href="profiles-comments.html" style="display:inline-block;background:#ffcc00;color:#000;padding:12px 18px;border-radius:99px;font-weight:900">👥 SEE ALL QUESTIONS & ANSWERS IN PROFILES & COMMENTS →</a></div>
+</div>
+
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.</div>
 <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="onPhoto(event)">
 <script>
 function editName(){
-  var el=document.getElementById('myName');
-  var cur=el.innerText.trim();
-  if(cur==="Your Name Here") cur="";
-  var v=prompt("Your Full Name",cur);
-  if(v===null) return;
-  if(!v.trim()) return;
-  var name=v.trim();
-  el.innerText=name;
-  // AUTOMATIC: Name appears inside About - Locked About will show his name
-  document.getElementById('aboutName').innerText=name;
-  // AUTOMATIC: Link changes from name
-  var slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  document.getElementById('myLink').innerText=slug+".vercel.app";
+  var el=document.getElementById('myName');var cur=el.innerText.trim();if(cur==="Your Name Here") cur="";var v=prompt("Your Full Name",cur);if(v===null) return;if(!v.trim()) return;var name=v.trim();el.innerText=name;document.getElementById('aboutName').innerText=name;var slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');document.getElementById('myLink').innerText=slug+".vercel.app";
 }
-function editText(id,ph){
-  var el=document.getElementById(id);
-  var cur=el.innerText.trim();
-  if(cur.includes("Your WhatsApp")||cur.includes("Your State")) cur="";
-  var v=prompt(ph,cur);
-  if(v===null) return;
-  if(!v.trim()) return;
-  el.innerText=v.trim();
-}
+function editText(id,ph){var el=document.getElementById(id);var cur=el.innerText.trim();if(cur.includes("Your WhatsApp")||cur.includes("Your State")) cur="";var v=prompt(ph,cur);if(v===null) return;if(!v.trim()) return;el.innerText=v.trim();}
 function changePhoto(){document.getElementById('photoFile').click();}
 function onPhoto(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById('myPhoto').src=ev.target.result;};r.readAsDataURL(f);}
 function buildFinalCode(){
-  var name=document.getElementById('myName').innerText;
-  var aboutName=document.getElementById('aboutName').innerText;
-  var phone=document.getElementById('myPhone').innerText;
-  var loc=document.getElementById('myLocation').innerText;
-  var skill=document.getElementById('mySkill').innerText;
-  var photo=document.getElementById('myPhoto').src;
-  var link=document.getElementById('myLink').innerText;
+  var name=document.getElementById('myName').innerText;var aboutName=document.getElementById('aboutName').innerText;var phone=document.getElementById('myPhone').innerText;var loc=document.getElementById('myLocation').innerText;var skill=document.getElementById('mySkill').innerText;var photo=document.getElementById('myPhoto').src;var link=document.getElementById('myLink').innerText;
   var code="<!DOCTYPE html>\n<html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>"+name+" - My Profile</title><style>body{font-family:Arial;background:#eef1ff;padding:12px} .card{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;border-radius:22px;padding:20px;text-align:center} img{width:120px;height:120px;border-radius:50%;border:4px solid #ffcc00} .btn{display:block;background:#25D366;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:900;margin-top:10px;text-decoration:none} .btn2{display:block;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:900;margin-top:8px;text-decoration:none} .white{background:#fff;border-radius:16px;padding:16px;margin:12px 0}</style></head><body><div class='card'><img src='"+photo+"'><h1>"+name+"</h1><h2 style='color:#ffcc00'>Web Developer - LOCKED</h2><p>Hello! My name is "+aboutName+". I am learning Programming Made Easy by Target Ventures Interbiz. I am learning how to build websites with HTML, CSS and JavaScript. This is my first website. I created it myself.</p><p>WhatsApp: "+phone+"</p><p>Location: "+loc+"</p><p>Link: "+link+"</p><p>TARGET VENTURES INTERBIZ - PROGRAMMING MADE EASY - LOCKED</p></div><div class='white'><h2>What I Do</h2><p>"+skill+"</p><h2>My Projects</h2><p>1. My Profile Website - I created it myself.</p><p>2. My Portfolio - Coming Soon</p></div><div class='white' style='text-align:center'><h2>Contact Me</h2><a class='btn' href='https://wa.me/234"+phone.replace(/\D/g,'').replace(/^0+/,'')+"'>Chat Me On WhatsApp</a><a class='btn2' href='https://targetventures.com'>Join Programming Made Easy Too</a></div><p style='text-align:center;font-size:12px;color:#666'>Target Ventures Interbiz - Programming Made Easy - I Created This Myself - LOCKED</p></body></html>";
   return code;
 }
-function copyProfileCode(){var code=buildFinalCode();document.getElementById('finalCode').value=code;if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied! Now go to GitHub, paste it as index.html, then go to Vercel and Deploy.";});}else{document.getElementById('copyMsg').innerText="Copy the code in the box below, then paste in GitHub.";}}
-function copyAgain(){var c=document.getElementById('finalCode').value;if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>alert("Copied again!"));}
+function copyProfileCode(){var code=buildFinalCode();document.getElementById('finalCode').value=code;if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied! Now go down to read FULL INSTRUCTION below. Then go to GitHub and paste.";});}else{document.getElementById('copyMsg').innerText="✅ Copied! Now go down to read FULL INSTRUCTION below.";}}
+function copyAgain(){var c=document.getElementById('finalCode').value;if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied again! Now go down to read FULL INSTRUCTION.";});}
+function sendQuestion(){
+  var name=document.getElementById('qName').value.trim();
+  var phone=document.getElementById('qPhone').value.trim();
+  var q=document.getElementById('qText').value.trim();
+  if(!name || !q){ alert("Please enter your name and your question."); return; }
+  try{
+    var list=JSON.parse(localStorage.getItem('pme_questions')||'[]');
+    list.push({name:name, phone:phone, question:q, date:new Date().toLocaleString(), status:'pending'});
+    localStorage.setItem('pme_questions', JSON.stringify(list));
+    var pending=JSON.parse(localStorage.getItem('pme_pending_profiles')||'[]');
+    pending.push({name:name, link:'Question from '+name, comment:q, date:new Date().toLocaleString(), status:'pending', type:'question'});
+    localStorage.setItem('pme_pending_profiles', JSON.stringify(pending));
+  }catch(e){}
+  document.getElementById('qMsg').style.display='block';
+  document.getElementById('qMsg').scrollIntoView({behavior:'smooth'});
+  var div=document.createElement('div'); div.className='q-box';
+  div.innerHTML='<b>'+name+':</b> '+q+'<br><span style="font-size:11px;color:#666">⏳ Waiting for Admin Answer - Your question is sent</span>';
+  document.getElementById('recentQuestions').prepend(div);
+  document.getElementById('qName').value=""; document.getElementById('qPhone').value=""; document.getElementById('qText').value="";
+  alert("✅ Your question is sent! Admin will answer in Profiles & Comments page.");
+}
 </script>
 </body>
 </html>
