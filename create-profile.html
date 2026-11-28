@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create My Free Profile - Programming Made Easy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef1ff;color:#111;padding:12px}
+.top{background:#0a1a3f;color:#fff;padding:14px;text-align:center;border-radius:14px}
+.top b{color:#ffcc00}
+.hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:20px;text-align:center;border-radius:16px;margin:12px 0}
+.hero h1{font-size:24px}.hero h1 span{color:#ffcc00}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{font-size:19px;color:#0a1a3f}.card p{font-size:14px;line-height:1.7;color:#333}
+.profile-card{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;border-radius:22px;padding:20px;text-align:center}
+.profile-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;background:#fff;cursor:pointer}
+.tap{cursor:pointer;border:2px dashed #ffcc00;border-radius:8px;padding:4px 8px;min-height:28px;background:rgba(255,255,255,.08);display:block;margin:6px 0}
+.tap-locked{border:2px solid #999;background:#333;color:#ccc;padding:6px 8px;border-radius:8px;font-size:12px;margin:6px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
+label{font-size:12px;font-weight:800;color:#0a1a3f}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:10px;border:none;width:100%;cursor:pointer}
+.btn-gold{display:block;text-align:center;background:#ffcc00;color:#000;padding:16px;border-radius:12px;font-weight:900;margin-top:10px;font-size:16px;border:none;width:100%;cursor:pointer}
+.btn-blue{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.btn-white{display:block;text-align:center;background:#fff;color:#0a1a3f;padding:12px;border-radius:12px;font-weight:900;margin-top:8px;border:1px solid #ddd}
+.locked-note{background:#eee;border:1px solid #ccc;padding:10px;border-radius:10px;font-size:12px;color:#666;margin:8px 0}
+.step-box{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px;margin:10px 0}
+.footer{text-align:center;padding:14px;font-size:12px;color:#666}
+</style>
+</head>
+<body>
+<div class="top"><b>TARGET VENTURES INTERBIZ</b><br>Programming Made Easy</div>
+<div class="hero"><h1>CREATE MY FREE PROFILE<br><span>On Our Website - Easy Way</span></h1><p>Tap your photo, name, WhatsApp to edit. You will see your profile live below. When you finish, click <b>COPY MY PROFILE CODE</b>, paste in GitHub, launch on Vercel.</p><a href="index.html" style="display:inline-block;background:#fff;color:#0a1a3f;padding:10px 18px;border-radius:99px;font-weight:900;margin-top:10px">🏠 Back To Home</a></div>
+
+<div class="card"><h2>👀 Your Profile Preview - Tap To Edit Yellow Dotted Parts</h2><p>Yellow dotted = YOU CAN EDIT. Grey = LOCKED, you cannot edit.</p></div>
+
+<div class="profile-card">
+  <img id="myPhoto" src="https://via.placeholder.com/120" onclick="changePhoto()" alt="Tap to change photo">
+  <p style="font-size:11px;color:#ffcc00">👆 Tap photo to change - YOU CAN EDIT</p>
+  <h1 class="tap" id="myName" onclick="editText('myName','Your Full Name')">Your Name Here</h1>
+  <p class="tap" id="myGoal" onclick="editText('myGoal','What do you want to become?')" style="color:#ffcc00">Web Developer</p>
+  <p class="tap" id="myAbout" onclick="editText('myAbout','Write about yourself')">Hello! My name is Your Name. I am learning Programming Made Easy by Target Ventures Interbiz. I am learning how to build websites with HTML, CSS and JavaScript. This is my first website. I created it myself.</p>
+  <p>📱 WhatsApp: <span class="tap" id="myPhone" onclick="editText('myPhone','Your WhatsApp Number')">Your WhatsApp Number</span></p>
+  <p>📍 Location: <span class="tap" id="myLocation" onclick="editText('myLocation','Your Location')">Your State / Country</span></p>
+  <p class="tap-locked">🔒 LOCKED - TARGET VENTURES INTERBIZ - You Cannot Edit This</p>
+  <p class="tap-locked">🔒 LOCKED - PROGRAMMING MADE EASY - You Cannot Edit This</p>
+  <p>🔗 My Link: <b id="myLink">yourname.vercel.app</b></p>
+</div>
+
+<div class="card"><h2>💼 What I Do - Tap To Edit</h2><p class="tap" id="mySkill" onclick="editText('mySkill','What do you do?')" style="border:2px dashed #ffcc00">I want to learn programming and build websites for myself and for other people.</p><p class="locked-note">🔒 LOCKED PARTS: Company Name, Course Name, Design, Colours, Join Button, "I Created This Myself" - You cannot edit these. They are locked to make all profiles look professional and to attract people.</p></div>
+
+<div class="card" style="border:2px solid #00a651;text-align:center"><h2>✅ When You Finish Editing</h2><p>1. Check your photo, name, WhatsApp.<br>2. Press yellow button to copy your code.<br>3. Go to GitHub, paste as <b>index.html</b>, go to Vercel, Deploy.<br>4. After launch, go to <b>Profiles & Comments</b> page to send your link.</p><button class="btn-gold" onclick="copyProfileCode()">📋 CLICK HERE TO COPY MY PROFILE CODE →</button><p id="copyMsg" style="font-size:13px;color:#0a7a3a;font-weight:800;margin-top:8px"></p><textarea id="finalCode" style="height:120px;font-size:11px" readonly>Your profile code will appear here after you click COPY. Then copy it and paste in GitHub.</textarea><button class="btn-blue" onclick="copyAgain()">📋 COPY AGAIN</button><a class="btn" href="profiles-comments.html">👥 AFTER LAUNCH - GO TO SEND MY PROFILE & COMMENT →</a></div>
+
+<div class="card"><h2>📖 STEP BY STEP - GITHUB AND VERCEL - SIMPLE ENGLISH</h2>
+<div class="step-box"><b>IMPORTANT - USE ONE EMAIL FOR EVERYTHING</b><p>Use <b>ONE email</b> for GitHub and Vercel. Same email. Example: <b>john@gmail.com</b> for both. If you don't have email, go to gmail.com and create one free. Write email and password in your book.</p></div>
+<div class="step-box"><b>STEP 1: CREATE GITHUB ACCOUNT</b><p>1. Open Chrome, type <b>github.com</b><br>2. Click <b>Sign Up</b><br>3. Type your <b>Email, Password, Username</b> like <b>john123</b><br>4. GitHub will send code to your email. Copy code, paste in GitHub.<br>5. Your GitHub is created.</p></div>
+<div class="step-box"><b>STEP 2: CREATE REPOSITORY - Folder</b><p>1. In GitHub, click <b>New</b> or <b>Create Repository</b><br>2. Repository Name: type <b>my-profile</b> - small letters, no space<br>3. Click <b>Public</b><br>4. Click <b>Create Repository</b></p></div>
+<div class="step-box"><b>STEP 3: CREATE FILE AND PASTE CODE</b><p>1. Click <b>Add File</b>, then <b>Create New File</b><br>2. File Name: type <b>index.html</b> - must be exactly this<br>3. Go back to this page, click <b>COPY MY PROFILE CODE</b><br>4. Come back to GitHub, paste in big white box<br>5. Click <b>Commit Changes</b> - Green button</p></div>
+<div class="step-box"><b>STEP 4: CREATE VERCEL - Use Same Email</b><p>1. Open new tab, type <b>vercel.com</b><br>2. Click <b>Sign Up</b><br>3. Click <b>Continue With GitHub</b> - Do not type email again<br>4. Click <b>Authorize / Allow</b>. Vercel will link to GitHub because you used same email.</p></div>
+<div class="step-box"><b>STEP 5: LAUNCH ON VERCEL - Deploy</b><p>1. In Vercel, click <b>Add New</b>, then <b>Project</b><br>2. You will see <b>my-profile</b> folder. Click <b>Import</b><br>3. Click <b>Deploy</b>. Wait 1 minute.<br>4. Vercel will give you link like <b>my-profile.vercel.app</b><br>5. Copy that link. Go to <b>Profiles & Comments</b> page and send it.</p></div>
+</div>
+<div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.</div>
+<input type="file" id="photoFile" accept="image/*" style="display:none" onchange="onPhoto(event)">
+<script>
+function editText(id,ph){var el=document.getElementById(id);var cur=el.innerText.trim();if(cur.includes("Your Name")||cur.includes("Your WhatsApp")||cur.includes("Your State")) cur="";var v=prompt(ph,cur);if(v===null) return;if(!v.trim()) return;el.innerText=v.trim();if(id==="myName"){var slug=v.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');document.getElementById('myLink').innerText=slug+".vercel.app";}}
+function changePhoto(){document.getElementById('photoFile').click();}
+function onPhoto(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById('myPhoto').src=ev.target.result;};r.readAsDataURL(f);}
+function buildFinalCode(){
+  var name=document.getElementById('myName').innerText;var goal=document.getElementById('myGoal').innerText;var about=document.getElementById('myAbout').innerText;var phone=document.getElementById('myPhone').innerText;var loc=document.getElementById('myLocation').innerText;var skill=document.getElementById('mySkill').innerText;var photo=document.getElementById('myPhoto').src;var link=document.getElementById('myLink').innerText;
+  var code="<!DOCTYPE html>\n<html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>"+name+" - My Profile</title><style>body{font-family:Arial;background:#eef1ff;padding:12px} .card{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;border-radius:22px;padding:20px;text-align:center} img{width:120px;height:120px;border-radius:50%;border:4px solid #ffcc00} .btn{display:block;background:#25D366;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:900;margin-top:10px;text-decoration:none} .btn2{display:block;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:900;margin-top:8px;text-decoration:none} .white{background:#fff;border-radius:16px;padding:16px;margin:12px 0}</style></head><body><div class='card'><img src='"+photo+"'><h1>"+name+"</h1><h2 style='color:#ffcc00'>"+goal+"</h2><p>"+about+"</p><p>WhatsApp: "+phone+"</p><p>Location: "+loc+"</p><p>Link: "+link+"</p><p>TARGET VENTURES INTERBIZ - PROGRAMMING MADE EASY - LOCKED</p></div><div class='white'><h2>What I Do</h2><p>"+skill+"</p><h2>My Projects</h2><p>1. My Profile Website - I created it myself.</p><p>2. My Portfolio - Coming Soon</p></div><div class='white' style='text-align:center'><h2>Contact Me</h2><a class='btn' href='https://wa.me/234"+phone.replace(/\D/g,'').replace(/^0+/,'')+"'>Chat Me On WhatsApp</a><a class='btn2' href='https://targetventures.com'>Join Programming Made Easy Too</a></div><p style='text-align:center;font-size:12px;color:#666'>Target Ventures Interbiz - Programming Made Easy - I Created This Myself - LOCKED</p></body></html>";
+  return code;
+}
+function copyProfileCode(){var code=buildFinalCode();document.getElementById('finalCode').value=code;if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>{document.getElementById('copyMsg').innerText="✅ Copied! Now go to GitHub, paste it as index.html, then go to Vercel and Deploy.";});}else{document.getElementById('copyMsg').innerText="Copy the code in the box below, then paste in GitHub.";}}
+function copyAgain(){var c=document.getElementById('finalCode').value;if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>alert("Copied again!"));}
+</script>
+</body>
+  </html>
