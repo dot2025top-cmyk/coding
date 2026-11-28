@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Programming Made Easy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#111}
+a{text-decoration:none}
+.top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
+.menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:sticky;top:62px;z-index:99}
+.dropdown.show{display:block}
+.dropdown button{width:100%;text-align:left;padding:14px;border:none;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.dropdown button b{font-size:16px}.dropdown button small{color:#666;display:block}
+.dropdown button.active{background:#0a1a3f;color:#fff;border-radius:10px}.dropdown button.active small{color:#ffcc00}
+.currency-bar{background:#ffcc00;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:62px;z-index:98}
+.currency-bar b{font-size:13px}.currency-bar select{padding:10px;border:none;border-radius:10px;font-size:14px;font-weight:800;min-width:220px}
+.currency-bar span{font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:22px 16px;text-align:center}
+.hero h1{font-size:24px;line-height:1.1}.hero h1 span{color:#ffcc00}
+.hero p{margin:10px 0;font-size:14px;line-height:1.6;opacity:.95}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 8px;color:#0a1a3f}
+.card p{font-size:14px;line-height:1.7;color:#333}
+.tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.tag.blue{background:#e3f2fd;color:#0a1a3f}.tag.gold{background:#fff3cd;color:#7a5a00}
+ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;overflow-x:auto;display:block}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}th{background:#0a1a3f;color:#fff}td:first-child{font-weight:700}
+.wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
+.wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
+.wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
+.hidden{display:none}
+.note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+label{font-size:13px;font-weight:800;color:#0a1a3f}
+.small{font-size:12px;color:#666;line-height:1.6}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dash{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px;text-align:center}
+.dash b{font-size:22px;display:block;color:#0a1a3f}.dash span{font-size:12px;color:#666}
+.dash.admin{background:#0a1a3f;color:#fff;border-color:#0a1a3f}.dash.admin b{color:#ffcc00}
+.curr-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px} .curr-table td{padding:10px;border-bottom:1px solid #eee}
+.btn-small{padding:8px 12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;margin:2px}
+.btn-green{background:#00a651;color:#fff}.btn-red{background:#d32f2f;color:#fff}.btn-blue{background:#0a1a3f;color:#fff}.btn-gold{background:#ffcc00;color:#000}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Admin Dashboard • Programming Made Easy</span></div>
+  <button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button>
+</div>
+
+<div class="currency-bar">
+  <b>🌍 SEE PRICE IN YOUR CURRENCY:</b>
+  <select id="currencySelect" onchange="changeCurrency()">
+    <option value="USD">🇺🇸 USD - US Dollar $ - Default</option>
+    <option value="NGN">🇳🇬 NGN - Nigerian Naira ₦</option>
+    <option value="GHS">🇬🇭 GHS - Ghana Cedi GH₵</option>
+    <option value="KES">🇰🇪 KES - Kenyan Shilling KSh</option>
+    <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
+    <option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option>
+    <option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option>
+    <option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option>
+    <option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option>
+    <option value="GBP">🇬🇧 GBP - British Pound £</option>
+    <option value="EUR">🇪🇺 EUR - Euro €</option>
+    <option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option>
+    <option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option>
+    <option value="AED">🇦🇪 AED - UAE Dirham د.إ</option>
+    <option value="INR">🇮🇳 INR - Indian Rupee ₹</option>
+    <option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option>
+    <option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option>
+    <option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option>
+    <option value="AUD">🇦🇺 AUD - Australian Dollar A$</option>
+    <option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option>
+    <option value="BRL">🇧🇷 BRL - Brazilian Real R$</option>
+  </select>
+  <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
+</div>
+
+<div class="dropdown" id="dropdown">
+  <button onclick="goPage('index.html')"><div><b>🏠 Home Page</b><small>Go back to home</small></div><span>→</span></button>
+  <button onclick="goPage('profile.html')"><div><b>🆓 Profile Page</b><small>Free Profile</small></div><span>→</span></button>
+  <button onclick="goPage('roads.html')"><div><b>🛣️ Roads Page</b><small>Two Roads</small></div><span>→</span></button>
+  <button onclick="goPage('payment.html')"><div><b>💳 Payment Page</b><small>Register / Log In</small></div><span>→</span></button>
+  <button onclick="goPage('dashboard.html')"><div><b>📈 Student Dashboard</b><small>See as student</small></div><span>→</span></button>
+  <button onclick="goPage('admin.html')" class="active"><div><b>🛠️ Admin Dashboard</b><small>You are here</small></div><span>→</span></button>
+  <button onclick="doLogout()"><div><b>🚪 Log Out</b><small>Log out from admin</small></div><span>→</span></button>
+</div>
+
+<div class="hero">
+  <h1>Welcome Founder 👋<br><span id="adminName">Target Ventures Interbiz</span></h1>
+  <p>You are Admin. System knows you are Admin because you logged in with Admin Username / Email + Password.</p>
+  <p>Username: <b id="adminUser">founder</b> | Email: <b>dot2025.top@gmail.com</b> | Role: <b style="color:#ffcc00">ADMIN - FOUNDER</b></p>
+</div>
+
+<div class="wrap">
+  <div class="card"><h2>📊 Admin Numbers - Today</h2>
+  <div class="dash-grid">
+    <div class="dash"><b id="totalStudents">0</b><span>Total Students Registered</span></div>
+    <div class="dash"><b id="totalPaid">0</b><span>Total Who Paid $8</span></div>
+    <div class="dash"><b id="totalRoad1">0</b><span>Road 1 Students</span></div>
+    <div class="dash"><b id="totalRoad2">0</b><span>Road 2 Students</span></div>
+    <div class="dash admin"><b id="totalMoney">$0</b><span>Total Money - $8 x Paid Students</span></div>
+    <div class="dash admin"><b id="totalToPay">$0</b><span>Total To Pay Out - Referral Earnings + $300 Sponsorship</span></div>
+  </div>
+  <table class="curr-table"><tr><td><b>Total Money In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="moneyConv">$0</b></td></tr><tr><td><b>Total To Pay Out In Your Currency</b></td><td><b class="conv-price" data-usd="0" id="payoutConv">$0</b></td></tr></table><p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
+  </div>
+
+  <div class="card"><h2>✅ Approve Payment - Who Has Paid?</h2><p>When a student sends receipt on WhatsApp, check it. If money is correct, tap <b>APPROVE</b>. His dashboard will open. If not correct, tap <b>REJECT</b>.</p>
+  <label>Search Student - Type Username / Email / Phone</label><input id="searchInput" placeholder="Type username, email or phone to search..." oninput="renderStudents()">
+  <div id="studentsList"><p style="font-size:13px;color:#666">No students yet. Students will appear here after they register on Payment Page.</p></div>
+  </div>
+
+  <div class="card"><h2>👥 Who Is Under Who - Referral Tree</h2><p>See who invited who. System already knows because referral link carries referrer WhatsApp number.</p><div id="referralTree"><p style="font-size:13px;color:#666">No referrals yet. When a student comes through another student's link, they will appear here.</p></div></div>
+
+  <div class="card"><h2>💸 Withdrawal Requests - Road 1 Only</h2><p>Students will request withdrawal on WhatsApp when their wallet reaches <b><span class="price-tag" data-usd="10">$10</span></b>. Check their earnings. If correct, send money to OPay / PalmPay / Bank and tap <b>PAID</b>.</p><div id="withdrawList"><p style="font-size:13px;color:#666">No withdrawal requests yet. When student reaches $10, they will send you WhatsApp message to withdraw.</p></div></div>
+
+  <div class="card" style="border:2px solid #ffcc00"><h2>🏆 $300 Sponsorship - 300 People In 3 Months</h2><p>Check who reached 300 people. If they reached 300, give them <b><span class="price-tag" data-usd="300">$300</span> Sponsorship</b> to start their business as a programmer.</p><div id="sponsorList"><p style="font-size:13px;color:#666">Nobody has reached 300 yet. When someone reaches 300, they will appear here.</p></div><div class="note"><b>Rule:</b> Student must have invited 10 in Month 1 to qualify, then reach 300 total in 3 months. First 10 = Qualify. Next 290 x $2 = $580 earnings + $300 sponsorship = $880 total.</div></div>
+
+  <div class="card"><h2>📢 Send Announcement To WhatsApp Group</h2><p>Write announcement here. Copy it and send to WhatsApp Group.</p><input id="announceInput" placeholder="e.g. Good morning, today is Month 1 Lesson 5..."><button onclick="copyAnnounce()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:8px">📋 COPY ANNOUNCEMENT</button><p id="announceMsg" style="font-size:13px;text-align:center;margin-top:8px"></p></div>
+
+  <div class="card"><h2>🚪 Log Out</h2><p>Tap below to log out from Admin. You will need Founder Username / Email + Password to log in again.</p><button onclick="doLogout()" style="background:#d32f2f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:8px">🚪 LOG OUT - ADMIN</button></div>
+</div>
+
+<div class="footer"><b>Target Ventures Interbiz</b><br>Admin Only - Founder - Programming Made Easy<br>Learn, Build, Create and Earn.<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
+
+<script>
+var ADMIN_USERNAME = "founder";
+var ADMIN_EMAIL = "dot2025.top@gmail.com";
+var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"}};
+var currentCurrency="USD";
+function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
+function changeCurrency(){
+  currentCurrency=document.getElementById('currencySelect').value;
+  var info=RATES[currentCurrency] || RATES.USD;
+  document.getElementById('currencyNote').textContent="Showing prices in "+info.name+" ("+currentCurrency+"). 1 USD = "+info.symbol+" "+info.rate.toLocaleString()+" approx.";
+  document.querySelectorAll('.price-tag').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent="$"+usd+" ("+formatMoney(usd*info.rate, info.symbol)+")"; } });
+  document.querySelectorAll('.conv-price').forEach(function(el){ var usd=parseFloat(el.getAttribute('data-usd')); if(currentCurrency==='USD'){ el.textContent="$"+usd; } else { el.textContent=formatMoney(usd*info.rate, info.symbol)+"  ("+"$"+usd+")"; } });
+  var ex=document.getElementById('convExample'); if(ex){ if(currentCurrency==='USD'){ ex.textContent=""; } else { ex.textContent="Example: $8 = "+formatMoney(8*info.rate, info.symbol)+" | $80 = "+formatMoney(80*info.rate, info.symbol)+" | $300 = "+formatMoney(300*info.rate, info.symbol)+" in "+info.name; } }
+  try{ localStorage.setItem('tvi_currency', currentCurrency); }catch(e){}
+}
+function toggleMenu(){ document.getElementById('dropdown').classList.toggle('show'); }
+function goPage(page){ window.location.href=page; }
+function doLogout(){ try{ localStorage.removeItem('pme_current'); }catch(e){} window.location.href='payment.html'; }
+function copyAnnounce(){ let t=document.getElementById('announceInput').value.trim(); if(!t){ alert('Type announcement first'); return; } if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ document.getElementById('announceMsg').innerText="Copied! Paste it in WhatsApp Group."; }); else alert(t); }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('pme_users')||'[]'); }catch(e){ return []; } }
+function getApproved(){ try{ return JSON.parse(localStorage.getItem('pme_approved')||'{}'); }catch(e){ return {}; } }
+function saveApproved(o){ try{ localStorage.setItem('pme_approved', JSON.stringify(o)); }catch(e){} }
+function renderStudents(){
+  let q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let users=getUsers().filter(u=>u.role!=='admin');
+  if(q){ users=users.filter(u=> (u.username||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q) || (u.phone||'').includes(q) || (u.name||'').toLowerCase().includes(q)); }
+  let approved=getApproved();
+  if(users.length===0){ document.getElementById('studentsList').innerHTML="<p style='font-size:13px;color:#666'>No students yet. Students will appear here after they register on Payment Page.</p>"; return; }
+  let html="";
+  users.forEach((u,i)=>{
+    let status = approved[u.username] ? "✅ APPROVED - Paid $8" : "⏳ PENDING - Waiting For Payment Approval";
+    let btn = approved[u.username] ? "<button class='btn-small btn-red' onclick=\"setApprove('"+u.username+"',false)\">REJECT</button>" : "<button class='btn-small btn-green' onclick=\"setApprove('"+u.username+"',true)\">✅ APPROVE PAYMENT</button>";
+    html+="<div style='padding:12px;border-bottom:1px solid #eee'><b>"+(i+1)+". "+u.name+"</b> <span style='font-size:12px;color:#666'>@"+u.username+" | "+u.email+" | "+u.phone+"</span><br><span style='font-size:12px'>Road: "+u.road+" | Referrer: "+(u.referrer ? "+"+u.referrer : "Direct")+" | "+status+"</span><br><div style='margin-top:6px'>"+btn+" <button class='btn-small btn-blue' onclick=\"viewStudent('"+u.username+"')\">VIEW</button></div></div>";
+  });
+  document.getElementById('studentsList').innerHTML=html;
+}
+function setApprove(username, val){
+  let a=getApproved(); if(val){ a[username]=true; } else { delete a[username]; } saveApproved(a); renderStudents(); renderNumbers(); alert(val ? "Approved! "+username+" dashboard is now open." : "Rejected. "+username+" dashboard is locked.");
+}
+function viewStudent(username){
+  let users=getUsers(); let u=users.find(x=>x.username===username); if(!u) return;
+  let count=users.filter(x=>x.referrer && u.phone && x.referrer===u.phone.replace(/\D/g,'').replace(/^0+/,'')).length;
+  alert("Name: "+u.name+"\nUsername: "+u.username+"\nEmail: "+u.email+"\nPhone: "+u.phone+"\nRoad: "+u.road+"\nReferrer: "+(u.referrer||"Direct")+"\nPeople Under Him: "+count);
+}
+function renderNumbers(){
+  let users=getUsers().filter(u=>u.role!=='admin');
+  let approved=getApproved();
+  let paidCount=users.filter(u=>approved[u.username]).length;
+  let road1=users.filter(u=>(u.road||'').indexOf('Road 1')!==-1).length;
+  let road2=users.filter(u=>(u.road||'').indexOf('Road 2')!==-1).length;
+  let totalMoney=paidCount*8;
+  let payout=0;
+  users.forEach(u=>{
+    let myPhone=(u.phone||'').replace(/\D/g,'').replace(/^0+/,'');
+    let cnt=users.filter(x=>x.referrer===myPhone).length;
+    if(cnt>10) payout+=(cnt-10)*2;
+    if(cnt>=300) payout+=300;
+  });
+  document.getElementById('totalStudents').innerText=users.length;
+  document.getElementById('totalPaid').innerText=paidCount;
+  document.getElementById('totalRoad1').innerText=road1;
+  document.getElementById('totalRoad2').innerText=road2;
+  document.getElementById('totalMoney').innerText="$"+totalMoney;
+  document.getElementById('totalToPay').innerText="$"+payout;
+  document.getElementById('moneyConv').setAttribute('data-usd', totalMoney);
+  document.getElementById('payoutConv').setAttribute('data-usd', payout);
+  let treeHtml="";
+  users.forEach(u=>{
+    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
+    if(cnt>0) treeHtml+="<p style='padding:8px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> invited <b>"+cnt+" people</b> | Phone: "+u.phone+" | "+(cnt>=10?"✅ Qualified":"⏳ Need "+(10-cnt)+" more to qualify")+" | "+(cnt>=300?"🏆 Reached 300 - Give $300 Sponsorship":"")+"</p>";
+  });
+  if(treeHtml) document.getElementById('referralTree').innerHTML=treeHtml;
+  let sponsorHtml="";
+  users.forEach(u=>{
+    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
+    if(cnt>=300) sponsorHtml+="<p style='padding:10px;border:1px solid #ffcc00;border-radius:10px;margin:6px 0'><b>"+u.name+" (@"+u.username+")</b> - "+cnt+" people - <b>Give $300 Sponsorship</b> - Phone: "+u.phone+"</p>";
+  });
+  if(sponsorHtml) document.getElementById('sponsorList').innerHTML=sponsorHtml;
+  let wHtml="";
+  users.forEach(u=>{
+    let cnt=users.filter(x=>x.referrer && (u.phone||'').replace(/\D/g,'').replace(/^0+/,'')===x.referrer).length;
+    let earn=Math.max(0, cnt-10)*2;
+    if(earn>=10) wHtml+="<p style='padding:10px;border-bottom:1px solid #eee'><b>"+u.name+" (@"+u.username+")</b> - Earnings: $"+earn+" - Can Withdraw - Phone: "+u.phone+"</p>";
+  });
+  if(wHtml) document.getElementById('withdrawList').innerHTML=wHtml;
+  changeCurrency();
+}
+window.onload=function(){
+  let current=null;
+  try{ current=JSON.parse(localStorage.getItem('pme_current')||'null'); }catch(e){}
+  // ADMIN CHECK - Only founder can open this page
+  if(!current || current.role!=='admin' || (current.username!==ADMIN_USERNAME && current.email!==ADMIN_EMAIL)){
+    alert('Admin Only - Founder Only. Please log in with Founder Username / Email + Password on Payment Page.');
+    window.location.href='payment.html';
+    return;
+  }
+  document.getElementById('adminName').innerText=current.name || 'Founder';
+  document.getElementById('adminUser').innerText=current.username || current.email || 'founder';
+  try{ let c=localStorage.getItem('tvi_currency'); if(c && RATES[c]){ document.getElementById('currencySelect').value=c; } }catch(e){}
+  renderStudents(); renderNumbers(); changeCurrency();
+};
+</script>
+</body>
+                                                                                                                                               </html>
