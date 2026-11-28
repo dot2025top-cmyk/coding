@@ -11,12 +11,12 @@ a{text-decoration:none}
 .top{background:#0a1a3f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
 .logo{font-weight:900;font-size:18px;line-height:1.1}.logo span{color:#ffcc00;font-size:12px;display:block}
 .menu-btn{background:#ffcc00;border:none;padding:10px 14px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
-.dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:sticky;top:62px;z-index:99}
+.dropdown{display:none;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;position:absolute;top:62px;left:0;right:0;z-index:99}
 .dropdown.show{display:block}
 .dropdown button{width:100%;text-align:left;padding:14px;border:none;border-bottom:1px solid #eee;background:#fff;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .dropdown button b{font-size:16px}.dropdown button small{color:#666;display:block}
 .dropdown button.active{background:#0a1a3f;color:#fff;border-radius:10px}.dropdown button.active small{color:#ffcc00}
-.currency-bar{background:#ffcc00;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:62px;z-index:98}
+.currency-bar{background:#ffcc00;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .currency-bar b{font-size:13px}.currency-bar select{padding:10px;border:none;border-radius:10px;font-size:14px;font-weight:800;min-width:220px}
 .currency-bar span{font-size:12px;font-weight:700}
 .hero{background:linear-gradient(135deg,#0a1a3f,#1a3a8f,#00a651);color:#fff;padding:28px 16px;text-align:center}
@@ -32,18 +32,11 @@ a{text-decoration:none}
 .card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 8px;color:#0a1a3f}
 .card p{font-size:14px;line-height:1.7;color:#333}
-.price{font-size:32px;font-weight:900;color:#0a1a3f}.price small{font-size:14px;color:#666}
-.price-conv{font-size:14px;color:#0a7a3a;font-weight:800;margin-top:4px}
-.tag{display:inline-block;background:#e8f5e9;color:#0a7a3a;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
-.tag.blue{background:#e3f2fd;color:#0a1a3f}.tag.gold{background:#fff3cd;color:#7a5a00}
 ul.check{list-style:none;font-size:14px;line-height:1.8}.check li:before{content:"✓ ";color:#00a651;font-weight:900}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;overflow-x:auto;display:block}
-th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}th{background:#0a1a3f;color:#fff}td:first-child{font-weight:700}
 .wa{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:99px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:200}
 .wa-btn{display:block;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:12px}
 .wa-btn2{display:block;text-align:center;background:#0a1a3f;color:#fff;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
 .footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
-.hidden{display:none}
 .note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
 .small{font-size:12px;color:#666;line-height:1.6}
@@ -58,7 +51,7 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
 
 <div class="top">
   <div class="logo">TARGET VENTURES<br>INTERBIZ<span>Programming Made Easy • Learn • Build • Earn</span></div>
-  <button class="menu-btn" onclick="toggleMenu()">☰ MENU ▼</button>
+  <button class="menu-btn" onclick="toggleMenu(event)">☰ MENU ▼</button>
 </div>
 
 <div class="ref-banner" id="refBanner">✅ You were invited by WhatsApp Number: <b id="refBannerNumber"></b> - We already know who invited you.</div>
@@ -73,130 +66,24 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
     <option value="ZAR">🇿🇦 ZAR - South African Rand R</option>
     <option value="EGP">🇪🇬 EGP - Egyptian Pound E£</option>
     <option value="MAD">🇲🇦 MAD - Moroccan Dirham DH</option>
-    <option value="DZD">🇩🇿 DZD - Algerian Dinar DA</option>
-    <option value="TND">🇹🇳 TND - Tunisian Dinar DT</option>
-    <option value="ETB">🇪🇹 ETB - Ethiopian Birr Br</option>
-    <option value="UGX">🇺🇬 UGX - Ugandan Shilling USh</option>
-    <option value="TZS">🇹🇿 TZS - Tanzanian Shilling TSh</option>
-    <option value="ZMW">🇿🇲 ZMW - Zambian Kwacha ZK</option>
-    <option value="ZWL">🇿🇼 ZWL - Zimbabwean Dollar Z$</option>
-    <option value="BWP">🇧🇼 BWP - Botswana Pula P</option>
-    <option value="MZN">🇲🇿 MZN - Mozambican Metical MT</option>
-    <option value="AOA">🇦🇴 AOA - Angolan Kwanza Kz</option>
     <option value="XOF">🇸🇳 XOF - West African CFA Franc CFA</option>
     <option value="XAF">🇨🇲 XAF - Central African CFA Franc FCFA</option>
-    <option value="GMD">🇬🇲 GMD - Gambian Dalasi D</option>
-    <option value="SLL">🇸🇱 SLL - Sierra Leonean Leone Le</option>
-    <option value="LRD">🇱🇷 LRD - Liberian Dollar L$</option>
-    <option value="GNF">🇬🇳 GNF - Guinean Franc FG</option>
-    <option value="MGA">🇲🇬 MGA - Malagasy Ariary Ar</option>
-    <option value="MUR">🇲🇺 MUR - Mauritian Rupee Rs</option>
-    <option value="SCR">🇸🇨 SCR - Seychellois Rupee SR</option>
-    <option value="CVE">🇨🇻 CVE - Cape Verdean Escudo $</option>
-    <option value="STN">🇸🇹 STN - Sao Tome Dobra Db</option>
     <option value="GBP">🇬🇧 GBP - British Pound £</option>
     <option value="EUR">🇪🇺 EUR - Euro €</option>
-    <option value="CHF">🇨🇭 CHF - Swiss Franc CHF</option>
-    <option value="SEK">🇸🇪 SEK - Swedish Krona kr</option>
-    <option value="NOK">🇳🇴 NOK - Norwegian Krone kr</option>
-    <option value="DKK">🇩🇰 DKK - Danish Krone kr</option>
-    <option value="PLN">🇵🇱 PLN - Polish Zloty zł</option>
-    <option value="CZK">🇨🇿 CZK - Czech Koruna Kč</option>
-    <option value="HUF">🇭🇺 HUF - Hungarian Forint Ft</option>
-    <option value="RON">🇷🇴 RON - Romanian Leu lei</option>
-    <option value="BGN">🇧🇬 BGN - Bulgarian Lev лв</option>
-    <option value="HRK">🇭🇷 HRK - Croatian Kuna kn</option>
-    <option value="RSD">🇷🇸 RSD - Serbian Dinar din</option>
-    <option value="UAH">🇺🇦 UAH - Ukrainian Hryvnia ₴</option>
-    <option value="RUB">🇷🇺 RUB - Russian Ruble ₽</option>
-    <option value="TRY">🇹🇷 TRY - Turkish Lira ₺</option>
-    <option value="ILS">🇮🇱 ILS - Israeli Shekel ₪</option>
-    <option value="SAR">🇸🇦 SAR - Saudi Riyal SR</option>
-    <option value="AED">🇦🇪 AED - UAE Dirham د.إ</option>
-    <option value="QAR">🇶🇦 QAR - Qatari Riyal QR</option>
-    <option value="KWD">🇰🇼 KWD - Kuwaiti Dinar KD</option>
-    <option value="BHD">🇧🇭 BHD - Bahraini Dinar BD</option>
-    <option value="OMR">🇴🇲 OMR - Omani Rial RO</option>
-    <option value="JOD">🇯🇴 JOD - Jordanian Dinar JD</option>
-    <option value="LBP">🇱🇧 LBP - Lebanese Pound LL</option>
-    <option value="IQD">🇮🇶 IQD - Iraqi Dinar ع.د</option>
-    <option value="IRR">🇮🇷 IRR - Iranian Rial ﷼</option>
     <option value="INR">🇮🇳 INR - Indian Rupee ₹</option>
-    <option value="PKR">🇵🇰 PKR - Pakistani Rupee Rs</option>
-    <option value="BDT">🇧🇩 BDT - Bangladeshi Taka ৳</option>
-    <option value="LKR">🇱🇰 LKR - Sri Lankan Rupee Rs</option>
-    <option value="NPR">🇳🇵 NPR - Nepalese Rupee Rs</option>
-    <option value="MMK">🇲🇲 MMK - Myanmar Kyat K</option>
-    <option value="THB">🇹🇭 THB - Thai Baht ฿</option>
-    <option value="VND">🇻🇳 VND - Vietnamese Dong ₫</option>
-    <option value="IDR">🇮🇩 IDR - Indonesian Rupiah Rp</option>
-    <option value="MYR">🇲🇾 MYR - Malaysian Ringgit RM</option>
-    <option value="SGD">🇸🇬 SGD - Singapore Dollar S$</option>
-    <option value="PHP">🇵🇭 PHP - Philippine Peso ₱</option>
-    <option value="CNY">🇨🇳 CNY - Chinese Yuan ¥</option>
-    <option value="JPY">🇯🇵 JPY - Japanese Yen ¥</option>
-    <option value="KRW">🇰🇷 KRW - South Korean Won ₩</option>
-    <option value="TWD">🇹🇼 TWD - Taiwan Dollar NT$</option>
-    <option value="HKD">🇭🇰 HKD - Hong Kong Dollar HK$</option>
     <option value="AUD">🇦🇺 AUD - Australian Dollar A$</option>
-    <option value="NZD">🇳🇿 NZD - New Zealand Dollar NZ$</option>
-    <option value="FJD">🇫🇯 FJD - Fijian Dollar FJ$</option>
-    <option value="PGK">🇵🇬 PGK - Papua New Guinean Kina K</option>
     <option value="CAD">🇨🇦 CAD - Canadian Dollar C$</option>
-    <option value="MXN">🇲🇽 MXN - Mexican Peso $</option>
-    <option value="BRL">🇧🇷 BRL - Brazilian Real R$</option>
-    <option value="ARS">🇦🇷 ARS - Argentine Peso $</option>
-    <option value="CLP">🇨🇱 CLP - Chilean Peso $</option>
-    <option value="COP">🇨🇴 COP - Colombian Peso $</option>
-    <option value="PEN">🇵🇪 PEN - Peruvian Sol S/</option>
-    <option value="VEF">🇻🇪 VEF - Venezuelan Bolivar Bs</option>
-    <option value="UYU">🇺🇾 UYU - Uruguayan Peso $U</option>
-    <option value="PYG">🇵🇾 PYG - Paraguayan Guarani Gs</option>
-    <option value="BOB">🇧🇴 BOB - Bolivian Boliviano Bs</option>
-    <option value="GTQ">🇬🇹 GTQ - Guatemalan Quetzal Q</option>
-    <option value="HNL">🇭🇳 HNL - Honduran Lempira L</option>
-    <option value="NIO">🇳🇮 NIO - Nicaraguan Cordoba C$</option>
-    <option value="CRC">🇨🇷 CRC - Costa Rican Colon ₡</option>
-    <option value="PAB">🇵🇦 PAB - Panamanian Balboa B/</option>
-    <option value="DOP">🇩🇴 DOP - Dominican Peso RD$</option>
-    <option value="JMD">🇯🇲 JMD - Jamaican Dollar J$</option>
-    <option value="TTD">🇹🇹 TTD - Trinidad Dollar TT$</option>
-    <option value="BBD">🇧🇧 BBD - Barbadian Dollar Bds$</option>
-    <option value="BSD">🇧🇸 BSD - Bahamian Dollar B$</option>
-    <option value="BZD">🇧🇿 BZD - Belize Dollar BZ$</option>
-    <option value="XCD">🇦🇬 XCD - East Caribbean Dollar EC$</option>
-    <option value="HTG">🇭🇹 HTG - Haitian Gourde G</option>
-    <option value="CUP">🇨🇺 CUP - Cuban Peso $</option>
-    <option value="ISK">🇮🇸 ISK - Icelandic Krona kr</option>
-    <option value="ALL">🇦🇱 ALL - Albanian Lek L</option>
-    <option value="MKD">🇲🇰 MKD - Macedonian Denar ден</option>
-    <option value="BAM">🇧🇦 BAM - Bosnian Mark KM</option>
-    <option value="MDL">🇲🇩 MDL - Moldovan Leu L</option>
-    <option value="GEL">🇬🇪 GEL - Georgian Lari ₾</option>
-    <option value="AMD">🇦🇲 AMD - Armenian Dram ֏</option>
-    <option value="AZN">🇦🇿 AZN - Azerbaijani Manat ₼</option>
-    <option value="KZT">🇰🇿 KZT - Kazakhstani Tenge ₸</option>
-    <option value="UZS">🇺🇿 UZS - Uzbekistani Som so'm</option>
-    <option value="TJS">🇹🇯 TJS - Tajikistani Somoni SM</option>
-    <option value="KGS">🇰🇬 KGS - Kyrgystani Som с</option>
-    <option value="TMT">🇹🇲 TMT - Turkmenistani Manat m</option>
-    <option value="AFN">🇦🇫 AFN - Afghan Afghani ؋</option>
-    <option value="MNT">🇲🇳 MNT - Mongolian Tugrik ₮</option>
-    <option value="KHR">🇰🇭 KHR - Cambodian Riel ៛</option>
-    <option value="LAK">🇱🇦 LAK - Laotian Kip ₭</option>
-    <option value="BND">🇧🇳 BND - Brunei Dollar B$</option>
-    <option value="MOP">🇲🇴 MOP - Macanese Pataca MOP$</option>
   </select>
   <span id="currencyNote">Prices in USD. Select your currency to see local price.</span>
 </div>
 
 <div class="dropdown" id="dropdown">
   <button onclick="goPage('index.html')" class="active"><div><b>🏠 Home Page</b><small>See everything at a glance</small></div><span>→</span></button>
-  <button onclick="goPage('profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Do NOT pay first. Join WhatsApp Group.</small></div><span>→</span></button>
+  <button onclick="goPage('create-profile.html')"><div><b>🆓 CREATE MY FREE PROFILE - Step 1</b><small>Go to Creation Page - Edit, Copy, Launch on Vercel</small></div><span>→</span></button>
+  <button onclick="goPage('profiles-comments.html')"><div><b>👥 See People's Profiles & Comments</b><small>See what people are saying - Approved by Admin</small></div><span>→</span></button>
   <button onclick="goPage('roads.html')"><div><b>🛣️ Two Roads - Choose Your Road</b><small>Road 1: $8 + Invite 10 / Road 2: $80</small></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment - Pay $8</b><small>After you create profile, pay here</small></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b><small>See your people & earnings</small></div><span>→</span></button>
-  <button onclick="goPage('admin.html')"><div><b>🛠️ Admin Dashboard</b><small>For Admin Only</small></div><span>→</span></button>
 </div>
 
 <div class="hero">
@@ -204,8 +91,8 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   <h1>PROGRAMMING MADE EASY<br><span>By TARGET VENTURES INTERBIZ</span></h1>
   <p>Learn HTML, CSS and JavaScript in 3 Months. Become a web developer step by step. Learn with your phone. No laptop needed.</p>
   <p><b>DO NOT PAY FIRST. SEE YOUR PROFILE FIRST.</b></p>
-  <a class="hero-btn" href="profile.html">🆓 CREATE MY FREE PROFILE NOW</a>
-  <a class="hero-btn2" href="roads.html">🛣️ See Two Roads - $8 To Start</a>
+  <a class="hero-btn" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW</a>
+  <a class="hero-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & THEIR COMMENTS</a>
   <a class="hero-btn3 wa-link" data-msg="Hello, I want to create my FREE profile for Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20create%20my%20FREE%20profile%20for%20Programming%20Made%20Easy" target="_blank">💬 Chat On WhatsApp</a>
 </div>
 
@@ -221,7 +108,7 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
   <p id="convExample" style="margin-top:10px;font-size:13px;color:#0a7a3a;font-weight:700"></p>
   <p class="small" style="margin-top:6px">Rates are approximate for guidance only. Final amount will be confirmed on WhatsApp at time of payment.</p></div>
 
-  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>We do not want you to pay for what you have not seen. First, create your own profile website <b>for free</b>.</p><ul class="check"><li><b>You will create it yourself with your own hand.</b> We will guide you.</li><li><b>We will NOT ask you to fill a long form here.</b></li><li><b>Tap the button below.</b> It will take you to WhatsApp.</li><li><b>We will add you to a WhatsApp Group.</b> Inside the group, we will tell you step by step how to create your own profile.</li><li><b>You will launch it online yourself.</b> You will get your own link. You will share it.</li></ul><p style="margin-top:10px"><b>After you see your profile online, you will know we are real. Then you pay $8 to start learning.</b></p><a class="wa-btn wa-link" data-msg="Hello, I want to create my FREE profile for Programming Made Easy. Please add me to the WhatsApp Group." href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20create%20my%20FREE%20profile%20for%20Programming%20Made%20Easy.%20Please%20add%20me%20to%20the%20WhatsApp%20Group." target="_blank">🆓 CREATE MY FREE PROFILE - CHAT ON WHATSAPP →</a></div>
+  <div class="card" style="border:2px solid #00a651"><h2>🆓 STEP 1 - DO NOT PAY FIRST. CREATE YOUR PROFILE FIRST.</h2><p>We do not want you to pay for what you have not seen. First, create your own profile website <b>for free</b>.</p><ul class="check"><li><b>Click CREATE MY FREE PROFILE NOW</b> above. It will take you to Creation Page.</li><li><b>In Creation Page,</b> put your picture, your name, your WhatsApp. Copy your code.</li><li><b>Paste code in GitHub,</b> launch on Vercel. You will get your Vercel link.</li><li><b>After that,</b> go to <b>See People's Profiles & Comments</b> page to send your profile. Admin must approve it before it will show.</li></ul><p style="margin-top:10px"><b>After you see your profile online, you will know we are real. Then you pay $8 to start learning.</b></p><a class="wa-btn" style="background:#00a651" href="create-profile.html">🆓 CREATE MY FREE PROFILE NOW →</a><a class="wa-btn2" href="profiles-comments.html">👥 SEE PEOPLE'S PROFILES & COMMENTS →</a></div>
 
   <div class="card"><h2>What You Will Learn - 3 Months</h2>
     <div class="dash-grid">
@@ -234,14 +121,14 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
 
   <div class="card"><h2>Choose Your Road First</h2><p><b>Road 1:</b> Pay only <b><span class="price-tag" data-usd="8">$8</span></b> + Invite 10 people. Affiliate will be created for you. Earn <span class="price-tag" data-usd="2">$2</span> per extra person. 300 people in 3 months = <span class="price-tag" data-usd="300">$300</span> Sponsorship.</p><p style="margin-top:8px"><b>Road 2:</b> Pay <b><span class="price-tag" data-usd="80">$80</span></b> total. No referral. No affiliate. No sponsorship.</p><a class="wa-btn2" href="roads.html">🛣️ See Two Roads →</a></div>
 
-  <div class="card"><h2>How It Works - 3 Steps</h2><ul class="check"><li><b>Step 1:</b> Create FREE Profile - Join WhatsApp Group, create profile yourself, launch it online.</li><li><b>Step 2:</b> Go back to this page, choose your Road, make payment on Payment Page.</li><li><b>Step 3:</b> See your Dashboard - How many people registered under you, your earnings, your learning progress.</li></ul></div>
+  <div class="card"><h2>How It Works - 3 Steps</h2><ul class="check"><li><b>Step 1:</b> Create FREE Profile - Go to Creation Page, edit, copy, paste in GitHub, launch on Vercel.</li><li><b>Step 2:</b> Go to Profiles & Comments page, send your profile. Admin will approve. Then go to Payment Page, pay $8, register.</li><li><b>Step 3:</b> See your Dashboard - How many people registered under you, your earnings, your learning progress.</li></ul></div>
 </div>
 
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.<br>Programming Made Easy<br><br><a href="https://wa.me/2348166560012" target="_blank" style="color:#ffcc00">💬 WhatsApp: +234 816 656 0012</a></div>
 <a class="wa wa-link" data-msg="Hello Target Ventures Interbiz, I want Programming Made Easy" href="https://wa.me/2348166560012?text=Hello%20Target%20Ventures%20Interbiz%2C%20I%20want%20Programming%20Made%20Easy" target="_blank">💬 WhatsApp Us</a>
 
 <script>
-var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},DZD:{rate:134,symbol:"DA",name:"Algerian Dinar"},TND:{rate:3.15,symbol:"DT",name:"Tunisian Dinar"},ETB:{rate:125,symbol:"Br",name:"Ethiopian Birr"},UGX:{rate:3720,symbol:"USh",name:"Ugandan Shilling"},TZS:{rate:2680,symbol:"TSh",name:"Tanzanian Shilling"},ZMW:{rate:27.5,symbol:"ZK",name:"Zambian Kwacha"},ZWL:{rate:25.5,symbol:"Z$",name:"Zimbabwean Dollar"},BWP:{rate:13.8,symbol:"P",name:"Botswana Pula"},MZN:{rate:63.8,symbol:"MT",name:"Mozambican Metical"},AOA:{rate:925,symbol:"Kz",name:"Angolan Kwanza"},XOF:{rate:605,symbol:"CFA",name:"West African CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"Central African CFA Franc"},GMD:{rate:72,symbol:"D",name:"Gambian Dalasi"},SLL:{rate:22700,symbol:"Le",name:"Sierra Leonean Leone"},LRD:{rate:194,symbol:"L$",name:"Liberian Dollar"},GNF:{rate:8650,symbol:"FG",name:"Guinean Franc"},MGA:{rate:4550,symbol:"Ar",name:"Malagasy Ariary"},MUR:{rate:46.5,symbol:"Rs",name:"Mauritian Rupee"},SCR:{rate:13.6,symbol:"SR",name:"Seychellois Rupee"},CVE:{rate:101,symbol:"$",name:"Cape Verdean Escudo"},STN:{rate:24.5,symbol:"Db",name:"Sao Tome Dobra"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},CHF:{rate:0.88,symbol:"CHF",name:"Swiss Franc"},SEK:{rate:10.5,symbol:"kr",name:"Swedish Krona"},NOK:{rate:10.8,symbol:"kr",name:"Norwegian Krone"},DKK:{rate:6.9,symbol:"kr",name:"Danish Krone"},PLN:{rate:3.95,symbol:"zł",name:"Polish Zloty"},CZK:{rate:23.2,symbol:"Kč",name:"Czech Koruna"},HUF:{rate:365,symbol:"Ft",name:"Hungarian Forint"},RON:{rate:4.6,symbol:"lei",name:"Romanian Leu"},BGN:{rate:1.8,symbol:"лв",name:"Bulgarian Lev"},HRK:{rate:6.9,symbol:"kn",name:"Croatian Kuna"},RSD:{rate:108,symbol:"din",name:"Serbian Dinar"},UAH:{rate:41.5,symbol:"₴",name:"Ukrainian Hryvnia"},RUB:{rate:92,symbol:"₽",name:"Russian Ruble"},TRY:{rate:34.5,symbol:"₺",name:"Turkish Lira"},ILS:{rate:3.65,symbol:"₪",name:"Israeli Shekel"},SAR:{rate:3.75,symbol:"SR",name:"Saudi Riyal"},AED:{rate:3.67,symbol:"د.إ",name:"UAE Dirham"},QAR:{rate:3.64,symbol:"QR",name:"Qatari Riyal"},KWD:{rate:0.31,symbol:"KD",name:"Kuwaiti Dinar"},BHD:{rate:0.38,symbol:"BD",name:"Bahraini Dinar"},OMR:{rate:0.38,symbol:"RO",name:"Omani Rial"},JOD:{rate:0.71,symbol:"JD",name:"Jordanian Dinar"},LBP:{rate:89500,symbol:"LL",name:"Lebanese Pound"},IQD:{rate:1310,symbol:"ع.د",name:"Iraqi Dinar"},IRR:{rate:42000,symbol:"﷼",name:"Iranian Rial"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},PKR:{rate:278,symbol:"Rs",name:"Pakistani Rupee"},BDT:{rate:110,symbol:"৳",name:"Bangladeshi Taka"},LKR:{rate:295,symbol:"Rs",name:"Sri Lankan Rupee"},NPR:{rate:134,symbol:"Rs",name:"Nepalese Rupee"},MMK:{rate:2100,symbol:"K",name:"Myanmar Kyat"},THB:{rate:34.5,symbol:"฿",name:"Thai Baht"},VND:{rate:25400,symbol:"₫",name:"Vietnamese Dong"},IDR:{rate:15800,symbol:"Rp",name:"Indonesian Rupiah"},MYR:{rate:4.45,symbol:"RM",name:"Malaysian Ringgit"},SGD:{rate:1.35,symbol:"S$",name:"Singapore Dollar"},PHP:{rate:58.5,symbol:"₱",name:"Philippine Peso"},CNY:{rate:7.25,symbol:"¥",name:"Chinese Yuan"},JPY:{rate:152,symbol:"¥",name:"Japanese Yen"},KRW:{rate:1380,symbol:"₩",name:"South Korean Won"},TWD:{rate:32.5,symbol:"NT$",name:"Taiwan Dollar"},HKD:{rate:7.8,symbol:"HK$",name:"Hong Kong Dollar"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},NZD:{rate:1.68,symbol:"NZ$",name:"New Zealand Dollar"},FJD:{rate:2.25,symbol:"FJ$",name:"Fijian Dollar"},PGK:{rate:3.95,symbol:"K",name:"Papua New Guinean Kina"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"},MXN:{rate:20.5,symbol:"$",name:"Mexican Peso"},BRL:{rate:6.05,symbol:"R$",name:"Brazilian Real"},ARS:{rate:1020,symbol:"$",name:"Argentine Peso"},CLP:{rate:980,symbol:"$",name:"Chilean Peso"},COP:{rate:4350,symbol:"$",name:"Colombian Peso"},PEN:{rate:3.75,symbol:"S/",name:"Peruvian Sol"},VEF:{rate:36.5,symbol:"Bs",name:"Venezuelan Bolivar"},UYU:{rate:43.5,symbol:"$U",name:"Uruguayan Peso"},PYG:{rate:7850,symbol:"Gs",name:"Paraguayan Guarani"},BOB:{rate:6.9,symbol:"Bs",name:"Bolivian Boliviano"},GTQ:{rate:7.8,symbol:"Q",name:"Guatemalan Quetzal"},HNL:{rate:25.2,symbol:"L",name:"Honduran Lempira"},NIO:{rate:36.8,symbol:"C$",name:"Nicaraguan Cordoba"},CRC:{rate:510,symbol:"₡",name:"Costa Rican Colon"},PAB:{rate:1,symbol:"B/",name:"Panamanian Balboa"},DOP:{rate:60.5,symbol:"RD$",name:"Dominican Peso"},JMD:{rate:157,symbol:"J$",name:"Jamaican Dollar"},TTD:{rate:6.8,symbol:"TT$",name:"Trinidad Dollar"},BBD:{rate:2,symbol:"Bds$",name:"Barbadian Dollar"},BSD:{rate:1,symbol:"B$",name:"Bahamian Dollar"},BZD:{rate:2.01,symbol:"BZ$",name:"Belize Dollar"},XCD:{rate:2.7,symbol:"EC$",name:"East Caribbean Dollar"},HTG:{rate:132,symbol:"G",name:"Haitian Gourde"},CUP:{rate:24,symbol:"$",name:"Cuban Peso"},ISK:{rate:138,symbol:"kr",name:"Icelandic Krona"},ALL:{rate:92,symbol:"L",name:"Albanian Lek"},MKD:{rate:56.5,symbol:"ден",name:"Macedonian Denar"},BAM:{rate:1.8,symbol:"KM",name:"Bosnian Mark"},MDL:{rate:18.2,symbol:"L",name:"Moldovan Leu"},GEL:{rate:2.75,symbol:"₾",name:"Georgian Lari"},AMD:{rate:388,symbol:"֏",name:"Armenian Dram"},AZN:{rate:1.7,symbol:"₼",name:"Azerbaijani Manat"},KZT:{rate:485,symbol:"₸",name:"Kazakhstani Tenge"},UZS:{rate:12850,symbol:"so'm",name:"Uzbekistani Som"},TJS:{rate:10.9,symbol:"SM",name:"Tajikistani Somoni"},KGS:{rate:86.5,symbol:"с",name:"Kyrgystani Som"},TMT:{rate:3.5,symbol:"m",name:"Turkmenistani Manat"},AFN:{rate:71,symbol:"؋",name:"Afghan Afghani"},MNT:{rate:3420,symbol:"₮",name:"Mongolian Tugrik"},KHR:{rate:4050,symbol:"៛",name:"Cambodian Riel"},LAK:{rate:21900,symbol:"₭",name:"Laotian Kip"},BND:{rate:1.35,symbol:"B$",name:"Brunei Dollar"},MOP:{rate:8.05,symbol:"MOP$",name:"Macanese Pataca"}};
+var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},ZAR:{rate:18.5,symbol:"R",name:"South African Rand"},EGP:{rate:48.5,symbol:"E£",name:"Egyptian Pound"},MAD:{rate:9.9,symbol:"DH",name:"Moroccan Dirham"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"},XAF:{rate:605,symbol:"FCFA",name:"CFA Franc"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},INR:{rate:84.5,symbol:"₹",name:"Indian Rupee"},AUD:{rate:1.52,symbol:"A$",name:"Australian Dollar"},CAD:{rate:1.39,symbol:"C$",name:"Canadian Dollar"}};
 var currentCurrency="USD";
 function formatMoney(amount, sym){ let v=Math.round(amount); return sym+" "+v.toLocaleString('en-US'); }
 function changeCurrency(){
@@ -266,12 +153,9 @@ function applyReferrer(){
   });
   try{ localStorage.setItem('tvi_referrer', referrerNumber); }catch(e){}
 }
-function toggleMenu(){ document.getElementById('dropdown').classList.toggle('show'); }
-function goPage(page){
-  // Keep referral when moving to other files
-  var ref = referrerNumber ? '?ref='+referrerNumber : '';
-  window.location.href = page + ref;
-}
+function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById('dropdown').classList.toggle('show'); }
+document.addEventListener('click', function(e){ var dd=document.getElementById('dropdown'); var btn=document.querySelector('.menu-btn'); if(dd && dd.classList.contains('show') && !dd.contains(e.target) && !btn.contains(e.target)){ dd.classList.remove('show'); } });
+function goPage(page){ var ref = referrerNumber ? '?ref='+referrerNumber : ''; window.location.href = page + ref; }
 window.onload=function(){
   referrerNumber=getReferrerFromURL();
   if(referrerNumber) applyReferrer();
@@ -281,4 +165,4 @@ window.onload=function(){
 };
 </script>
 </body>
-      </html>
+</html>
