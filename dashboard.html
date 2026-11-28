@@ -4,12 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Dashboard - Programming Made Easy</title>
-<!-- SUPABASE LINK - FIXED - Link Dashboard To Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://fwzzocutqzokgvfrrlva.supabase.co";
   const SUPABASE_KEY = "sb_publishable_Es4uWSz4dfQoGgnrk4Pw-g_WhYOQD6s";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const BANK_NAME = "First Bank";
+  const BANK_ACCOUNT_NUMBER = "2036341221";
+  const BANK_ACCOUNT_NAME = "Target Ventures Interbiz";
+  let NGN_RATE = 1520;
+  let LIVE_RATE_LOADED = false;
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -36,6 +40,7 @@ a{text-decoration:none}
 .footer{background:#0a1a3f;color:#fff;padding:22px 16px;text-align:center;margin-top:20px}.footer b{color:#ffcc00}
 .hidden{display:none}
 .note{background:#fff3cd;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.note.green{background:#e8f5e9;border-color:#00a651}
 .small{font-size:12px;color:#666;line-height:1.6}
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .dash{background:#f8f9ff;border:1px solid #e0e6ff;border-radius:14px;padding:14px;text-align:center}
@@ -48,6 +53,10 @@ a{text-decoration:none}
 .locked h2{color:#c62828}
 .group-box{background:#e8f5e9;border:2px solid #00a651;border-radius:14px;padding:14px;margin:10px 0}
 .group-box.locked-group{background:#f5f5f5;border-color:#ccc;opacity:0.7}
+.bank-box{background:#f0f7ff;border:2px dashed #0a1a3f;border-radius:14px;padding:14px;margin:10px 0}
+.tut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tut-chip{background:#f0f7ff;border:1px solid #e0e6ff;border-radius:10px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:#0a1a3f;cursor:pointer}
+.copy-btn{background:#0a1a3f;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px}
 </style>
 </head>
 <body>
@@ -59,17 +68,18 @@ a{text-decoration:none}
   <button onclick="goPage('roads.html')"><div><b>🛣️ My Road</b></div><span>→</span></button>
   <button onclick="goPage('payment.html')"><div><b>💳 Payment</b></div><span>→</span></button>
   <button onclick="goPage('dashboard.html')"><div><b>📈 My Dashboard</b></div><span>→</span></button>
+  <button onclick="goPage('tutorials.html')"><div><b>📚 Top Tutorials</b><small>HTML, CSS, JS, Python, SQL, PHP, Java, C++, ML</small></div><span>→</span></button>
   <button onclick="doLogout()"><div><b>🚪 Log Out</b></div><span>→</span></button>
 </div>
 <div class="currency-bar"><b>🌍 SEE PRICE IN YOUR CURRENCY:</b><select id="currencySelect" onchange="changeCurrency()"><option value="USD">🇺🇸 USD - $</option><option value="NGN">🇳🇬 NGN - ₦</option><option value="GHS">🇬🇭 GHS - GH₵</option><option value="KES">🇰🇪 KES - KSh</option><option value="GBP">🇬🇧 GBP - £</option><option value="EUR">🇪🇺 EUR - €</option><option value="XOF">🇸🇳 XOF - CFA</option></select><span id="currencyNote">Prices in USD.</span></div>
-
-<div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Checking...</b></p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
-
+<div class="hero"><h1>Welcome, <span id="welcomeName">Student</span> 👋</h1><p>Username: <b id="welcomeUser">...</b> | Road: <b id="welcomeRoad">...</b></p><p>Status: <b id="welcomeStatus" style="color:#ffcc00">Checking...</b></p><p id="liveRateNote" style="font-size:13px;color:#ffcc00;font-weight:800">Checking today's Dollar rate...</p><p id="supaStatus" style="font-size:12px;color:#ffcc00">Connecting to Supabase...</p></div>
 <div class="wrap">
-  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b> No referral link. No group link. Nothing.</p><p>Please wait. Admin will check your payment and approve you. After approval, your link will appear here automatically.</p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a></div>
+  <div id="pendingBox" class="locked hidden"><h2>⏳ PAYMENT PENDING - NO LINK YET</h2><p>Your payment is pending. Admin has NOT approved you yet.</p><p><b>There is NO link here because you are still pending.</b> No referral link. No group link. Nothing.</p><div class="bank-box" style="background:#fff;text-align:left;color:#111"><b>🏦 Pay Now - Bank Transfer:</b><br>Bank: <b>First Bank</b> | Account: <b>2036341221</b> | Name: <b>Target Ventures Interbiz</b><br><span id="liveRateBoxPending">Today: 1 USD = ₦1,520</span><br><b>You Pay Today:</b> <span id="todayPayPending" style="font-size:18px;color:#0a7a3a">$8 = ₦12,160</span><br><span style="font-size:12px">1. Transfer exact amount above &nbsp; 2. Send receipt on WhatsApp &nbsp; 3. Admin checks First Bank & approves you</span></div><p>Please wait. Admin will check your payment and approve you. After approval, your link will appear here automatically.</p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20paid%20%248%20for%20Programming%20Made%20Easy.%20Please%20approve%20my%20payment." target="_blank">💬 Message Admin - I Have Paid</a><a class="wa-btn2" href="payment.html">💳 Go To Payment Page - See Account Again →</a></div>
 
   <div id="approvedBox" class="hidden">
     <div class="card"><h2>📊 My Numbers</h2><div class="dash-grid"><div class="dash"><b id="countTotal">0</b><span>People Under Me - Total</span></div><div class="dash"><b id="countPaid">0</b><span>People Who Paid Under Me</span></div><div class="dash"><b id="countTo10">0 / 10</b><span>Progress To Qualify</span></div><div class="dash"><b id="countTo300">0 / 300</b><span>Progress To $300 Sponsorship</span></div></div><p style="margin-top:10px"><b>Progress To 10:</b></p><div class="progress"><div id="bar10"></div></div><p><b>Progress To 300:</b></p><div class="progress"><div id="bar300"></div></div><p id="qualifyMsg" style="font-weight:800;color:#0a7a3a;margin-top:8px"></p><p id="supaProfileStatus" style="font-size:12px;color:#666;margin-top:8px"></p></div>
+
+    <div class="card" style="border:3px solid #0a1a3f"><h2>📚 Top Tutorials - Start Learning Now</h2><p>You are approved! Start learning now - Tap any tutorial.</p><div class="tut-grid"><div class="tut-chip" onclick="goPage('tutorials.html')">HTML Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">CSS Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">JavaScript Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">How To Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">SQL Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Python Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">W3.CSS Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Bootstrap Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">PHP Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Java Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">C++ Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">jQuery Tutorial</div><div class="tut-chip" onclick="goPage('tutorials.html')">Machine Learning</div><div class="tut-chip" onclick="goPage('tutorials.html')">+ More</div></div><button onclick="goPage('tutorials.html')" style="background:#0a1a3f;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;margin-top:12px">📚 OPEN ALL TUTORIALS →</button></div>
 
     <div class="card" id="road1Box"><h2>🔗 My Referral Link - Now Active</h2><p>Admin has approved you. Your link is now active. Share it.</p><div class="ref-link" id="myRefLink">...</div><button onclick="copyMyLink()" style="background:#0a1a3f;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%">📋 COPY MY LINK</button><a class="wa-btn" id="shareMyLinkBtn" href="#" target="_blank">📤 Share My Link On WhatsApp</a></div>
     <div class="card hidden" id="road2Box"><h2>Road 2 - No Referral Link</h2><p>You chose Road 2. You do not have referral link.</p></div>
@@ -78,12 +88,13 @@ a{text-decoration:none}
       <div class="group-box"><h3>🟢 GROUP 1: LEARNING GROUP - You Are Inside</h3><p>You are in Group 1 because Admin approved your payment.</p><p><b>Inside Group 1:</b></p><ul style="list-style:none;line-height:1.8;font-size:14px"><li>✓ Videos - Each lesson video will be here</li><li>✓ Comments under each video - Ask questions</li><li>✓ Answers - Teacher and students will answer</li><li>✓ Month 1 - Basic of HTML, CSS, JavaScript</li></ul><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20been%20approved.%20Please%20add%20me%20to%20GROUP%201%20-%20LEARNING%20GROUP%20for%20Programming%20Made%20Easy." target="_blank">💬 JOIN GROUP 1 - LEARNING GROUP</a>
       <div style="margin-top:12px;background:#fff;padding:12px;border-radius:10px"><b>Latest Video: Lesson 1 - What is HTML?</b><p style="font-size:13px">Watch video, then write your question in comments below the video.</p><p style="font-size:12px;color:#666">Comments: <span id="videoCommentCount">0</span> - Ask your question, Admin will answer in Profiles & Comments page.</p><input id="comment1" placeholder="Write your question under this video..."><button onclick="addComment()" style="background:#0a1a3f;color:#fff;padding:10px;border:none;border-radius:8px;font-weight:800;width:100%;margin-top:6px">💬 SEND COMMENT - TO SUPABASE</button><p id="commentMsg" style="font-size:12px;text-align:center"></p><div id="myQuestionsList" style="margin-top:10px"></div></div>
       </div>
-
       <div class="group-box locked-group" id="group2Locked"><h3>🔒 GROUP 2: QUALIFIED GROUP - Locked</h3><p>You are NOT yet in Group 2.</p><p id="group2Reason">To enter Group 2, you must qualify.</p><p><b>Road 1:</b> Invite 10 people who pay.</p><p><b>Road 2:</b> Complete your payment - Pay remaining <b>$72</b> to reach $80.</p><a class="wa-btn2" id="completePayBtn" href="payment.html">💳 Complete My $72 Payment - Road 2 →</a></div>
       <div class="group-box hidden" id="group2Open"><h3>🏆 GROUP 2: QUALIFIED GROUP - You Are Inside!</h3><p>Congratulations! You have qualified. You are now in Group 2.</p><p><b>Inside Group 2:</b></p><ul style="list-style:none;line-height:1.8;font-size:14px"><li>✓ Serious Practice</li><li>✓ Advanced Projects</li><li>✓ How to use DOBOT to build websites fast</li><li>✓ How to get clients and earn money</li></ul><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20have%20qualified.%20Please%20add%20me%20to%20GROUP%202%20-%20QUALIFIED%20GROUP." target="_blank">💬 JOIN GROUP 2 - QUALIFIED GROUP</a></div>
     </div>
 
     <div class="card"><h2>💰 My Wallet</h2><div class="dash-grid"><div class="dash"><b id="walletEarn">$0</b><span>Total Earnings</span></div><div class="dash admin"><b id="walletAvail">$0</b><span>Available Balance</span></div></div><p>Sponsorship: <b id="sponsorStatus">Not Yet - Need 300 People</b></p><a class="wa-btn" href="https://wa.me/2348166560012?text=Hello%2C%20I%20want%20to%20withdraw%20from%20my%20wallet" target="_blank">💸 Request Withdrawal - WhatsApp Admin</a></div>
+
+    <div class="card"><h2>🏦 Pay Second Payment - Bank Transfer</h2><p>To move to Group 2, complete $72 total. <b id="secondPayLabel">1 person = $7.20</b></p><div class="bank-box"><b>Pay To:</b> First Bank - <b>2036341221</b> - Target Ventures Interbiz<br><b>Today's Rate:</b> <span id="liveRateBox">1 USD = ₦1,520</span><br><b>Today You Pay For 1 Person:</b> <span id="perPersonPay">₦10,944</span></div><a class="wa-btn2" href="payment.html">💳 Go To Payment Page - Pay Second Payment →</a></div>
 
     <div class="card"><h2>👥 People Under Me</h2><div id="peopleList"><p style="font-size:13px;color:#666">No people yet. Share your link.</p></div></div>
   </div>
@@ -93,6 +104,26 @@ a{text-decoration:none}
 <div class="footer"><b>Target Ventures Interbiz</b><br>Learn, Build, Create and Earn.</div>
 <script>
 var RATES={USD:{rate:1,symbol:"$",name:"US Dollar"},NGN:{rate:1520,symbol:"₦",name:"Nigerian Naira"},GHS:{rate:15.2,symbol:"GH₵",name:"Ghana Cedi"},KES:{rate:131,symbol:"KSh",name:"Kenyan Shilling"},GBP:{rate:0.79,symbol:"£",name:"British Pound"},EUR:{rate:0.92,symbol:"€",name:"Euro"},XOF:{rate:605,symbol:"CFA",name:"CFA Franc"}};
+async function fetchLiveNGNRate(){
+  try{
+    let res = await fetch('https://open.er-api.com/v6/latest/USD');
+    let data = await res.json();
+    if(data && data.rates && data.rates.NGN){ NGN_RATE = Math.round(data.rates.NGN); RATES.NGN.rate = NGN_RATE; LIVE_RATE_LOADED = true; }
+  }catch(e){
+    try{ let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD'); let d2=await r2.json(); if(d2 && d2.rates && d2.rates.NGN){ NGN_RATE=Math.round(d2.rates.NGN); RATES.NGN.rate=NGN_RATE; LIVE_RATE_LOADED=true; } }catch(e2){}
+  }
+  updateLiveRateUI();
+}
+function updateLiveRateUI(){
+  let amt = 8 * NGN_RATE;
+  let per = 7.20 * NGN_RATE;
+  document.getElementById('liveRateNote').textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " (Live Rate)" : " (Standard Rate)");
+  let lp = document.getElementById('liveRateBoxPending'); if(lp) lp.textContent = "Today: 1 USD = ₦" + NGN_RATE.toLocaleString() + (LIVE_RATE_LOADED ? " - Live" : "");
+  let tp = document.getElementById('todayPayPending'); if(tp) tp.textContent = "$8 = ₦" + amt.toLocaleString();
+  let lb = document.getElementById('liveRateBox'); if(lb) lb.textContent = "1 USD = ₦" + NGN_RATE.toLocaleString();
+  let pp = document.getElementById('perPersonPay'); if(pp) pp.textContent = "₦" + Math.round(per).toLocaleString();
+  let sp = document.getElementById('secondPayLabel'); if(sp) sp.textContent = "1 person = $7.20 = ₦" + Math.round(per).toLocaleString();
+}
 function changeCurrency(){var c=document.getElementById('currencySelect').value;var info=RATES[c]||RATES.USD;document.getElementById('currencyNote').textContent="Showing prices in "+info.name+".";try{localStorage.setItem('tvi_currency',c);}catch(e){}}
 function toggleMenu(e){if(e)e.stopPropagation();document.getElementById('dropdown').classList.toggle('show');}
 document.addEventListener('click',function(e){var dd=document.getElementById('dropdown');var btn=document.querySelector('.menu-btn');if(dd&&dd.classList.contains('show')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('show');}});
@@ -127,14 +158,12 @@ async function loadMyQuestions(){
       data.forEach(q=>{ html+="<p style='font-size:12px;background:#f8f9ff;padding:8px;border-radius:8px;margin:6px 0'><b>Q:</b> "+q.question+"<br>"+(q.answer ? "<b style='color:#0a7a3a'>Admin:</b> "+q.answer : "<span style='color:#999'>⏳ Waiting for Admin Answer</span>")+"</p>"; });
       document.getElementById('myQuestionsList').innerHTML=html;
     }
-    // Check my profile status in Supabase
     let {data:prof}=await supabaseClient.from('pme_profiles').select('*').eq('name', CURRENT_USER.name||'').order('created_at',{ascending:false}).limit(1);
-    if(prof && prof.length>0){
-      document.getElementById('supaProfileStatus').innerText="📄 My Profile in Supabase: "+prof[0].status.toUpperCase()+" - Link: "+(prof[0].link||"");
-    }
+    if(prof && prof.length>0){ document.getElementById('supaProfileStatus').innerText="📄 My Profile in Supabase: "+prof[0].status.toUpperCase()+" - Link: "+(prof[0].link||""); }
   }catch(e){ document.getElementById('supaStatus').innerText="⚠️ Supabase: Create tables to activate live questions."; }
 }
 window.onload=function(){
+  updateLiveRateUI(); fetchLiveNGNRate();
   let current=null;try{current=JSON.parse(localStorage.getItem('pme_current')||'null');}catch(e){}
   if(!current){window.location.href='payment.html';return;}
   if(current.role==='admin'){window.location.href='admin.html';return;}
